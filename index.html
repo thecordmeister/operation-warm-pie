@@ -335,7 +335,7 @@ const ctr=([x,y])=>[x*T+8,y*T+11];
 /* everything that differs between maps lives on a level object; LV is the one being played */
 const LV0={id:'cabin',M:CABIN_M,SN:26,H:30,HH:36,SOL,OPQ,LIGHTS,world,shade,routes:ROUTES,homes:[null,null,null,[17,7]],sets:[0,1,2,3],start:[160,(26+1.75)*T],warm:[[FX,FY]],dump:3};
 let LV=LV0;
-const useLevel=L=>{if(!L.world)L.build(L);if(!L.lab){Object.assign(KNOB,TUNE_DEF);applyTune();$('tune').hidden=true}LV=L;({M,SN,H,HH,SOL,OPQ,LIGHTS,world,shade}=L);RMAP=L.rmap||(L.rmap=radarMap(L))};
+const useLevel=L=>{if(!L.world)L.build(L);if(!L.lab){Object.assign(KNOB,KNOB_DEF);applyTune();$('tune').hidden=true}LV=L;({M,SN,H,HH,SOL,OPQ,LIGHTS,world,shade}=L);RMAP=L.rmap||(L.rmap=radarMap(L))};
 let dogs=[];
 const reset=()=>{dogs=LV.routes.map((r,i)=>{const[x,y]=ctr(r?r[0]:LV.homes[i]);return{i,r,w:0,x,y,ang:r?0:Math.PI,look:0,st:r?'patrol':'sleep',path:[],see:0,wait:.5,lost:0,re:0,home:LV.homes[i],k:LV.sets[i],spd:LV.speeds?.[i]||KNOB.patrol,dump:i===LV.dump,dazed:0,sniff:0,stir:0,mum:1.4,wav:false,call:0,tick:0,tickMax:2+(Math.random()*2|0),tickCd:0,giggle:0,groggy:0,first:false,nose:0,tr:0,grace:0,spot:0,act:null,idle:6+Math.random()*12,step:0,mv:0}});
  Object.assign(P,{x:LV.start[0],y:LV.start[1],vx:0,vy:0,swim:false,dir:'u',ang:-Math.PI/2,basket:false,mv:0,slow:false,tuck:0,ran:0,swish:0});Object.assign(G,{pie:false,alert:0,toy:null,toyCd:0,prints:[],wet:0,out:true,hunt:false,calm:0,mouse:null,scent:false,tug:0,cosy:false,dry:0,sim:0});RUNS.forEach(u=>u.cd=.8);LV.reset?.();tailHome();$('basket').setAttribute('aria-pressed',false);goal()};
@@ -1009,8 +1009,8 @@ const buildOffice=L=>{const w=mk(W*T,L.HH*T),g=w.getContext('2d'),R=(c,x,y,ww,h)
 const LAB_M=["####################","#,,,,,,,,#iiiiiiiii#","#,,,,,,,,#iiiiiiiii#","#,,XX,,,,.iiiXXiiii#","#,,XX,,,,.iiiXXiiii#","#,,,,,,,,#iiiiiiiii#","####.######.########","#zzzzzzzzzzzzzzzzzz#","#zzXXzzzzkkzzzzXXzz#","#zzXXzzzzzzzzzzXXzz#","#zzzzzzTTzzzzzzzzzz#","#zzzzzzzzzzzzzzzzzz#","##.######gggg####.##","#.......#gggg#.....#","#.kk..kk#gggg#..T..#","#.......#gggg#.....#","#.kk..kk.gggg.....X#","#.......#gggg#.....#","#.......#gggg#..v..#","#zzzzzzzzzzzzzzzzzz#","#wwwwwwwwwwwwwwwwww#","#wwwwwwwwwwwwwwwwww#","####################"];
 const LABV=[16*T+8,18*T+8];
 /* the settings, with the ones the real game uses */
-const TUNE_DEF={patrol:17,chase:58,search:31,range:70,half:.56,notice:1,hearMin:.5,hearMax:1,runNoise:46,calm:10,run:64,creep:36,pin:20,guards:3,cones:1,ghost:0,freeze:0,timer:1};
-const KNOB={...TUNE_DEF};
+const KNOB_DEF={patrol:17,chase:58,search:31,range:70,half:.56,notice:1,hearMin:.5,hearMax:1,runNoise:46,calm:10,run:64,creep:36,pin:20,guards:3,cones:1,ghost:0,freeze:0,timer:1};
+const KNOB={...KNOB_DEF};
 const TUNES=[['Guards',[['guards','Guards in the room',0,4,1],['patrol','Patrol speed',5,40,1],['search','Search speed',10,60,1],['chase','Chase speed',20,90,1]]],
  ['Eyes and ears',[['range','How far they see',30,140,2],['half','How wide they see',.2,1.4,.02],['notice','How fast they notice you (x)',.25,3,.05],['hearMin','Pause after a noise, shortest (s)',0,2,.1],['hearMax','Pause after a noise, longest (s)',0,3,.1],['runNoise','How far running is heard',0,120,2],['calm','Search lasts (s)',2,30,1],['pin','Rolling pin nap (s)',2,40,1]]],
  ['Bramble',[['run','Run speed',30,110,2],['creep','Creep speed',15,60,1]]],
@@ -1046,15 +1046,15 @@ const lab=()=>{clear();try{Object.assign(KNOB,JSON.parse(store('pie-lab'))||{})}
 const openTune=()=>{if(G.mode!='play')return;G.mode='tune';keys.clear();drop();const box=$('tunelist');box.replaceChildren();
  for(const[head,rows]of TUNES){const h=document.createElement('h3');h.textContent=head;box.append(h);
   for(const[k,label,lo,hi,st]of rows){const row=document.createElement('label'),name=document.createElement('span'),val=document.createElement('b'),inp=document.createElement('input');
-   inp.type='range';inp.min=lo;inp.max=hi;inp.step=st;inp.value=KNOB[k];const show=()=>{const n=+inp.value;val.textContent=hi==1&&st==1?(n?'On':'Off'):(Math.round(n*100)/100)+(n==TUNE_DEF[k]?'':' *')};show();
+   inp.type='range';inp.min=lo;inp.max=hi;inp.step=st;inp.value=KNOB[k];const show=()=>{const n=+inp.value;val.textContent=hi==1&&st==1?(n?'On':'Off'):(Math.round(n*100)/100)+(n==KNOB_DEF[k]?'':' *')};show();
    name.textContent=label;inp.oninput=()=>{KNOB[k]=+inp.value;show();applyTune();G.timerGot=!!KNOB.timer;store('pie-lab',JSON.stringify(KNOB));if(k=='guards')relab();if(k=='patrol')dogs.forEach(d=>d.spd=KNOB.patrol)};row.append(name,val,inp);box.append(row)}}
  $('tunep').hidden=false;$('tuneclose').focus({preventScroll:true})};
 const relab=()=>{const was={x:P.x,y:P.y};LAB.routes=LAB.all.slice(0,KNOB.guards);reset();P.x=was.x;P.y=was.y;tailHome()};
-const tuneText=()=>'Test room settings: '+TUNES.flatMap(([,r])=>r).filter(([k])=>!['cones','ghost','freeze','timer'].includes(k)).map(([k,label])=>`${label} ${Math.round(KNOB[k]*100)/100}${KNOB[k]==TUNE_DEF[k]?'':' (normally '+TUNE_DEF[k]+')'}`).join('; ');
+const tuneText=()=>'Test room settings: '+TUNES.flatMap(([,r])=>r).filter(([k])=>!['cones','ghost','freeze','timer'].includes(k)).map(([k,label])=>`${label} ${Math.round(KNOB[k]*100)/100}${KNOB[k]==KNOB_DEF[k]?'':' (normally '+KNOB_DEF[k]+')'}`).join('; ');
 $('tune').onclick=openTune;
 $('tuneclose').onclick=()=>{$('tunep').hidden=true;if(G.mode=='tune')G.mode='play'};
 $('tunereset').onclick=()=>{$('tunep').hidden=true;G.mode='play';relab()};
-$('tunedef').onclick=()=>{Object.assign(KNOB,TUNE_DEF);applyTune();store('pie-lab',JSON.stringify(KNOB));$('tunep').hidden=true;G.mode='play';relab();openTune()};
+$('tunedef').onclick=()=>{Object.assign(KNOB,KNOB_DEF);applyTune();store('pie-lab',JSON.stringify(KNOB));$('tunep').hidden=true;G.mode='play';relab();openTune()};
 $('tunecopy').onclick=()=>{const t=tuneText(),b=$('tunecopy');const ok=()=>{b.textContent='Copied!';setTimeout(()=>b.textContent='Copy settings',1500)};try{navigator.clipboard.writeText(t).then(ok,()=>prompt('Copy these settings:',t))}catch(e){prompt('Copy these settings:',t)}};
 const buildLab=L=>{const w=mk(W*T,L.HH*T),g=w.getContext('2d'),R=(c,x,y,ww,h)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(ww),Math.round(h))},A=(x,y)=>L.M[y]?.[x]||'#';seed=55;
  for(let y=0;y<L.H;y++)for(let x=0;x<W;x++){const c=A(x,y),X=x*T,Y=y*T;
