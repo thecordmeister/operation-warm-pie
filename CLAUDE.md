@@ -26,7 +26,7 @@ Dog AI is a state machine per dog: `patrol`, `look`, `check`, `sniffing`, `trail
 
 Maps: everything that differs between maps lives on a level object (`LV0` for the cabin, `DOCK` for the loading dock, `MILL` for the hostage stage): its ASCII map, which letters are solid and which block sight, lights, dog routes and sprite sets, start point, warm spots, and optional hooks (`build`, `reset`, `tick`, `under`, `over`, `status`, `goal`, `caughtLine`, `radarMark`). `useLevel(L)` switches to it. Cabin-only systems (hearth sound, mouse, pie, photo, Dumpling) check `LV.id=='cabin'`.
 
-Levels: `LEVELS` lists every stage with an id such as `1-2` and a `go()` that starts it. A finished stage calls `checkpoint(id)`, which saves to `pie-save` in localStorage (and in memory, if storage is blocked) and unlocks the next one. Getting caught restarts the current stage. The loading dock (`1-2`) and the hostage (`1-3`) are built. Allies (`1-4`) is a placeholder card, `soon()`.
+Levels: `LEVELS` lists every stage with an id such as `1-2` and a `go()` that starts it. A finished stage calls `checkpoint(id)`, which saves to `pie-save` in localStorage (and in memory, if storage is blocked) and unlocks the next one. Getting caught restarts the current stage. The loading dock (`1-2`), the hostage (`1-3`) and allies (`1-4`, the offices, level object `OFFICE`) are built. The bosses (`1-5`) is a placeholder card, `soon()`.
 
 Designer shortcuts, added to the end of the address: `?stage=1-1` opens a stage, and `?stage=0-1&pie` starts at the cabin door holding the pie, to see the ending.
 
@@ -42,15 +42,16 @@ Designer shortcuts, added to the end of the address: `?stage=1-1` opens a stage,
 - Vision cones show only on the radar, never in the room. The radar jams during a chase.
 - Touch stick: 60 px of travel; tiptoe inside the inner ring (under 56%), run past the outer ring (over 90%).
 - Guards' footsteps sound different on snow, concrete, wood, ice, metal and bakery floors, and fade with distance (silent past 150 px).
-- Two item slots: weapon (bone, flour, cream can, piping bag) and item (basket, medicine). Tap a slot to use it; press and hold to open the rolling picker. Keyboard: E weapon, Space item, 1 and 2 open the pickers.
+- Two item slots: weapon (bone, flour, cream can, piping bag, rolling pin) and item (basket, medicine). Tap a slot to use it; press and hold to open the rolling picker. Keyboard: E weapon, Space item, 1 and 2 open the pickers.
 - Loading dock: water is fox-only (swim speed 20, hard to spot); ice keeps momentum; snow always keeps footprints (16 s) that guards follow; staying wet out of the water for 19 s gives Bramble a cold (a warning at 13 s; drying at the two steam vents in time prevents it); a cold means sneezes every 6 to 11 s that guards hear, and only medicine cures it (a first-aid box on the sentry hut, honey-lemon drops on the dock; medicine goes in the item slot and is only taken when the player taps it); the searchlight raises the alarm after about 0.4 s in the beam (a tucked basket is safe); knocking (Q) lures guards within 92 px; flour (R, 3 throws) dazes guards and blocks sight; the door's password is "coconut", and a wrong guess buzzes and brings guards. The guard on the dock apron patrols slower (12 px/s). Crates on pallets (by the dock's vent and at the top of the pier) can be crawled under: Bramble is hidden there; a guard following his prints to one says "Huh... that's weird" and leaves, but during a search he checks under it. The wind comes in gusts of 2 to 4.5 s with 4 to 12 s of quiet, and each gust blows puffs of snow off the crates, trucks and huts.
 - Hostage stage: cream cans (X, 3 from the shelf by the door) fly at 64 px/s for up to 7 s, steered with the stick while Bramble stands still; a splat dazes a guard for 4 s or, on the oven panel, cools the hot floor for good; the duct makes Bramble yelp (heard 110 px away) after 5.2 s inside; spilled flour keeps prints like snow; the piping bag (V, 3 uses) lays a fake trail of icing prints that guards follow.
+- Allies stage (the offices): Nutter hands over the rolling pin at the stairs (F, or the weapon slot). From behind, or at a guard who can't see you (asleep, dazed, yawning), it knocks him out for 20 s with stars and z's; face to face it only makes him jump. A guard who sees a napping friend for 0.6 s raises a search and wakes him within 3 s. Desks can be crawled under to hide. The egg timer (manager's office, by the archives, past a sleeping guard) puts a number by each patrolling guard on the radar: seconds until his next corner. The catwalk has two wall cameras that sweep ±1.45 rad; about 0.4 s in view raises the alarm (a tucked basket or flour cloud is safe). Windows in the catwalk wall let the office guard see out. The calm sound is a ticking clock with soft chords. Ottercon (round glasses, lab coat, messy hair) gives the cookie cutter at the end.
 
 ## Where we're going
 
 1. Done: the game has levels, split into stages of 5 to 10 minutes. Every stage ends at a checkpoint that saves progress (localStorage is fine; it must not crash if storage is blocked).
 2. Keep the cabin as Level 0, the tutorial. In the story it is a training simulation, so it ends with a short "simulation complete" moment (built).
-3. The Level 1 briefing, the loading dock and the hostage stage are built. Build the allies stage next. See the Stages table in `STORY.md`.
+3. The Level 1 briefing, the loading dock, the hostage stage and allies are built. Build the bosses next. See the Stages table in `STORY.md`.
 4. When the code outgrows one file, split it into plain ES modules (`<script type="module">`) and a folder per level. No bundler.
 
 ## Level design standard: multiple routes
@@ -70,7 +71,7 @@ Rules:
 - Check every route with the automated player before calling a stage done, and report how often each one gets through unseen.
 - Where it fits, let the player's tools (knocking, the squeaky bone, flour, the basket) open up a route that would otherwise be too risky.
 
-Already met: the cabin (long way past the photo, or the fox-sized gap past Dumpling) the loading dock (in at the pier or by the boathouse, then through the fence hole, or up the searchlit center road, the hardest route, where the frog sits at the foot of the searchlight tower), and the hostage stage (rocket the oven panel and cross the cooled floor; round through the icy store room past the piping bag; or the scorching duct, the hardest route, with the second frog).
+Already met: the cabin (long way past the photo, or the fox-sized gap past Dumpling) the loading dock (in at the pier or by the boathouse, then through the fence hole, or up the searchlit center road, the hardest route, where the frog sits at the foot of the searchlight tower), and the hostage stage (rocket the oven panel and cross the cooled floor; round through the icy store room past the piping bag; or the scorching duct, the hardest route, with the second frog), and allies (straight up the open office between the desks; round the archive shelves on the west, past the manager's office and the egg timer; or the camera-swept catwalk over the bakery, the hardest route, with the third frog).
 
 ## Music and sound standard
 
