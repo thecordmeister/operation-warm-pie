@@ -14,15 +14,19 @@ The full story, characters, secrets, levels, lore items and endings are in `STOR
 ## Tech
 
 - Plain HTML, CSS and JavaScript. No build step, no frameworks, no npm dependencies. Everything must keep working when the files are served as static files by GitHub Pages.
-- `index.html` is the whole game today: the snowy cabin tutorial. All art is drawn in code (pixel sprites from string arrays, the map from an ASCII grid), and all sound is generated with the Web Audio API. Keep it that way: no image or audio files unless I ask.
+- `index.html` is the whole game today: Level 0 (the snowy cabin) and the Level 1 briefing. All art is drawn in code (pixel sprites from string arrays, the map from an ASCII grid), and all sound is generated with the Web Audio API. Keep it that way: no image or audio files unless I ask.
 - The only outside resource is the Pixelify Sans font from Google Fonts, with a monospace fallback.
 - Target: a phone in portrait, touch controls (drag anywhere for a virtual stick, on-screen buttons), and also desktop keyboard.
 
 ### Code map of `index.html`
 
-The script is one block, split by `/* ---------- name ---------- */` comments, in this order: sprites, tail (rope physics), the photo in the study, map (ASCII grid `M`, legend in `solid`/`opaque`/`walk`), sound, game state (`G` game, `P` player, dog routes), input, mouse, update (all dog AI), draw, title poster, loop.
+The script is one block, split by `/* ---------- name ---------- */` comments, in this order: sprites, tail (rope physics), the photo in the study, map (ASCII grid `M`, legend in `solid`/`opaque`/`walk`), sound, game state (`G` game, `P` player, dog routes), input, mouse, update (all dog AI), draw, title poster, loop. Between update and draw sit the cabin's ending, then `levels, stages and checkpoints`, then the Level 1 briefing (its lines and the `SLIDES` pictures).
 
 Dog AI is a state machine per dog: `patrol`, `look`, `check`, `sniffing`, `trail`, `chase`, `search`, `back`, `sleep`, `drowsy`, `waver`. The shared alert (`G.hunt`, 10-second `CALM` countdown) makes the other dogs search after a delay.
+
+Levels: `LEVELS` lists every stage with an id such as `1-2` and a `go()` that starts it. A finished stage calls `checkpoint(id)`, which saves to `pie-save` in localStorage (and in memory, if storage is blocked) and unlocks the next one. Getting caught restarts the current stage. The loading dock (`1-2`) is a placeholder card, `soon()`.
+
+Designer shortcuts, added to the end of the address: `?stage=1-1` opens a stage, and `?stage=0-1&pie` starts at the cabin door holding the pie, to see the ending.
 
 `window.pieGame` exposes state and `tick(dt)` for automated tests. Keep it.
 
@@ -37,9 +41,9 @@ Dog AI is a state machine per dog: `patrol`, `look`, `check`, `sniffing`, `trail
 
 ## Where we're going
 
-1. Turn the game into levels, each split into stages of 5 to 10 minutes. Every stage ends at a checkpoint that saves progress (localStorage is fine; it must not crash if storage is blocked).
-2. Keep the cabin as Level 0, the tutorial. In the story it is a training simulation, so it can end with a short "simulation complete" moment.
-3. Build Level 1 (briefing, then the Frostmill loading dock) next. See the Stages table in `STORY.md`.
+1. Done: the game has levels, split into stages of 5 to 10 minutes. Every stage ends at a checkpoint that saves progress (localStorage is fine; it must not crash if storage is blocked).
+2. Keep the cabin as Level 0, the tutorial. In the story it is a training simulation, so it ends with a short "simulation complete" moment (built).
+3. The Level 1 briefing is built. Build the Frostmill loading dock next. See the Stages table in `STORY.md`.
 4. When the code outgrows one file, split it into plain ES modules (`<script type="module">`) and a folder per level. No bundler.
 
 ## Rules for content
@@ -48,6 +52,15 @@ Dog AI is a state machine per dog: `patrol`, `look`, `check`, `sniffing`, `trail
 - No real people or real politics. The Woodland Council is the only government.
 - Getting caught is gentle (escorted to the door, a biscuit). The rolling pin knocks out, never kills.
 - `STORY.md` holds spoilers. Never put its secrets into player-facing text before the stage where they're revealed.
+
+## Working from a phone or the cloud
+
+I may ask for changes from Claude on my phone, in a cloud session. Everything needed is in this repository; `STORY.md` is included.
+
+- Work on a branch, test it (see Testing below), then open a pull request with a plain-words summary and a screenshot if you can.
+- GitHub Pages publishes the `main` branch at https://thecordmeister.github.io/operation-warm-pie/. Merging to `main` makes a change live a minute or so later. Merge only when I say "put this online".
+- Then send me the live link with the matching shortcut, for example `?stage=1-1`, so I can tap straight to what changed.
+- Keep replies short: what changed, and what to try.
 
 ## Testing
 

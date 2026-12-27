@@ -59,7 +59,7 @@ The game runs from a tutorial cabin to the Frostmill and its weapon. Each level 
 | Stage | Story beat | New mechanic | Status |
 | --- | --- | --- | --- |
 | 0. Snowy cabin (training simulation) | Practise in a simulation of a real cabin by stealing its pie. Find the photo of Dumpling and Meringue | Creep, run, basket, squeaky bone, wet paw prints, the hearth, tail quirks | Built |
-| 1. Briefing | Nana reports the lab result and the Council collapses, and sends Bramble to the Frostmill | Radio briefing only | Planned |
+| 1. Briefing | Nana reports the lab result and the Council collapses, and sends Bramble to the Frostmill | Radio briefing only | Built |
 | 2. Loading dock | Sneak in through the icy dock. “Coconut” opens the back door | Ice that slides, patrols on a lake shore | Planned |
 | 3. Hostage | Find the head baker. He collapses mid-sentence. Nana’s portrait glitches | A guided rocket shaped like a whipped cream can, which the player steers like a remote-controlled missile | Planned |
 | 4. Allies | Meet the otter engineer and the young soldier | A rolling pin, a new weapon that knocks guards out without killing them | Planned |

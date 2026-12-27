@@ -73,6 +73,18 @@ h1{margin:0;font-size:clamp(42px,12vw,68px);line-height:.98;font-weight:700;max-
 #end h2{margin:0;font-size:44px;line-height:1.05}
 #end dl{margin:0;display:grid;grid-template-columns:auto auto;gap:6px 24px;text-align:left;font-size:19px}#end dd{margin:0;text-align:right;color:var(--warm);font-weight:700}
 #end p{margin:0;max-width:32ch}
+#end small{font-size:15px;color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:stretch}
+#pick{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#101b17;padding:calc(var(--t) + 20px) 20px calc(var(--b) + 20px);overflow:auto;touch-action:pan-y}
+#pick h2{margin:0;font-size:36px}
+#list{display:grid;gap:10px;width:min(420px,100%)}
+#list button{display:grid;grid-template-columns:1fr auto;gap:0 12px;text-align:left;align-items:center;font-size:19px}
+#list small{grid-column:1/-1;font-size:14px;color:var(--soft)}#list i{font-style:normal;font-size:15px;color:var(--warm)}#list button:disabled{opacity:.5;cursor:default}
+#brief{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#0b1712;padding:calc(var(--t) + 16px) 16px calc(var(--b) + 345px)}
+#brief div{text-align:center;line-height:1.2}#brief b{display:block;font-size:24px;color:var(--warm)}
+#slide{width:min(100%,520px);height:auto;min-height:0;flex:0 1 auto;object-fit:contain;border:2px solid var(--line)}
+#radio.over{background:none}
+@media (max-height:600px){#brief{justify-content:flex-start;padding-top:8px;padding-bottom:8px}#brief div{display:none}}
 </style>
 <style>
 #look{position:fixed;width:76px;min-height:64px;margin:-70px 0 0 -38px;padding:5px 4px 3px;display:grid;justify-items:center;gap:1px;background:#fff6dd;border:3px solid #18211f;color:#23160a;font-size:14px;white-space:nowrap;font-weight:700;line-height:1.1;animation:bob .7s steps(3) infinite alternate}
@@ -83,6 +95,7 @@ h1{margin:0;font-size:clamp(42px,12vw,68px);line-height:.98;font-weight:700;max-
 #album canvas{width:100%;height:auto}
 #album figcaption{color:#3a2a20;font-size:18px;text-wrap:balance;line-height:1.25;padding-top:10px;text-align:center}
 </style>
+<div id="brief" hidden><div><b>Level 1: The Frostmill</b>Stage 1, Briefing</div><canvas id="slide" width="160" height="112" aria-hidden="true"></canvas></div>
 <button id="look" hidden aria-label="Look at the photo"><canvas width="36" height="27" style="width:48px;height:36px"></canvas><span>Look</span></button>
 <div id="album" hidden><figure><canvas id="snap" width="144" height="108" role="img" aria-label="Dumpling in sunglasses on a tropical beach with a white snow fox"></canvas><figcaption>Me and Dumpling, Coconut Cove.<br>Wish you were here, Bramble. M.</figcaption></figure><button class="go" id="shut">Put it back</button></div>
 <div id="radio" hidden><div id="call">
@@ -90,9 +103,10 @@ h1{margin:0;font-size:clamp(42px,12vw,68px);line-height:.98;font-weight:700;max-
  <div><div id="who"></div><p id="line" aria-live="polite"></p></div>
  <div class="row"><button id="skip">Skip call</button><button id="next">Next</button></div>
 </div></div>
-<div id="end" hidden><canvas id="prize" width="28" height="24" style="width:140px;height:120px"></canvas><h2>Pie delivered</h2><dl id="score"></dl><p id="rank"></p><button class="go" id="again">Sneak in again</button></div>
+<div id="end" hidden><h2 id="etitle"></h2><dl id="score"></dl><p id="rank"></p><div class="btns"><button class="go" id="onward"></button><button id="again"></button></div><small id="saved" role="status"></small></div>
 <div id="title"><canvas id="poster"></canvas><div><h1>Operation Warm Pie</h1><p>One fox. Four sleepy dogs.<br>One blueberry pie.</p></div>
-<div class="f"><button class="go" id="play">Start sneaking</button><small id="best">Best with sound on</small></div></div>
+<div class="f"><div class="btns"><button class="go" id="play">Start sneaking</button><button id="stages" hidden>Stages</button></div><small id="best">Best with sound on</small></div></div>
+<div id="pick" hidden><h2>Stages</h2><div id="list"></div><button id="unpick">Back</button></div>
 
 <script>
 {
@@ -225,7 +239,7 @@ const shade=[0,1,2].map(f=>{const c=mk(W*T,HH*T),g=c.getContext('2d');g.fillStyl
 let ac=null,mute=store('pie-mute')=='1';
 const tone=(f,d=.1,type='square',v=.04,w=0,to=f)=>{if(!ac||mute)return;const t=ac.currentTime+w,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)};
 const wake=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume?.().catch?.(()=>{})}catch(e){}};
-const sfx={warm(){[392,523,659].forEach((f,i)=>tone(f,.22,'triangle',.08,i*.11))},mouse(){tone(1900,.05,'sine',.03,0,2500);tone(2100,.05,'sine',.03,.09,2700)},mumble(){[150,128,140].forEach((f,i)=>tone(f,.16,'triangle',.06,i*.17,f*.88))},giggle(){[620,740,660,800].forEach((f,i)=>tone(f,.06,'triangle',.07,i*.09,f*1.15))},alert(){tone(330,.09,'square',.07);tone(415,.09,'square',.07,.08);tone(622,.35,'square',.07,.16);tone(180,.12,'sawtooth',.07,.3,90);tone(180,.12,'sawtooth',.07,.5,90)},
+const sfx={sim(){[1047,784,659,523,392,262].forEach((f,i)=>tone(f,.3,'sine',.07,i*.16,f*.94))},gone(){tone(880,.25,'sine',.07,0,1760);tone(1320,.3,'sine',.05,.1,2640)},save(){[523,784].forEach((f,i)=>tone(f,.14,'triangle',.08,i*.1))},slide(){tone(190,.05,'square',.03);tone(260,.05,'square',.03,.06)},warm(){[392,523,659].forEach((f,i)=>tone(f,.22,'triangle',.08,i*.11))},mouse(){tone(1900,.05,'sine',.03,0,2500);tone(2100,.05,'sine',.03,.09,2700)},mumble(){[150,128,140].forEach((f,i)=>tone(f,.16,'triangle',.06,i*.17,f*.88))},giggle(){[620,740,660,800].forEach((f,i)=>tone(f,.06,'triangle',.07,i*.09,f*1.15))},alert(){tone(330,.09,'square',.07);tone(415,.09,'square',.07,.08);tone(622,.35,'square',.07,.16);tone(180,.12,'sawtooth',.07,.3,90);tone(180,.12,'sawtooth',.07,.5,90)},
  hm(){tone(300,.12,'triangle',.09,0,420)},basket(){tone(160,.08,'triangle',.12,0,90)},squeak(){tone(900,.09,'square',.05,0,1500);tone(1400,.12,'square',.05,.1,800)},
  pie(){[523,659,784,1047].forEach((f,i)=>tone(f,.16,'triangle',.1,i*.09))},blip(){tone(560,.03,'square',.02)},ring(){for(const w of[0,.14])tone(740,.1,'square',.035,w,700)},
  caught(){[392,330,294,247].forEach((f,i)=>tone(f,.18,'triangle',.1,i*.14))},yawn(){tone(420,.7,'triangle',.05,0,190)},scratch(){for(let i=0;i<5;i++)tone(130,.03,'sawtooth',.025,i*.13,80)},swish(){tone(640,.16,'triangle',.06,0,240);tone(240,.14,'triangle',.05,.13,560)},sniff(){tone(220,.05,'sawtooth',.03,0,330);tone(220,.05,'sawtooth',.03,.15,330)}};
@@ -248,7 +262,7 @@ const ROUTES=[[[15,18],[15,22],[18,22],[18,24],[3,24],[3,18]],[[2,12],[17,12],[1
 const ctr=([x,y])=>[x*T+8,y*T+11];
 let dogs=[];
 const reset=()=>{dogs=ROUTES.map((r,i)=>{const[x,y]=ctr(r?r[0]:[17,7]);return{i,r,w:0,x,y,ang:r?0:Math.PI,look:0,st:r?'patrol':'sleep',path:[],see:0,wait:.5,lost:0,re:0,home:[17,7],sniff:0,stir:0,mum:1.4,wav:false,call:0,tick:0,tickMax:2+(Math.random()*2|0),tickCd:0,giggle:0,groggy:0,first:false,nose:0,tr:0,grace:0,spot:0,act:null,idle:6+Math.random()*12,step:0,mv:0}});
- Object.assign(P,{x:160,y:(SN+1.75)*T,dir:'u',ang:-Math.PI/2,basket:false,mv:0,slow:false,tuck:0,ran:0,swish:0});Object.assign(G,{pie:false,alert:0,toy:null,toyCd:0,prints:[],wet:0,out:true,hunt:false,calm:0,mouse:null,scent:false,tug:0,cosy:false,dry:0});RUNS.forEach(u=>u.cd=.8);tailHome();$('basket').setAttribute('aria-pressed',false);goal()};
+ Object.assign(P,{x:160,y:(SN+1.75)*T,dir:'u',ang:-Math.PI/2,basket:false,mv:0,slow:false,tuck:0,ran:0,swish:0});Object.assign(G,{pie:false,alert:0,toy:null,toyCd:0,prints:[],wet:0,out:true,hunt:false,calm:0,mouse:null,scent:false,tug:0,cosy:false,dry:0,sim:0});RUNS.forEach(u=>u.cd=.8);tailHome();$('basket').setAttribute('aria-pressed',false);goal()};
 const goal=()=>$('goal').textContent=G.pie?'Back out the front door':'Steal the kitchen pie';
 const walk=(x,y)=>!solid(x,y)&&at(x,y)!='h'&&y<SN,walkT=(x,y)=>walk(Math.floor(x/T),Math.floor((y-1)/T));
 const path=(sx,sy,ex,ey,no,fox)=>{const s=sy*W+sx,e=ey*W+ex,from=new Map([[s,-1]]),q=[s];for(let i=0;i<q.length;i++){const c=q[i];if(c==e)break;const x=c%W,y=c/W|0;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const n=(y+b)*W+x+a;if((walk(x+a,y+b)||fox&&at(x+a,y+b)=='h')&&!from.has(n)&&!no?.(x+a,y+b)){from.set(n,c);q.push(n)}}}
@@ -271,7 +285,7 @@ const adiff=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const RANGE=70,HALF=.56;
 const hear=(x,y,r,toy)=>{G.rings.push({x,y,r,t:0});for(const d of dogs){if(d.st=='chase'||Math.hypot(d.x-x,d.y-y)>r||d.st=='drowsy')continue;if(d.st=='sleep'){rouse(d);continue}const n=near(x,y);if(!send(d,...n))continue;if(d.st!='look')sfx.hm();d.act=null;d.st='look';d.toy=!!toy;d.wait=toy?4:1.8;d.mark=1.2;d.bub='?'}};
 const say=(q,done)=>{G.mode='radio';let i=0,n=0,tm=0;keys.clear();drop();$('radio').hidden=false;sfx.ring();
- const show=()=>{const[w,s]=q[i];$('f0').className=w?'':'on';$('f1').className=w?'on':'';$('who').textContent=w?'Nana Hedge':'Bramble';n=0;clearInterval(tm);$('next').textContent=i==q.length-1?'Over and out':'Next';
+ const show=()=>{const[w,s,pic]=q[i];if(pic&&pic!=G.slide){G.slide=pic;G.slideT=G.t;sfx.slide()}$('f0').className=w?'':'on';$('f1').className=w?'on':'';$('who').textContent=w?'Nana Hedge':'Bramble';n=0;clearInterval(tm);$('next').textContent=i==q.length-1?'Over and out':'Next';
   tm=setInterval(()=>{n+=2;$('line').textContent=s.slice(0,n);if(n%6==0)sfx.blip();if(n>=s.length)clearInterval(tm)},28)};
  const end=()=>{clearInterval(tm);$('radio').hidden=true;G.mode='play';done?.()};
  $('next').onclick=()=>{if(n<q[i][1].length){n=1e4;clearInterval(tm);$('line').textContent=q[i][1]}else if(++i<q.length)show();else end()};$('skip').onclick=end;show();$('next').focus({preventScroll:true})};
@@ -374,13 +388,84 @@ function update(dt){G.time+=dt;
  bt-=dt;if(bt<=0){bt=hunting?.17:G.hunt?.28:.42;const f=TUNE[beat++%16];if(f)tone(f*(hunting?1.5:1),hunting?.14:.5,'triangle',.05);if(!hunting&&beat%16==9)tone(440,.9,'sine',.018);if(!hunting&&beat%32==13)tone(523,.9,'sine',.018)}
 }
 const clock=s=>`${s/60|0}:${String(Math.floor(s%60)).padStart(2,'0')}`;
-function win(){G.mode='end';drop();sfx.pie();const b=+store('pie-best-fox')||0,nb=!b||G.time<b;if(nb)store('pie-best-fox',G.time);
- $('score').innerHTML=[['Time',clock(G.time)],['Best time',clock(nb?G.time:b)],['Times spotted',G.seen],['Walked to the door',G.caught],['Photos found',G.photo?'1 of 1':'0 of 1']].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
- $('rank').textContent=G.seen==0?'Your rank is Midnight Whisker. Nobody even knows the pie is gone.':G.caught==0?'Your rank is Quick Paws. They saw a tail, nothing more.':G.caught<3?'Your rank is Crumb Agent. The dogs have started to like you.':'Your rank is House Guest. They are knitting you a nightcap.';
- show(false);$('end').hidden=false;$('again').focus({preventScroll:true})}
-const show=v=>{for(const i of['hud','acts'])$(i).hidden=!v;if(!v)$('hint').hidden=true};
-const begin=first=>{reset();Object.assign(G,{time:0,caught:0,seen:0,told:0,rings:[],zs:[],mode:'play',hint:first?14:0});$('title').hidden=$('end').hidden=true;show(true);$('hint').textContent=matchMedia('(pointer:coarse)').matches?'Drag anywhere. Inside the small ring you tiptoe, past the outer ring you run.':'Arrow keys to creep. Hold C to tiptoe, Shift to run. Space for basket, E to squeak.';snap();if(first)say(INTRO)};
-$('play').onclick=()=>{wake();begin(true)};$('again').onclick=()=>{wake();begin(false)};
+/* walking out with the pie ends the simulation: the cabin dissolves, then Nana, then the score */
+const DEBRIEF=[[1,"Simulation complete. Nicely sneaked, Bramble."],[0,"The pie's gone. I'd nearly forgotten it wasn't real."],[1,"The snow, the dogs, the crumbs. All practice, dear."],[0,"My paws still feel wet."],[1,"They'll dry. But there is a real cabin, and it had a real pie. Call me when you're ready. The next part isn't practice."]];
+function win(){const b=+store('pie-best-fox')||0,nb=!G.quick&&(!b||G.time<b);if(nb)store('pie-best-fox',G.time);
+ G.won={best:nb||!b?G.time:b,first:!SAVE.done.includes('0-1')};checkpoint('0-1');G.mode='sim';G.sim=.001;drop();keys.clear();show(false);sfx.sim()}
+const simStep=dt=>{G.sim+=dt;if(G.pie&&G.sim>2.5){G.pie=false;sfx.gone()}if(G.sim>3.6){G.mode='end';G.won.first?say(DEBRIEF,scored):scored()}};
+const scored=()=>card({title:'Simulation complete',rows:[['Time',clock(G.time)],['Best time',clock(G.won.best)],['Times spotted',G.seen],['Walked to the door',G.caught],['Photos found',G.photo?'1 of 1':'0 of 1']],
+ text:G.seen==0?'Your rank is Midnight Whisker. Nobody even knows the pie is gone.':G.caught==0?'Your rank is Quick Paws. They saw a tail, nothing more.':G.caught<3?'Your rank is Crumb Agent. The dogs have started to like you.':'Your rank is House Guest. They are knitting you a nightcap.',
+ main:['Next: Level 1',()=>go(1)],alt:['Sneak in again',()=>cabin(false)]});
+/* the card at the end of a stage: a heading, a score or a line of text, and two buttons */
+const card=o=>{clear();show(false);G.mode='end';$('etitle').textContent=o.title;$('score').hidden=!o.rows;$('score').innerHTML=(o.rows||[]).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');$('rank').textContent=o.text;
+ for(const[id,[label,fn]]of[['onward',o.main],['again',o.alt]]){$(id).textContent=label;$(id).onclick=()=>{wake();fn()}}
+ $('saved').textContent=kept?'Checkpoint saved':"Checkpoint reached. This browser won't remember it after you close the page.";sfx.save();$('end').hidden=false;$('onward').focus({preventScroll:true})};const show=v=>{for(const i of['hud','acts'])$(i).hidden=!v;if(!v)$('hint').hidden=true};
+/* a stage always starts from its beginning; getting caught puts Bramble back there too */
+const cabin=(first=true,pie=false)=>{clear();reset();Object.assign(G,{time:0,caught:0,seen:0,told:0,rings:[],zs:[],mode:'play',hint:first?14:0,quick:pie});show(true);$('hint').textContent=matchMedia('(pointer:coarse)').matches?'Drag anywhere. Inside the small ring you tiptoe, past the outer ring you run.':'Arrow keys to creep. Hold C to tiptoe, Shift to run. Space for basket, E to squeak.';
+ if(pie){P.y=SN*T-2;P.dir='d';P.ang=Math.PI/2;G.pie=true;G.told=G.gap=1;tailHome();goal()}snap();if(first&&!pie)say(INTRO)};
+
+/* ---------- levels, stages and checkpoints ---------- */
+/* To add a stage: give it an id and a go() that starts it, and call checkpoint(id) when it is finished. */
+const LEVELS=[{name:'The snowy cabin',stages:[{id:'0-1',name:'Steal the pie',go:()=>cabin()}]},
+ {name:'The Frostmill',stages:[{id:'1-1',name:'Briefing',go:()=>briefing()},{id:'1-2',name:'Loading dock',go:()=>soon()}]}];
+const STAGES=LEVELS.flatMap((l,i)=>l.stages.map(s=>({...s,level:`Level ${i}: ${l.name}`}))),nth=id=>STAGES.findIndex(s=>s.id===id);
+/* SAVE.at is the furthest stage reached. It lives in memory too, so the game still works when storage is blocked. */
+const SAVE=(()=>{let d=null;try{d=JSON.parse(store('pie-save'))}catch(e){}return{at:Math.max(0,nth(d?.at)),done:Array.isArray(d?.done)?d.done.filter(i=>nth(i)>=0):[]}})();let kept=true;
+const checkpoint=id=>{if(!SAVE.done.includes(id))SAVE.done.push(id);SAVE.at=Math.max(SAVE.at,Math.min(nth(id)+1,STAGES.length-1));const s=JSON.stringify({at:STAGES[SAVE.at].id,done:SAVE.done});store('pie-save',s);kept=store('pie-save')===s};
+const clear=()=>{for(const i of['title','end','brief','pick','radio'])$(i).hidden=true;$('radio').classList.remove('over')};
+const go=i=>{wake();STAGES[i].go()};
+/* designer shortcuts: ?stage=1-1 opens a stage, ?stage=0-1&pie starts at the cabin door with the pie in hand */
+const ask=new URLSearchParams(location.search);let jump=nth(ask.get('stage'));
+const menu=()=>{const s=STAGES[jump>=0?jump:SAVE.at],b=+store('pie-best-fox'),on=SAVE.at>0||jump>=0;$('play').textContent=jump>=0?'Play this stage':on?'Continue':'Start sneaking';$('stages').hidden=!SAVE.at;$('best').textContent=on?`${s.level}, ${s.name}`:b?'Best time '+clock(b):'Best with sound on'};
+const toTitle=()=>{clear();show(false);G.mode='title';$('title').hidden=false;menu()};
+$('play').onclick=()=>{wake();const j=jump;jump=-1;if(j==0&&ask.has('pie'))cabin(true,true);else go(j>=0?j:SAVE.at)};
+$('stages').onclick=()=>{$('list').replaceChildren(...STAGES.map((s,i)=>{const b=document.createElement('button'),l=document.createElement('small'),n=document.createElement('span'),m=document.createElement('i'),shut=i>SAVE.at;l.textContent=shut?s.level.split(':')[0]:s.level;n.textContent=shut?'???':s.name;m.textContent=shut?'Locked':SAVE.done.includes(s.id)?'Done':'Next';b.disabled=shut;b.append(l,n,m);b.onclick=()=>go(i);return b}));clear();$('pick').hidden=false;$('unpick').focus({preventScroll:true})};
+$('unpick').onclick=toTitle;
+const soon=()=>card({title:'Loading dock',text:"This stage is still being built. When it's ready, you'll start from here.",main:['Back to title',toTitle],alt:['Hear the briefing again',()=>go(nth('1-1'))]});
+
+/* ---------- level 1, stage 1: the briefing ---------- */
+const briefing=()=>{clear();show(false);reset();snap();G.slide='';$('brief').hidden=false;$('radio').classList.add('over');
+ say([[1,"Are you sitting down, Bramble? This one isn't practice.",'file'],
+  [1,"The cabin you trained in is a copy of a real one. One of our young agents went inside and brought back some of its pie.",'pie'],[0,"Blueberry?"],
+  [1,"Blueberry, with something extra. The lab found a strange glaze on the crust. Nobody there has seen it before."],
+  [1,"Now the bad news. Members of the Woodland Council have started collapsing, and always after a banquet.",'council'],[0,"Something they ate?"],[1,"I'm afraid it was dessert."],
+  [1,"The Council's baking all comes from one place. The Frostmill, high in the mountains. It has fed them for generations.",'mill'],[0,"Then let's ask the bakers."],
+  [1,"We can't. A rogue crew has taken over the Frostmill, and the head baker is trapped inside."],
+  [1,"Their leader is a snow fox called Meringue.",'fox'],[0,G.photo?"The fox from the photo. She really does have my face, Nana.":"She has my face, Nana. She even has my bandana."],[1,"...What an odd coincidence, dear. Keep your mind on the job."],
+  [1,"Go in through the loading dock, round the back by the frozen lake. Find the head baker, and find out what's in that glaze.",'dock'],[0,"And the dogs?"],[1,"Wide awake, this time. And mind the ice."],
+  [0,"I retired for a reason, Nana."],[1,"And yet you picked up the radio. Off you go, dear."]],()=>{checkpoint('1-1');soon()})};
+const sg=$('slide').getContext('2d'),sr=(c,x,y,w,h)=>{sg.fillStyle=c;sg.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
+const peak=(x,y,h,c,sn)=>{for(let i=0;i<h;i++)sr(i<sn+(i%3)?'#dcebe0':c,x-i*.8,y+i,i*1.6+1,1)};
+const SLIDES={
+ file(){sr('#6b4a2c',36,24,88,68);sr('#b08a4d',38,26,84,64);sr('#c9a566',38,20,34,8);sr('#f3ead2',46,34,68,48);for(let i=0;i<5;i++)sr('#a99f84',52,41+i*6,[40,52,46,54,24][i],2);blob(sg,102,74,10,'#8a2f22');blob(sg,102,74,8,'#d4583f');blob(sg,102,77,3,'#fff3cf');for(const x of[97,102,107])blob(sg,x,70,1.3,'#fff3cf')},
+ pie(t){sr('#4a3322',0,82,160,30);sr('#6b4a2c',0,82,160,3);sr('#0b1510',22,80,72,5);sg.drawImage(PIE,24,42,70,40);
+  for(let i=0;i<9;i++)if(((t*3|0)+i)%3)sr('#d9fbff',34+(i*17)%50,48+(i*7)%16,2,2);
+  for(let i=0;i<5;i++)sr('#a9c2a3',84+i*5,54-i*2,3,1);blob(sg,126,42,25,'#a9c2a3');blob(sg,126,42,23,'#16332a');
+  for(const[x,y,s]of[[116,36,6],[132,32,5],[128,50,7],[114,52,4]]){for(let j=-s;j<=s;j++)sr(j<0?'#d9fbff':'#7fc3d6',x-(s-Math.abs(j))*.7,y+j,(s-Math.abs(j))*1.4+1,1);if(((t*2|0)+x)%3==0)sr('#ffffff',x-1,y-s,2,2)}},
+ council(t){sr('#2a2030',0,0,160,70);for(const x of[18,64,110]){sr('#151020',x,10,32,44);sr('#3d4f7a',x+3,13,26,38);sr('#151020',x+15,13,2,38);sr('#dcebe0',x+3,46,26,5)}
+  sr('#5a3a2a',0,70,160,42);for(const x of[12,48,84,120]){sr('#1d1510',x-1,39,30,34);sr('#7a3f3a',x,40,28,32);sr('#b98a58',x,40,28,3)}
+  /* two members face down at the table, one empty chair knocked aside */
+  for(const[x,c,d]of[[26,'#8d7a66','#6b5a4a'],[98,'#8d978f','#66706a']]){const b=still?0:Math.sin(t*1.6+x)>0?1:0;blob(sg,x,66-b,12,'#18211f');blob(sg,x,66-b,11,d);blob(sg,x+10,69,8,'#18211f');blob(sg,x+10,69,7,c);for(const k of[4,16]){blob(sg,x+k,61,4,'#18211f');blob(sg,x+k,61,3,c);blob(sg,x+k,61,1.2,d)}sr('#18211f',x+8,69,3,1);sr('#18211f',x+13,69,3,1)}
+  sr('#1d1510',0,75,160,2);sr('#e4dcc4',0,77,160,16);for(let x=0;x<160;x+=10)sr('#e4dcc4',x,93,6,3);sr('#c9bd95',0,90,160,1);
+  for(const x of[14,58,86,130]){sr('#8d978f',x-1,82,20,2);sr('#ffffff',x,79,18,3);if(x!=58){sr('#b98b52',x+5,75,8,4);sr('#d9fbff',x+6,74,5,1)}}
+  for(const x of[46,120]){sr('#fff8e4',x,68,3,10);sr('#ffd98a',x,64+((t*6|0)+x)%2,3,3)}},
+ mill(t){['#101d33','#17294a','#223a5e','#35527a'].forEach((c,i)=>sr(c,0,i*22,160,90));for(let i=0;i<26;i++)sr('#dcebd8',(i*47)%160,(i*23)%50,1,1);
+  peak(28,30,82,'#2c4058',12);peak(136,22,90,'#2c4058',14);peak(84,52,60,'#3a5470',8);sr('#dcebe0',0,96,160,16);
+  sr('#1a1512',52,50,60,48);sr('#6a5548',54,52,56,46);for(let i=0;i<9;i++)sr('#54443a',54,56+i*5,56,1);for(let i=0;i<14;i++)sr(i<5?'#e6f0e6':'#33434a',54+i*-.4,38+i,56+i*.8,1);
+  for(const x of[92,102]){sr('#4a3b34',x,26,6,16);sr('#e6f0e6',x-1,25,8,2);for(let i=0;i<4;i++){const p=still?i/4:(t*.25+i/4+x*.03)%1;sg.globalAlpha=.6*(1-p);blob(sg,x+3+p*12,22-p*18,2+p*4,'#c9d6dc')}sg.globalAlpha=1}
+  for(const x of[84,97])for(const y of[62,78]){sr('#1a1512',x-1,y-1,9,10);sr('#ffc35e',x,y,7,8);sr('#1a1512',x+3,y,1,8)}sr('#1a1512',60,82,14,16);sr('#8a5a34',61,83,12,15);
+  const a=still?.4:t*.5;for(let k=0;k<4;k++)for(let r=0;r<22;r++){const c=Math.cos(a+k*Math.PI/2),s=Math.sin(a+k*Math.PI/2);sr(r%4?'#d8c79c':'#8a6c45',66+c*r-(r>6?s*2:0),60+s*r+(r>6?c*2:0),r>6?4:2,r>6?4:2)}blob(sg,67,61,3,'#1a1512');
+  for(let i=0;i<34;i++)sr('#f2f8f0',(i*37+(still?0:Math.sin(t+i)*4))%160,((i*29)+(still?0:t*(9+i%7)))%112,i%4?1:2,i%4?1:2)},
+ fox(t){['#1d1730','#2a2145','#3a2d58','#4d3a68'].forEach((c,i)=>sr(c,0,i*24,160,60));for(let i=0;i<5;i++)sr('#6b5a94',(i*41+(still?0:t*4))%200-40,14+i*11,44,2);sr('#dcebe0',0,96,160,16);
+  const c=mk(48,34);drawTail(c.getContext('2d'),TR.map((_,i)=>({x:10+i*2.6,y:26-i*.5-i*i*.17+(still?0:Math.sin(t*1.6-i*.4)*i*.12)})),{f:SNOW.f,F:SNOW.F,l:'#9fc4d6',w:'#c9e2ec'});sg.drawImage(c,56,4,48*4*.6,34*4*.72);sg.drawImage(MERINGUE,45,20,70,80);
+  if(!still)for(let i=0;i<24;i++)sr('#f2f8f0',(i*43)%160,(i*31+t*(10+i%5))%112,i%3?1:2,i%3?1:2)},
+ dock(t){sr('#10261c',0,0,160,112);for(let i=0;i<160;i+=10)sr('#173326',i,0,1,112);for(let i=0;i<112;i+=10)sr('#173326',0,i,160,1);
+  for(let j=-20;j<=20;j++){const w=Math.sqrt(1-(j/21)**2)*42;sr('#3f7d8e',56-w,58+j,w*2,1)}for(let i=0;i<6;i++)sr('#7fc3d6',30+i*9,46+(i*11)%24,9,1);
+  sr('#4c7a5e',96,10,54,54);sr('#22452f',98,12,50,50);for(const[x,y]of[[104,18],[126,18],[104,36]])sr('#35694b',x,y,16,12);for(const[x,y]of[[100,70],[108,72],[138,70]]){sr('#8a6238',x,y,7,7);sr('#b98b52',x+1,y+1,5,2)}
+  const way=[[16,100],[60,98],[104,92],[124,84],[124,66]];let n=0;for(let i=1;i<way.length;i++){const[a,b]=way[i-1],[c,d]=way[i],l=Math.hypot(c-a,d-b);for(let r=0;r<l;r+=6,n++)if(still||n<(t-(G.slideT||0))*9)sr('#f0b660',a+(c-a)*r/l-1,b+(d-b)*r/l-1,3,3)}
+  if(still||(t*3|0)%2)sr('#e2654a',118,58,12,6);sg.drawImage(FOX.d[0],6,88)}};
+const slide=()=>{const t=G.t;sg.imageSmoothingEnabled=false;sr('#0c1c14',0,0,160,112);SLIDES[G.slide]?.(t);sg.globalAlpha=.16;for(let y=0;y<112;y+=2)sr('#04100a',0,y,160,1);sg.globalAlpha=1;
+ if(!still&&t-(G.slideT||0)<.28)for(let i=0;i<70;i++)sr(['#a9c2a3','#22452f','#0c1c14'][i%3],Math.random()*160,Math.random()*112,20+Math.random()*50,2)};
 
 /* ---------- draw ---------- */
 const v=V.getContext('2d');let S=2,vw=170,vh=300,cx=0,cy=0;
@@ -388,7 +473,7 @@ const size=()=>{const w=innerWidth,h=innerHeight,d=devicePixelRatio||1;S=Math.ma
 const want=()=>{const c=(p,view,lo,hi)=>hi-lo<view?(lo+hi-view)/2:Math.max(lo,Math.min(hi-view,p-view/2));return[c(P.x,vw,0,W*T+(vw<W*T?60:0)),c(P.y-6,vh,-50,HH*T)]};
 const snap=()=>{[cx,cy]=want()};
 const flakes=Array.from({length:70},()=>({x:rnd()*320,y:rnd()*170,s:8+rnd()*14}));
-function draw(dt){const[wx,wy]=want(),k=1-Math.exp(-dt*7);cx+=(wx-cx)*k;cy+=(wy-cy)*k;const ox=Math.round(cx),oy=Math.round(cy);
+function draw(dt){if(!$('brief').hidden){slide();return}const[wx,wy]=want(),k=1-Math.exp(-dt*7);cx+=(wx-cx)*k;cy+=(wy-cy)*k;const ox=Math.round(cx),oy=Math.round(cy);
  v.setTransform(1,0,0,1,0,0);v.fillStyle='#14211c';v.fillRect(0,0,vw,vh);v.translate(-ox,-oy);
  {v.fillStyle='#506a6b';v.fillRect(ox,SN*T,vw,HH*T)}
  v.drawImage(world,0,0);
@@ -397,7 +482,7 @@ function draw(dt){const[wx,wy]=want(),k=1-Math.exp(-dt*7);cx+=(wx-cx)*k;cy+=(wy-
  const paws=m=>{for(const q of G.prints){v.globalAlpha=m*q.a*Math.min(1,(DRY-q.t)/5)*(q.sw?Math.max(0,1-q.sw*2):1);const x=Math.round(q.x+q.ox),y=Math.round(q.y+q.oy)-1;v.fillStyle='#bfe3e2';v.fillRect(x-1,y,3,2);v.fillRect(x-1,y-2,1,1);v.fillRect(x+1,y-2,1,1)}v.globalAlpha=1};paws(.9);
  cloth();critter();
  const ent=[...dogs.map(d=>({y:d.y,f(){sh(d.x,d.y);if(d.st=='sleep'){const h=d.giggle>0,X=Math.round(d.x-8+(h?Math.sin(G.t*42)*2.2:0)),Y=Math.round(d.y-10+(h?-Math.abs(Math.sin(G.t*15))*3:Math.sin(G.t*2)>0?1:0));v.drawImage(ZZ,X,Y);if(h){const k=(G.t*14|0)%2*3;v.fillStyle='#18211f';v.fillRect(X+12,Y-3+k,5,6);v.fillRect(X+1,Y-1+3-k,4,5);v.fillStyle='#fff3cf';v.fillRect(X+13,Y-2+k,3,4);v.fillRect(X+2,Y+3-k,2,3);v.fillStyle='#e2654a';v.fillRect(X+5,Y+8,2,1);v.fillRect(X+11,Y+8,2,1)}}else if(d.st=='drowsy'&&d.wait>3.3)v.drawImage(DOGS[d.i].yawn[0],Math.round(d.x-7),Math.round(d.y-13));else if(d.act&&d.act.k!='glance'){const a=DOGS[d.i][d.act.k];v.drawImage(a[(d.act.t*8|0)%a.length],Math.round(d.x-7),Math.round(d.y-13))}else v.drawImage(DOGS[d.i][dirOf(d.ang+(d.mv?0:d.look))][d.mv?1+(d.step/6|0)%2:0],Math.round(d.x-7),Math.round(d.y-13))}})),
-  {y:P.y,f(){sh(P.x,P.y);const X=Math.round(P.x),Y=Math.round(P.y);if(P.basket){const b=P.mv?(P.step/5|0)%2:0;if(P.tuck<1)drawTail(v,TAIL);v.drawImage(BAS,X-8,Y-12-b);if(P.mv){v.fillStyle='#fff8e4';v.fillRect(X-3,Y-5-b,2,2);v.fillRect(X+2,Y-5-b,2,2)}}else{const f=FOX[P.dir][P.mv?1+(P.step/6|0)%2:0],put=()=>v.drawImage(f,X-(P.dir=='l'?f.width-7:7),Y+1-f.height);if(P.dir=='u'){put();drawTail(v,TAIL)}else{drawTail(v,TAIL);put()}if(G.pie)v.drawImage(PIE,X-7,Y-22)}}}];
+  {me:1,y:P.y,f(){sh(P.x,P.y);const X=Math.round(P.x),Y=Math.round(P.y);if(P.basket){const b=P.mv?(P.step/5|0)%2:0;if(P.tuck<1)drawTail(v,TAIL);v.drawImage(BAS,X-8,Y-12-b);if(P.mv){v.fillStyle='#fff8e4';v.fillRect(X-3,Y-5-b,2,2);v.fillRect(X+2,Y-5-b,2,2)}}else{const f=FOX[P.dir][P.mv?1+(P.step/6|0)%2:0],put=()=>v.drawImage(f,X-(P.dir=='l'?f.width-7:7),Y+1-f.height);if(P.dir=='u'){put();drawTail(v,TAIL)}else{drawTail(v,TAIL);put()}if(G.pie)v.drawImage(PIE,X-7,Y-22)}}}];
  if(G.toy){const o=G.toy,p=Math.min(1,o.t/.4);ent.push({y:o.y-4,f(){v.drawImage(TOY,Math.round(o.x0+(o.x-o.x0)*p-7),Math.round(o.y0+(o.y-o.y0)*p-5-Math.sin(p*Math.PI)*14))}})}
  ent.sort((a,b)=>a.y-b.y).forEach(e=>e.f());
  v.drawImage(shade[still?0:(G.t*5|0)%3],0,0);paws(.4);v.globalAlpha=.6;ent.forEach(e=>e.f());v.globalAlpha=1;
@@ -409,11 +494,17 @@ function draw(dt){const[wx,wy]=want(),k=1-Math.exp(-dt*7);cx+=(wx-cx)*k;cy+=(wy-
  if(G.cosy&&G.mode=='play'){v.fillStyle='#fff3dc';for(let i=0;i<4;i++){const p=(G.t*.8+i/4)%1;v.globalAlpha=.8*(1-p);v.fillRect(P.x-7+i*4+Math.sin(p*6+i)*1.5|0,P.y-4-p*15|0,2,2)}v.globalAlpha=1}
  if(G.tk&&G.tk.t<.7){G.tk.t+=dt;const k=2+G.tk.t*13,X=Math.round(G.tk.x),Y=Math.round(G.tk.y);v.fillStyle='#ffe27a';for(let i=0;i<8;i++){const a=i*Math.PI/4,n=i%2?2:3;v.fillRect(X+Math.cos(a)*k-1|0,Y+Math.sin(a)*k-1|0,n,n)}v.fillStyle='#fff8e4';if(G.tk.t<.25)v.fillRect(X-2,Y-2,4,4)}
  if(!still){v.fillStyle='#f2f8f0';for(const f of flakes){f.y+=f.s*dt;if(f.y>160){f.y=0}v.fillRect((f.x+Math.sin(f.y/14)*5)|0,SN*T+f.y|0,f.s>16?2:1,f.s>16?2:1)}}
+ if(G.sim>0)dissolve(ox,oy,ent.find(e=>e.me));
  if(G.mode=='fade'||G.fade>0){v.setTransform(1,0,0,1,0,0);v.fillStyle=`rgba(10,20,16,${Math.min(1,G.fade)})`;v.fillRect(0,0,vw,vh)}
  {const on=G.mode=='play'&&!G.alert&&Math.hypot(P.x-PX,P.y-PY-14)<36,b=$('look');if(b.hidden==on)b.hidden=!on;if(on){b.style.left=(PX-ox)*S+'px';b.style.top=(PY-6-oy)*S+'px'}}
  radar()}
 const cloth=()=>{v.save();v.translate(-48,0);const t=G.tug>0?Math.sin(G.t*30)*2.4:still?0:Math.sin(G.t*1.7)*.5;v.fillStyle='#18211f';v.fillRect(199,256,3,3);for(let j=0;j<11;j++){const w=j<2?12:12-(j-1)*1.25,o=t*j/10;v.fillStyle='#18211f';v.fillRect(Math.round(200.5-w/2+o)-1,258+j,Math.round(w)+2,j==10?2:1);v.fillStyle=j<2?'#ee7a5c':'#d4583f';v.fillRect(Math.round(200.5-w/2+o),258+j,Math.round(w),1)}v.fillStyle='#f3ead2';v.fillRect(197+t*.3|0,262,1,1);v.fillRect(203+t*.3|0,262,1,1);v.fillRect(200+t*.5|0,265,1,1);v.restore()};
 const critter=()=>{const m=G.mouse;if(!m)return;const al=v.globalAlpha;v.globalAlpha=al*Math.max(0,Math.min(m.a,1-m.out));const up=Math.abs(m.dy)>Math.abs(m.dx)*1.2&&!(m.w>0),X=Math.round(m.x),Y=Math.round(m.y),b=m.w>0?0:(G.t*16|0)%2;v.fillStyle='#e39a86';if(up){v.fillRect(X,Y+2,1,4);v.fillRect(X+(b?1:-1),Y+6,1,2);v.drawImage(MU,X-3,Y-3+b)}else{const l=m.dx<0;v.fillRect(l?X+4:X-7,Y-b,3,1);v.fillRect(l?X+6:X-8,Y-1-b,1,1);v.drawImage(l?MSL:MS,X-4,Y-3-b)}v.globalAlpha=al};
+/* the simulation switches off tile by tile, from the edges in to Bramble, leaving a bare green grid */
+const dissolve=(ox,oy,fox)=>{const p=still?2:G.sim/1.7;for(let y=Math.floor(oy/T);y*T<oy+vh;y++)for(let x=Math.floor(ox/T);x*T<ox+vw;x++){const e=p-Math.max(0,1-Math.hypot(x*T+8-P.x,y*T+8-P.y)/T/14)*.85-Math.abs(x*7+y*13)%11/11*.15;if(e<0)continue;const X=x*T,Y=y*T;
+  v.fillStyle=e<.05&&!still?'#9fe8aa':'#0c1c14';v.fillRect(X,Y,T,T);v.fillStyle='#1d4231';v.fillRect(X,Y,T,1);v.fillRect(X,Y,1,T);if(x>=0&&x<W&&y>=0&&y<H&&solid(x,y)){v.fillStyle='#2f6b4a';v.fillRect(X+3,Y+3,10,1);v.fillRect(X+3,Y+12,10,1);v.fillRect(X+3,Y+3,1,10);v.fillRect(X+12,Y+3,1,10)}}
+ fox.f();const g=G.sim-2.5;if(g>0&&g<.7){v.fillStyle='#ffe27a';for(let i=0;i<8;i++){const a=i*Math.PI/4;v.fillRect(P.x+Math.cos(a)*(4+g*16)-1|0,P.y-18+Math.sin(a)*(4+g*16)-1|0,2,2)}}
+ if(G.sim>1.6&&$('end').hidden){const s='Simulation complete'.slice(0,still?99:(G.sim-1.6)*26|0);v.font='700 12px "Pixelify Sans",monospace';const w=v.measureText('Simulation complete').width,X=Math.round(ox+(vw-w)/2),Y=Math.round(oy+vh*.24);v.fillStyle='#0c1c14';v.fillRect(X-6,Y-15,w+12,22);v.fillStyle='#9fe8aa';v.fillText(s,X,Y)}};
 const sh=(x,y)=>{v.fillStyle='#0b151070';v.fillRect(Math.round(x)-6,Math.round(y)-1,12,3)};
 const ra=$('radar').getContext('2d');
 const Z=6,RMAP=mk(W*Z,29*Z);{const g=RMAP.getContext('2d');g.fillStyle='#0c1c14';g.fillRect(0,0,W*Z,29*Z);for(let y=0;y<29;y++)for(let x=0;x<W;x++){const c=at(x,y);g.fillStyle=c=='#'?'#35694b':c=='h'?'#173324':solid(x,y)?'#22452f':y>=SN?'#10261c':'#0c1c14';g.fillRect(x*Z,y*Z,Z,Z)}}
@@ -446,13 +537,14 @@ function poster(){const c=$('poster');c.width=vw;c.height=vh;const g=c.getContex
 /* ---------- loop ---------- */
 const put=(id,s,x=0,y=0,k=1)=>{const g=$(id).getContext?$(id).getContext('2d'):$(id).querySelector('canvas').getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(s,x,y,s.width*k,s.height*k)};
 $('snap').getContext('2d').drawImage(PHOTO,0,0);{const g=$('look').querySelector('canvas').getContext('2d');g.drawImage(PHOTO,0,0,36,27)}if(!matchMedia('(pointer:coarse)').matches)$('look').querySelector('span').textContent='Look (F)';G.photo=store('pie-photo-2')=='1';
-put('f0',FOX.d[0]);put('f1',HEDGE);put('toy',TOY,0,2);put('basket',BAS);put('prize',PIE,0,4,2);
-const b0=+store('pie-best-fox');if(b0)$('best').textContent='Best time '+clock(b0);
+put('f0',FOX.d[0]);put('f1',HEDGE);put('toy',TOY,0,2);put('basket',BAS);
+menu();
 function tick(dt){G.t+=dt;crackle(dt);tailStep(dt);
  if(G.mode=='play'){G.hint-=dt;$('hint').hidden=!(G.hint>0)||J.id!==null;update(dt);if(G.fade>0)G.fade=Math.max(0,G.fade-dt*2)}
+ else if(G.mode=='sim')simStep(dt);
  else if(G.mode=='fade'){G.fade+=dt*1.3;if(G.fade>=1.2){const t=G.caught;reset();snap();G.mode='play';$('state').textContent='All quiet';$('state').className='';if(t==1)say([[1,"They walked you to the door and gave you a biscuit, didn't they?"],[0,"...It was a good biscuit."],[1,"The pie's back on the table. Try again, dear. "+(G.bump?"Hide beside their path, not on it.":"Watch where they're looking.")]])}}}
 let last=0;const loop=n=>{const dt=Math.min(.05,(n-last)/1000||0);last=n;if(G.mode!='title'){tick(dt);draw(dt)}requestAnimationFrame(loop)};
 addEventListener('resize',size);reset();size();requestAnimationFrame(loop);
-window.pieGame={RUNS,PX,PY,M,TAIL,onRouteAny:()=>dogs.some(onRoute),G,P,J,keys,tick,path,tile,ctr,get dogs(){return dogs}};
+window.pieGame={SAVE,STAGES,checkpoint,go,RUNS,PX,PY,M,TAIL,onRouteAny:()=>dogs.some(onRoute),G,P,J,keys,tick,path,tile,ctr,get dogs(){return dogs}};
 }
 </script></body></html>
