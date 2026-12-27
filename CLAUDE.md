@@ -91,6 +91,7 @@ I may ask for changes from Claude on my phone, in a cloud session. Everything ne
 
 - Work on a branch, test it (see Testing below), then open a pull request with a plain-words summary and a screenshot if you can.
 - GitHub Pages publishes the `main` branch at https://thecordmeister.github.io/operation-warm-pie/. Merging to `main` makes a change live a minute or so later. Merge only when I say "put this online".
+- When a change is ready, end your reply with a clickable question card (the AskUserQuestion tool, where it is available) with the options **Put this online** and **Not yet**, so I can tap instead of typing. Choosing **Put this online** counts as saying it. I can also tap **Merge pull request** on GitHub myself.
 - Then send me the live link with the matching shortcut, for example `?stage=1-1`, so I can tap straight to what changed.
 - Keep replies short: what changed, and what to try.
 
