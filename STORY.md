@@ -1,0 +1,110 @@
+# Operation Warm Pie: story bible
+
+Dec 26, 2026
+
+## Premise
+
+Operation Warm Pie is a cozy pixel-art stealth game told as a covert-ops thriller. It borrows the shape of Metal Gear Solid (a lone operative, a voice on the radio, a rogue twin, a doomsday weapon), with original characters, names and story.
+
+Bramble, a retired fox spy, is called back by Nana Hedge, the voice of his old commander. He warms up in a training simulation of a snowy cabin, stealing its pie. Then Nana reveals that the real cabin’s pie held a strange glaze, and members of the Woodland Council have started collapsing after banquets. Bramble is sent into a mountain bakery taken over by a snow fox who looks just like him. Behind both stands the bakery that has fed the Council for generations, and the voice guiding him is not who he thinks.
+
+- **Format:** a series of stealth stages, each with a new mechanic tied to its setting and one hidden lore item on the longer route.
+- **Tone:** warm lamplight and nightcaps on the surface, conspiracy underneath. Getting caught is gentle; the story is not.
+- **Ending:** chosen by the player, with four conclusions.
+
+## Characters
+
+Each main character fills a role from the classic stealth formula, but their names, looks and secrets are their own.
+
+| Character | Role | What the player sees | What is hidden |
+| --- | --- | --- | --- |
+| Bramble | Lone operative | Retired orange fox spy, sharp nose, bushy white-tipped tail, red bandana | His bandana is dusted with Foxglaze. He is Meringue’s brother and doesn’t know it |
+| Nana Hedge | Handler on the radio | A kind old hedgehog who guides every mission | A Guild simulation built from Bramble’s real old commander, who hasn’t spoken to him since he retired seven years ago |
+| Meringue | Rival and mirror | White snow fox, same face and bandana as Bramble, leads the rogue crew | Bramble’s sister. She knows; he doesn’t. She’s shocked to learn he never knew, then plays it off smugly. Wants to bring down the Council and build a new order |
+| Dumpling | Sleeping guard | Purple-capped dog who naps by the cabin pie | Works for Meringue; hesitates before raising the alarm on Bramble |
+| Head baker | Hostage | The Frostmill’s chief baker, held by Meringue’s crew | Knows how Foxglaze is made; collapses from it mid-conversation |
+| Ottercon | Ally | Jittery otter engineer who loves Japanese culture and knows the Frostmill’s machines | Helped build the Great Whisk |
+| Nutter | Ally | Young squirrel soldier whom Nana trusts more than she should | Grandchild of Bramble’s real old commander, the one Nana is built from |
+
+**Bosses** in Meringue’s crew each test one stealth skill:
+
+- **The cat** reads your habits and punishes routes you repeat.
+- **The owl** snipes from above a wide snowfield.
+- **The bear** tracks your scent, not your movement.
+
+## Factions
+
+Three sides pull at Bramble, and each believes it is protecting something.
+
+- **The Guild** owns the Frostmill and has baked for the Council for generations. It made Foxglaze to quietly remove Council members who planned to move the contract to a cheaper subcontracted bakery. It built the Nana simulation to steer Bramble.
+- **The Woodland Council** governs the forest. Its members are the targets: first the ones voting to switch bakeries, then, under Meringue’s threat, all of them.
+- **Meringue’s crew** has seized the Frostmill and its stock of Foxglaze. Meringue wants to topple the Council and the order around it, and start a new one.
+
+## The truth
+
+The Guild is using Bramble to deliver Foxglaze to Meringue, so it can remove the rebel and keep its contract in one move. Players learn this only in pieces, and never all at once from a single character.
+
+1. **Foxglaze** is a sweet glaze, keyed to each target, that only harms the animals it was made for. The Guild used it on the Council members voting to switch bakeries.
+2. **The cabin** Bramble plays through is a training simulation, built from a real cabin. The real cabin’s pie carried a sample. Dumpling, Meringue’s agent, was guarding it, and Nutter recovered it for the lab.
+3. **Nana Hedge** is a simulation of Bramble’s real old commander, about whom little is known. They last spoke when Bramble retired, seven years ago. The Guild runs Nana to keep Bramble trusting and moving.
+4. **The bandana** Bramble wears was dusted with Foxglaze keyed to Meringue. The closer he gets to her, the closer he brings her death.
+5. **Meringue and Bramble** are siblings, separated young. Meringue has always known; Bramble never did. The second bandana in the cabin is the matching one.
+6. **“Coconut”** is the password to the Frostmill’s back door. Coconut Cove was a holiday Meringue and Dumpling took.
+7. **The lemon tart job** stays a passing mention, saved for a future game in the series. Keep every reference to it vague so it never needs a retcon.
+
+## Stages
+
+The game runs from a tutorial cabin to the Frostmill and its weapon. Each level is split into several stages of 5 to 10 minutes, and every stage ends at a checkpoint. Only the cabin is built so far.
+
+| Stage | Story beat | New mechanic | Status |
+| --- | --- | --- | --- |
+| 0. Snowy cabin (training simulation) | Practise in a simulation of a real cabin by stealing its pie. Find the photo of Dumpling and Meringue | Creep, run, basket, squeaky bone, wet paw prints, the hearth, tail quirks | Built |
+| 1. Briefing | Nana reports the lab result and the Council collapses, and sends Bramble to the Frostmill | Radio briefing only | Planned |
+| 2. Loading dock | Sneak in through the icy dock. “Coconut” opens the back door | Ice that slides, patrols on a lake shore | Planned |
+| 3. Hostage | Find the head baker. He collapses mid-sentence. Nana’s portrait glitches | A guided rocket shaped like a whipped cream can, which the player steers like a remote-controlled missile | Planned |
+| 4. Allies | Meet the otter engineer and the young soldier | A rolling pin, a new weapon that knocks guards out without killing them | Planned |
+| 5. Bosses | The cat, the owl and the bear | Habit-reading, sniper sightlines, scent tracking | Planned |
+| 6. The Great Whisk | Find the walking mixer that can launch a pie anywhere in the forest | Combine every mechanic to beat the walking mixer | Planned |
+| 7. Finale | Face Meringue. The siblings reveal and the bandana twist. Choose an ending | Ending choice | Planned |
+
+**Lore items** are baking tools, and each gives Bramble a stealth ability. Each also comes with a torn recipe card in the siblings’ mother’s handwriting. Together the cards tell Meringue’s side of the story, and finding every one unlocks the Exposure ending.
+
+| Item | Ability | Found in |
+| --- | --- | --- |
+| Flour sack | Throw a white cloud that blinds a guard for a few seconds | 2. Loading dock |
+| Piping bag | Pipe a fake trail of icing that sends trackers the wrong way | 3. Hostage, near the head baker |
+| Cookie cutter | Cut fox-sized holes through thin walls to open shortcuts | 4. Allies, Ottercon’s workshop |
+| Egg timer | Show a countdown on the radar for when each patrol turns | 4. Allies, the Frostmill offices |
+| Cinnamon stick | Hide your scent from the bear and from tracking dogs | 5. Bosses, before the bear |
+| Oven mitt | Grab hot things and quietly turn metal door handles | 6. The Great Whisk, in the ovens |
+
+**Easter egg:** hidden frog figurines to find, as a nod to the frog collectibles in Metal Gear Solid 3. They use an original frog design rather than copies of the originals.
+
+## Reveals and clues
+
+Every secret is seeded in the cabin, so a replay rewards the player who noticed.
+
+| Secret | Seed in the cabin | Where it pays off |
+| --- | --- | --- |
+| Siblings | Photo of Meringue in Bramble’s bandana; Bramble says it’s like seeing himself in snow; the second bandana by the fire | Finale |
+| Dumpling works for Meringue | He mumbles “coconut...” in his sleep; he hesitates before raising the alarm; he’s in the photo | Loading dock and later stages |
+| Nana is a simulation | She pauses before “...Plenty of foxes have ears, dear.” To add: one frame of static on her portrait | Hostage stage: her portrait breaks up and her voice turns synthetic when Bramble asks about the bandana |
+| The bandana carries Foxglaze | The matching bandana; Nana never explains it | Finale |
+| “Coconut” is a password | Dumpling’s sleep talk; the photo’s caption | Loading dock back door |
+
+## Endings
+
+The player picks the ending in the finale, and choices along the way unlock or color it. The game takes no side.
+
+| Ending | What Bramble does | Outcome | Unlocked by |
+| --- | --- | --- | --- |
+| Loyal | Hands Meringue over | The Council survives, the Guild quietly wins, and Bramble never learns the whole truth | Always available |
+| Revolution | Joins Meringue | The Council falls and her new order begins, for better or worse | Always available |
+| Walk away | Stops the Great Whisk and refuses both sides | Bramble leaves alone into the snow | Always available |
+| Exposure | Reveals the Guild’s role and destroys the Foxglaze | The siblings leave together | Every lore item found |
+
+Smaller choices could also shape these, such as sparing bosses, never being spotted, or earning Dumpling’s trust.
+
+## Open questions
+
+- [ ] How many stages does each level have, and where do the checkpoints fall?

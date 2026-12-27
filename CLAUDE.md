@@ -1,0 +1,58 @@
+# Operation Warm Pie
+
+A cozy, top-down pixel-art stealth game in the shape of the original Metal Gear Solid. Bramble, a retired fox spy, sneaks past sleepy dogs, guided by Nana Hedge on the radio. It runs in the browser, phone first, and is hosted on GitHub Pages.
+
+The full story, characters, secrets, levels, lore items and endings are in `STORY.md`. Read it before writing any dialogue or designing a level. It is the source of truth; if a request conflicts with it, ask.
+
+## Working with me
+
+- I'm the designer, not a programmer. Describe changes in terms of what the player sees and feels, not code.
+- I give notes like "the dogs move too fast" or "the tickling should be more obvious". Make the change, test it, and tell me in plain words what changed and what to try.
+- When a note is ambiguous or touches the story, ask one short question first.
+- After a change, tell me how to see it (which level and stage, or which debug shortcut).
+
+## Tech
+
+- Plain HTML, CSS and JavaScript. No build step, no frameworks, no npm dependencies. Everything must keep working when the files are served as static files by GitHub Pages.
+- `index.html` is the whole game today: the snowy cabin tutorial. All art is drawn in code (pixel sprites from string arrays, the map from an ASCII grid), and all sound is generated with the Web Audio API. Keep it that way: no image or audio files unless I ask.
+- The only outside resource is the Pixelify Sans font from Google Fonts, with a monospace fallback.
+- Target: a phone in portrait, touch controls (drag anywhere for a virtual stick, on-screen buttons), and also desktop keyboard.
+
+### Code map of `index.html`
+
+The script is one block, split by `/* ---------- name ---------- */` comments, in this order: sprites, tail (rope physics), the photo in the study, map (ASCII grid `M`, legend in `solid`/`opaque`/`walk`), sound, game state (`G` game, `P` player, dog routes), input, mouse, update (all dog AI), draw, title poster, loop.
+
+Dog AI is a state machine per dog: `patrol`, `look`, `check`, `sniffing`, `trail`, `chase`, `search`, `back`, `sleep`, `drowsy`, `waver`. The shared alert (`G.hunt`, 10-second `CALM` countdown) makes the other dogs search after a delay.
+
+`window.pieGame` exposes state and `tick(dt)` for automated tests. Keep it.
+
+### Behaviour already tuned with me (don't change without asking)
+
+- Patrol speed 17 px/s, chase 58, creep up to 36, run 64, tiptoe 10 to 22.
+- Wet paws leave prints until Bramble warms at the hearth for 5 seconds. Partway through, the living-room dog catches the scent and follows the prints.
+- Basket: the tail must be tucked (1 second still) to hide. A dog that bumps a basket on its path catches you. Dogs leave their route to sniff a basket they see.
+- Stopping dead from a run swishes the tail and can draw a glance. Tiptoeing sweeps prints away.
+- Dumpling wakes on the 2nd or 3rd tail tickle, or on creeping or running near him. He is groggy for about 5 seconds, and hesitates half the time before raising the alarm.
+- Vision cones show only on the radar, never in the room. The radar jams during a chase.
+
+## Where we're going
+
+1. Turn the game into levels, each split into stages of 5 to 10 minutes. Every stage ends at a checkpoint that saves progress (localStorage is fine; it must not crash if storage is blocked).
+2. Keep the cabin as Level 0, the tutorial. In the story it is a training simulation, so it can end with a short "simulation complete" moment.
+3. Build Level 1 (briefing, then the Frostmill loading dock) next. See the Stages table in `STORY.md`.
+4. When the code outgrows one file, split it into plain ES modules (`<script type="module">`) and a folder per level. No bundler.
+
+## Rules for content
+
+- All characters, names, art and music are original. The game nods to Metal Gear Solid's structure, but never copies its characters, names, art, sound or text. The frog Easter egg uses our own frog design.
+- No real people or real politics. The Woodland Council is the only government.
+- Getting caught is gentle (escorted to the door, a biscuit). The rolling pin knocks out, never kills.
+- `STORY.md` holds spoilers. Never put its secrets into player-facing text before the stage where they're revealed.
+
+## Testing
+
+Before telling me something is done:
+
+- Open the game in a headless browser (Playwright, if installed) at a phone size of 390 by 720 and take a screenshot of what changed. Look at it.
+- Check the console for errors.
+- For AI or difficulty changes, run the game fast through `window.pieGame.tick(1/60)` and report numbers, such as how often a dog notices you, or whether a careful player can still finish without being seen.

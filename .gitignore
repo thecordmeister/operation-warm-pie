@@ -1,0 +1,4 @@
+# To keep the story secret in a public repository, remove the # from the next line.
+# Claude Code on your own computer can still read the file; cloud sessions can't.
+# STORY.md
+.DS_Store
