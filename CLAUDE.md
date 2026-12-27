@@ -37,6 +37,7 @@ Designer shortcuts, added to the end of the address: `?stage=1-1` opens a stage,
 - Patrol speed 17 px/s, chase 58, creep up to 36, run 64, tiptoe 10 to 22.
 - Wet paws leave prints until Bramble warms at the hearth for 5 seconds. Partway through, the living-room dog catches the scent and follows the prints.
 - Basket: the tail must be tucked (1 second still) to hide. A dog that bumps a basket on its path catches you. Dogs leave their route to sniff a basket they see.
+- A guard who hears something (a running step, a knock, the bone, a sneeze, a bonk) stops, turns toward it and shows a ? for 0.5 to 1 s before walking over to look. Every stage.
 - Stopping dead from a run swishes the tail and can draw a glance. Tiptoeing sweeps prints away.
 - Dumpling wakes on the 2nd or 3rd tail tickle, or on creeping or running near him. He is groggy for about 5 seconds, and hesitates half the time before raising the alarm.
 - Vision cones show only on the radar, never in the room. The radar jams during a chase.

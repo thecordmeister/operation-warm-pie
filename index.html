@@ -137,7 +137,7 @@ h1{margin:0;font-size:clamp(42px,12vw,68px);line-height:.98;font-weight:700;max-
 </div></div>
 <div id="end" hidden><h2 id="etitle"></h2><dl id="score"></dl><p id="rank"></p><div class="btns"><button class="go" id="onward"></button><button id="again"></button></div><small id="saved" role="status"></small></div>
 <div id="title"><canvas id="poster"></canvas><div><h1>Operation Warm Pie</h1><p>One fox. Four sleepy dogs.<br>One blueberry pie.</p></div>
-<div class="f"><div class="btns"><button class="go" id="play">Start sneaking</button><button id="stages" hidden>Stages</button></div><small id="best">Best with sound on</small><small id="ver">Version: 27 Dec, 13:10</small></div></div>
+<div class="f"><div class="btns"><button class="go" id="play">Start sneaking</button><button id="stages" hidden>Stages</button></div><small id="best">Best with sound on</small><small id="ver">Version: 27 Dec, 13:30</small></div></div>
 <div id="pick" hidden><h2>Stages</h2><div id="list"></div><button id="unpick">Back</button></div>
 
 <script>
@@ -356,7 +356,9 @@ const near=(x,y)=>{let b=null,bd=1e9;for(let j=0;j<SN;j++)for(let i=0;i<W;i++)if
 const sight=(x0,y0,x1,y1)=>{for(const c of G.clouds||[])if(c.on&&c.t<c.life-.4){const dx=x1-x0,dy=y1-y0,k=Math.max(0,Math.min(1,((c.x-x0)*dx+(c.y-y0)*dy)/(dx*dx+dy*dy||1)));if(Math.hypot(x0+dx*k-c.x,y0+dy*k-c.y)<c.r*.8)return false}const n=Math.ceil(Math.hypot(x1-x0,y1-y0)/3);for(let i=1;i<n;i++)if(op(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n))return false;return true};
 const adiff=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const RANGE=70,HALF=.56;
-const hear=(x,y,r,toy)=>{G.rings.push({x,y,r,t:0});for(const d of dogs){if(d.st=='chase'||Math.hypot(d.x-x,d.y-y)>r||d.st=='drowsy'||d.st=='out')continue;if(d.st=='sleep'){rouse(d);continue}const n=near(x,y);if(!send(d,...n))continue;if(d.st!='look')sfx.hm();d.act=null;d.st='look';d.toy=!!toy;d.wait=toy?4:1.8;d.mark=1.2;d.bub='?'}};
+const hear=(x,y,r,toy)=>{G.rings.push({x,y,r,t:0});for(const d of dogs){if(d.st=='chase'||Math.hypot(d.x-x,d.y-y)>r||d.st=='drowsy'||d.st=='out')continue;if(d.st=='sleep'){rouse(d);continue}const n=near(x,y);if(!send(d,...n))continue;d.act=null;d.toy=!!toy;d.sx=x;d.sy=y;
+  /* a guard who hears something first stops, turns toward it and wonders for half a second to a second; one already looking just turns and goes */
+  if(d.st=='look'){d.wait=toy?4:1.8;d.mark=1.2;d.bub='?'}else if(d.st!='heard'){sfx.hm();d.st='heard';d.look=0;d.wait=.5+Math.random()*.5;d.mark=d.wait+.3;d.bub='?'}}};
 /* say(lines, done, cut): radio calls use the codec panel; cut=true is a cutscene, played in the open with the game in the top half and the words in the bottom half */
 const say=(q,done,cut)=>{G.mode='radio';let i=0,n=0,tm=0;keys.clear();drop();$('radio').hidden=false;G.cut=!!cut;$('radio').classList.toggle('cut',!!cut);$('skip').textContent=cut?'Skip scene':'Skip call';if(cut)show(false);else sfx.ring();
  const line=()=>{const[w,s,pic,act]=q[i];act?.();if(pic&&pic!=G.slide){G.slide=pic;G.slideT=G.t;sfx.slide()}$('f0').className=w?'':'on';$('f1').className=w?'on':'';$('who').textContent=(w==2?'Head baker':w==4?'Sgt. Thistle':w==5?'Nutter':w==6?'Ottercon':w?'Nana Hedge':'Bramble')+(G.cut&&(w==1||w==3)?', on the radio':'');$('who').classList.toggle('far',!!G.cut&&(w==1||w==3));$('radio').classList.toggle('far',!!G.cut&&(w==1||w==3));face(w);n=0;clearInterval(tm);$('next').textContent=i==q.length-1?'Over and out':'Next';
@@ -428,7 +430,7 @@ function update(dt){G.time+=dt;
  if(G.toy){const o=G.toy,was=o.t;o.t+=dt;if(was<.4&&o.t>=.4){sfx.squeak();hear(o.x,o.y,100,1)}if(o.t>o.life)G.toy=null}
  LV.tick?.(dt);if(G.mode!='play')return;
  let hunting=false,uneasy=false,trail=false;
- if(G.hunt){G.calm+=dt;if(G.calm>=CALM){G.hunt=false;if(LV.id!='cabin'){const o=dogs.find(o=>o.st!='sleep'&&o.st!='drowsy');if(o)G.zs.push({x:o.x,y:o.y-17,t:0,s:'Just the wind off the lake.'})}for(const d of dogs){d.call=0;if(d.st=='search'||d.st=='chase'||d.st=='look'&&!d.toy){d.st='back';d.look=0;d.mark=1;d.bub='z';home(d)}}}}
+ if(G.hunt){G.calm+=dt;if(G.calm>=CALM){G.hunt=false;if(LV.id!='cabin'){const o=dogs.find(o=>o.st!='sleep'&&o.st!='drowsy');if(o)G.zs.push({x:o.x,y:o.y-17,t:0,s:'Just the wind off the lake.'})}for(const d of dogs){d.call=0;if(d.st=='search'||d.st=='chase'||d.st=='heard'&&!d.toy||d.st=='look'&&!d.toy){d.st='back';d.look=0;d.mark=1;d.bub='z';home(d)}}}}
  for(const d of dogs){d.mv=0;d.mark=Math.max(0,(d.mark||0)-dt);d.sniff=Math.max(0,d.sniff-dt);d.grace=Math.max(0,d.grace-dt);d.nose=Math.max(0,d.nose-dt);d.groggy=Math.max(0,d.groggy-dt);
   if(d.st=='out'){d.see=0;napping(d,dt);continue}
   if(d.dazed>0){d.dazed-=dt;d.see=0;d.look=0;continue}
@@ -455,6 +457,7 @@ function update(dt){G.time+=dt;
   else if(d.st=='search'){if(follow(d,31,dt)){d.wait+=dt;d.look=Math.sin(d.wait*4)*.9;if(d.wait>1.5){d.wait=0;d.look=0;hunt(d)}}else{d.look=Math.sin(G.t*3+d.i)*.35;d.wait=0}}
   else if(d.st=='waver'){uneasy=true;d.wait-=dt;d.ang+=adiff(Math.atan2(dy,dx),d.ang)*Math.min(1,dt*4);if(d.wait<=0){d.st='back';d.see=sees?1:.2;home(d)}}
   else if(d.st=='drowsy'){d.wait-=dt;if(d.wait<3.3){if(q<90)d.ang+=adiff(Math.atan2(dy,dx),d.ang)*Math.min(1,dt*.75);d.look=Math.sin(d.wait*2)*.25}if(d.wait<=0){d.look=0;d.st='back';home(d)}}
+  else if(d.st=='heard'){uneasy=true;d.look=0;d.ang+=adiff(Math.atan2(d.sy-d.y,d.sx-d.x),d.ang)*Math.min(1,dt*7);d.wait-=dt;if(d.wait<=0){d.st='look';d.wait=d.toy?4:1.8;d.mark=.8;d.bub='?'}}
   else if(d.st=='look'){uneasy=true;d.look=0;if(follow(d,31,dt)){d.wait-=dt;if(d.toy&&G.toy){d.ang=Math.atan2(G.toy.y-d.y,G.toy.x-d.x)||d.ang;if(d.wait%.8<dt)sfx.squeak()}else d.look=Math.sin(d.wait*3)*.9;if(d.wait<=0){d.look=0;d.st='back';home(d)}}}
   else if(d.st=='check'){uneasy=true;if(q<18&&sight(d.x,d.y-4,P.x,P.y-3)){if(hid){d.st='sniffing';d.wait=2.4;sfx.sniff();d.mark=2.2;d.bub='~'}}else if(follow(d,20,dt)){d.st='look';d.toy=false;d.wait=1.6}}
   else if(d.st=='sniffing'){d.wait-=dt;d.ang=Math.atan2(dy,dx);if(!hid)d.see=Math.max(d.see,.6);if(d.wait<=0){d.st='back';d.sniff=12;d.grace=1.6;home(d);d.mark=1;d.bub='z'}}
@@ -1074,7 +1077,7 @@ const radarMap=L=>{const c=mk(W*Z,L.H*Z),g=c.getContext('2d');for(let y=0;y<L.H;
 const RCOL={a:'#e2654acc',s:'#f0b660b8',p:'#9fe8aa8c'};
 function radar(){if($('hud').hidden)return;const ro=LV.id=='cabin'?0:Math.max(0,Math.min(H-29,P.y/T-14.5)),p=n=>n/T*Z,q=n=>(n/T-ro)*Z;ra.fillStyle='#0c1c14';ra.fillRect(0,0,120,174);ra.drawImage(RMAP,0,-ro*Z|0);
  if(G.alert){for(let i=0;i<800;i++){ra.fillStyle=Math.random()<.5?'#4c2a22':'#8a4436';ra.fillRect(Math.random()*120|0,Math.random()*174|0,4,1)}ra.fillStyle='#0c1c14';ra.fillRect(12,74,96,26);ra.fillStyle='#f09a80';ra.font='700 18px "Pixelify Sans",monospace';ra.textAlign='center';ra.fillText('No signal',60,93);return}
- for(const d of dogs){if(!blind(d)&&d.st!='sniffing'){const a=d.ang+d.look;ra.fillStyle=RCOL[['search','look','check','trail','waver'].includes(d.st)||d.see>.2||d.act?.k=='glance'?'s':'p'];ra.beginPath();ra.moveTo(p(d.x),q(d.y-4));
+ for(const d of dogs){if(!blind(d)&&d.st!='sniffing'){const a=d.ang+d.look;ra.fillStyle=RCOL[['search','look','heard','check','trail','waver'].includes(d.st)||d.see>.2||d.act?.k=='glance'?'s':'p'];ra.beginPath();ra.moveTo(p(d.x),q(d.y-4));
    for(let i=0;i<=16;i++){const b=a-HALF+HALF*i/8,c=Math.cos(b),n=Math.sin(b);let l=4;while(l<RANGE&&!op(d.x+c*l,d.y-4+n*l)&&d.y-4+n*l<SN*T)l+=3;ra.lineTo(p(d.x+c*l),q(d.y-4+n*l))}ra.fill()}
   ra.fillStyle=d.st=='sleep'||d.st=='out'?'#6fa583':'#f0b660';ra.fillRect(p(d.x)-2|0,q(d.y-4)-2|0,5,5)}
  if(LV.timer&&G.timerGot)for(const d of dogs)if(d.st=='patrol'&&d.r){const t=Math.ceil(turnIn(d));if(t<10)digit(ra,p(d.x)+4|0,q(d.y-4)-12|0,t)}
