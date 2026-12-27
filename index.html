@@ -36,7 +36,7 @@ button.go{background:var(--warm);border-color:var(--warm);color:#23160a;font-wei
 #stick{position:fixed;width:112px;height:112px;margin:-56px 0 0 -56px;border:2px solid #a9c2a3aa;border-radius:50%;background:#101b1766;pointer-events:none}
 #stick::before,#stick::after{content:"";position:absolute;inset:30px;border:2px dashed #a9c2a399;border-radius:50%}#stick::after{inset:13px;border-color:#f0b66099}
 #stick i{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--soft)}
-#hint{position:fixed;left:calc(var(--l) + 16px);bottom:calc(var(--b) + 22px);width:150px;font-size:15px;line-height:1.25;color:var(--ink);background:#101b17d0;padding:6px 10px;pointer-events:none}
+#hint{position:fixed;left:calc(var(--l) + 16px);bottom:calc(var(--b) + 106px);width:min(220px,60vw);font-size:15px;line-height:1.25;color:var(--ink);background:#101b17d0;padding:6px 10px;pointer-events:none}
 </style>
 <canvas id="view" aria-label="Game view: a snowy cabin seen from above"></canvas>
 <div id="hud" hidden>
@@ -424,7 +424,7 @@ const card=o=>{clear();show(false);G.mode='end';$('etitle').textContent=o.title;
  for(const[id,[label,fn]]of[['onward',o.main],['again',o.alt]]){$(id).textContent=label;$(id).onclick=()=>{wake();fn()}}
  $('saved').textContent=kept?'Checkpoint saved':"Checkpoint reached. This browser won't remember it after you close the page.";sfx.save();$('end').hidden=false;$('onward').focus({preventScroll:true})};const show=v=>{for(const i of['hud','acts'])$(i).hidden=!v;if(!v)$('hint').hidden=true;$('view').setAttribute('aria-label',LV.id=='dock'?'Game view: the Frostmill loading dock at night, seen from above':'Game view: a snowy cabin seen from above')};
 /* a stage always starts from its beginning; getting caught puts Bramble back there too */
-const cabin=(first=true,pie=false)=>{clear();useLevel(LV0);reset();$('knock').hidden=true;Object.assign(G,{time:0,caught:0,seen:0,told:0,rings:[],zs:[],mode:'play',hint:first?14:0,quick:pie});show(true);$('hint').textContent=matchMedia('(pointer:coarse)').matches?'Drag anywhere. Inside the small ring you tiptoe, past the outer ring you run.':'Arrow keys to creep. Hold C to tiptoe, Shift to run. Space for basket, E to squeak.';
+const cabin=(first=true,pie=false)=>{clear();useLevel(LV0);reset();$('knock').hidden=true;$('flour').hidden=true;Object.assign(G,{time:0,caught:0,seen:0,told:0,rings:[],zs:[],mode:'play',hint:first?14:0,quick:pie});show(true);$('hint').textContent=matchMedia('(pointer:coarse)').matches?'Drag anywhere. Inside the small ring you tiptoe, past the outer ring you run.':'Arrow keys to creep. Hold C to tiptoe, Shift to run. Space for basket, E to squeak.';
  if(pie){P.y=SN*T-2;P.dir='d';P.ang=Math.PI/2;G.pie=true;G.told=G.gap=1;tailHome();goal()}snap();if(first&&!pie)say(INTRO)};
 
 /* ---------- levels, stages and checkpoints ---------- */
@@ -638,7 +638,7 @@ const buildDock=L=>{const w=mk(W*T,L.HH*T),g=w.getContext('2d'),R=(c,x,y,ww,h)=>
  blob(g,5*T+15,24*T+6,4,'#18211f');blob(g,5*T+15,24*T+6,3,'#e2654a');blob(g,5*T+15,24*T+6,1.4,'#5a3d24');R('#fff3cf',5*T+12,24*T+6,2,1);R('#fff3cf',5*T+17,24*T+6,2,1);
  L.world=w;
  L.shade=[0,1,2].map(f=>{const c=mk(W*T,L.HH*T),h=c.getContext('2d');h.fillStyle='#0a1a40a0';h.fillRect(0,0,W*T,L.HH*T);h.globalCompositeOperation='destination-out';
-  for(const[x,y,r,a=1]of L.LIGHTS)for(let i=0;i<5;i++){h.globalAlpha=.24*a;h.beginPath();h.arc(x*T,y*T,Math.max(4,r+6-i*12+(f==2?2:f)),0,7);h.fill()}
+  for(const[x,y,r,a=1]of L.LIGHTS)for(let i=0;i<8;i++){h.globalAlpha=.15*a;h.beginPath();h.arc(x*T,y*T,Math.max(3,r+4-i*7+(f==2?2:f)),0,7);h.fill()}
   h.globalCompositeOperation='source-over';for(const[x,y,r,a=1,col='#ff9d45']of L.LIGHTS)for(let i=0;i<4;i++){h.globalAlpha=.06*a;h.fillStyle=col;h.beginPath();h.arc(x*T,y*T,Math.max(4,r-i*13+f),0,7);h.fill()}return c})};
 
 /* ---------- draw ---------- */
