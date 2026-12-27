@@ -69,6 +69,12 @@ Rules:
 
 Already met: the cabin (long way past the photo, or the fox-sized gap past Dumpling) the loading dock (in at the pier or by the boathouse, then through the fence hole, or up the searchlit center road, the hardest route, where the frog sits at the foot of the searchlight tower), and the hostage stage (rocket the oven panel and cross the cooled floor; round through the icy store room past the piping bag; or the scorching duct, the hardest route, with the second frog).
 
+## Music and sound standard
+
+- **Caution music in every stage:** whenever guards are searching, the music switches to urgent, tense caution music in the spirit of the classic stealth games (driving bass, kick and snare, brass stabs, a rising call), and it plays faster during a chase. Every new stage uses it, through `music()`. Calm music returns when the search ends.
+- **Each stage's calm sound fits its place:** the cabin has a light music-box waltz; the loading dock has no tune at all, only wind off the lake and snow crunching underfoot; the bakery keeps its warm bass line. A new stage gets its own calm sound.
+- All sound is made in code with the Web Audio API (no audio files).
+
 ## Rules for content
 
 - All characters, names, art and music are original. The game nods to Metal Gear Solid's structure, but never copies its characters, names, art, sound or text. The frog Easter egg uses our own frog design.

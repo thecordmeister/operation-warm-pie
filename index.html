@@ -33,6 +33,14 @@ button.go{background:var(--warm);border-color:var(--warm);color:#23160a;font-wei
 #acts button{width:clamp(62px,19vw,80px);height:clamp(62px,19vw,80px);padding:4px;display:grid;place-items:center;align-content:center;gap:2px;background:#16261fe6;font-size:15px;line-height:1.1}
 #acts button[aria-pressed=true]{background:var(--warm);color:#23160a;border-color:var(--warm)}
 #acts button:disabled{opacity:.45}
+#acts button.slot{width:clamp(74px,23vw,96px);height:clamp(74px,23vw,96px);position:relative;align-content:center;gap:1px;padding:4px 2px}
+#acts .slot small{font-size:12px;color:var(--soft);line-height:1}#acts .slot canvas{width:34px;height:30px}#acts .slot span{font-size:14px;line-height:1.05}
+#acts .slot b{position:absolute;top:3px;right:5px;font-size:14px;color:var(--warm)}#acts .slot.on{background:var(--warm);color:#23160a;border-color:var(--warm)}#acts .slot.on small{color:#23160a}
+#wheel{position:fixed;left:0;right:0;bottom:0;background:#08110de8;padding:14px 0 calc(var(--b) + 18px);display:grid;gap:10px;justify-items:center}
+#wheel p{margin:0;color:var(--warm);font-weight:700;font-size:19px}
+#wroll{width:100%;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px calc(50vw - 56px);scrollbar-width:none;touch-action:pan-x}#wroll::-webkit-scrollbar{display:none}
+#wroll button{flex:none;width:112px;min-height:118px;scroll-snap-align:center;display:grid;justify-items:center;align-content:center;gap:4px;background:var(--panel);transition:transform .12s,opacity .12s}
+#wroll button canvas{width:48px;height:42px}#wroll button i{font-style:normal;color:var(--warm);font-size:14px}#wroll button.mid{border-color:var(--warm);background:#22382c}
 #stick{position:fixed;width:112px;height:112px;margin:-56px 0 0 -56px;border:2px solid #a9c2a3aa;border-radius:50%;background:#101b1766;pointer-events:none}
 #stick::before,#stick::after{content:"";position:absolute;inset:30px;border:2px dashed #a9c2a399;border-radius:50%}#stick::after{inset:13px;border-color:#f0b66099}
 #stick i{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--soft)}
@@ -47,12 +55,18 @@ button.go{background:var(--warm);border-color:var(--warm);color:#23160a;font-wei
 <div id="stick" hidden><i></i></div>
 <div id="acts" hidden>
  <button id="knock" hidden><canvas width="14" height="12" style="width:28px;height:24px"></canvas><span>Knock</span></button>
+ <button id="wslot" class="slot"><small>Weapon</small><canvas width="16" height="14"></canvas><span></span><b></b></button>
+ <button id="islot" class="slot"><small>Item</small><canvas width="16" height="14"></canvas><span></span><b></b></button>
+</div>
+<div id="legacy" hidden>
+
  <button id="flour" hidden><canvas width="12" height="10" style="width:30px;height:25px"></canvas><span>Flour</span></button>
  <button id="cream" hidden><canvas width="5" height="9" style="width:12px;height:22px"></canvas><span>Cream</span></button>
  <button id="icing" hidden><canvas width="8" height="8" style="width:22px;height:22px"></canvas><span>Icing</span></button>
  <button id="toy"><canvas width="14" height="12" style="width:28px;height:24px"></canvas><span>Squeak</span></button>
  <button id="basket" aria-pressed="false"><canvas width="16" height="14" style="width:32px;height:28px"></canvas><span>Basket</span></button>
 </div>
+<div id="wheel" hidden><p id="wtitle"></p><div id="wroll"></div><div class="btns"><button id="wprev" aria-label="Previous">&larr;</button><button class="go" id="wpick">Choose</button><button id="wnext" aria-label="Next">&rarr;</button></div></div>
 
 <style>
 #radio{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;background:#08110dcc;padding:16px max(16px,var(--r)) calc(var(--b) + 20px) max(16px,var(--l))}
@@ -266,8 +280,32 @@ const noise=()=>{const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=b.ge
 const crackle=dt=>{if(!ac)return;if(!hearth){const b=noise(),o=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();o.buffer=b;o.loop=true;f.type='lowpass';f.frequency.value=520;g.gain.value=0;o.connect(f).connect(g).connect(ac.destination);o.start();hearth={g,b}}
  const q=Math.hypot(P.x-FX,P.y-FY),on=!mute&&LV.id=='cabin'&&(G.mode=='play'||G.mode=='radio'),near=on?Math.max(0,1-q/125)**1.4*(P.y>16.5*T?1:.25)*(G.mode=='radio'?.4:1):0;G.fire=near;hearth.g.gain.setTargetAtTime(near*.3,ac.currentTime,.12);
  pop-=dt;if(near>.02&&pop<=0){pop=.04+Math.random()**2*.5;const o=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime,d=.012+Math.random()*.04;o.buffer=hearth.b;f.type='highpass';f.frequency.value=900+Math.random()*2200;g.gain.setValueAtTime(near*(.5+Math.random()*1.6),t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(f).connect(g).connect(ac.destination);o.start(t,Math.random()*1.8,d+.02)}};
-document.addEventListener('visibilitychange',()=>{if(hearth)hearth.g.gain.setTargetAtTime(0,ac.currentTime,.03)});
+document.addEventListener('visibilitychange',()=>{if(hearth)hearth.g.gain.setTargetAtTime(0,ac.currentTime,.03);if(gale)gale.g.gain.setTargetAtTime(0,ac.currentTime,.03)});
 const TUNE=[110,0,165,0,147,0,131,165,110,0,196,0,165,0,123,0];let beat=0,bt=0;
+/* music. The cabin: a light music-box waltz in C, eighth notes in 3/4; a search turns it minor, with a ticking clock and a pulse.
+   The dock: no tune at all, only wind (see wind()), with the same tense pulse while the crew is searching. The bakery keeps the old bass line. */
+const mtof=n=>440*2**((n-69)/12);
+const WALTZ={step:.31,mel:[64,0,67,0,72,0, 71,0,69,0,67,0, 69,0,65,0,69,72, 67,0,0,0,64,0, 65,0,69,0,74,0, 72,0,71,0,69,0, 67,0,64,0,65,62, 60,0,0,0,0,0],
+ chords:[[48,60,64,67],[43,59,62,67],[41,57,60,65],[48,60,64,67],[50,62,65,69],[45,57,60,64],[43,59,62,65],[48,60,64,67]]};
+/* caution music, every stage, whenever the crew is searching: sixteenths in A minor, a driving bass, kick and snare, brass stabs, a rising call every fourth bar */
+const CAUTION={roots:[45,41,43,40],bass:[0,0,12,0,0,12,0,7,0,0,12,0,3,12,0,7],call:[69,0,72,0,74,0,76,0,77,0,76,0,74,0,72,0]};
+const hit=(hp,v,d)=>{if(!ac||mute)return;const o=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime;o.buffer=nbuf();f.type='highpass';f.frequency.value=hp;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(f).connect(g).connect(ac.destination);o.start(t,Math.random()*1.5,d+.02)};
+let mstep=0,mwas='';
+const music=(dt,hunting)=>{bt-=dt;if(bt>0)return;const mode=hunting?'chase':G.hunt?'tense':'calm';if(mode!=mwas){mwas=mode;mstep=0}
+ if(mode=='calm'&&LV.id!='cabin'){bt=1;if(LV.id=='dock')return;bt=.42;const f=TUNE[beat++%16];if(f)tone(f,.5,'triangle',.05);if(beat%16==9)tone(440,.9,'sine',.018);if(beat%32==13)tone(523,.9,'sine',.018);return}
+ if(mode!='calm'){const chase=mode=='chase',i=mstep++,pos=i%16,bar=(i/16|0)%4,rt=CAUTION.roots[bar];bt=chase?.088:.11;
+  tone(mtof(rt+CAUTION.bass[pos]),.09,'square',chase?.03:.024);if(pos%4==0)tone(130,.12,'sine',.11,0,45);if(pos==4||pos==12)hit(1400,.09,.12);if(pos%2==0)hit(7000,.025,.03);
+  if((pos==0&&(bar%2==0||chase))||(chase&&pos==8))for(const n of[0,3,7])tone(mtof(rt+24+n),.22,'sawtooth',.016);
+  if(bar==3&&CAUTION.call[pos])tone(mtof(CAUTION.call[pos]),.16,'sawtooth',.02);return}
+ const tr=WALTZ,i=mstep++%tr.mel.length,bar=i/6|0,pos=i%6,ch=tr.chords[bar%tr.chords.length];bt=tr.step;
+ if(pos==0)tone(mtof(ch[0]),.9,'sine',.05);if(pos==2||pos==4)for(const n of ch.slice(1))tone(mtof(n),.45,'sine',.011);
+ const m=tr.mel[i];if(m){tone(mtof(m),.75,'sine',.042);tone(mtof(m+12),.3,'sine',.012)}};
+/* wind off the lake: filtered noise whose loudness and pitch drift in slow gusts; snow crunches under Bramble's paws */
+let gale=null,NB=null;const nbuf=()=>NB||(NB=noise());
+const wind=()=>{if(!ac)return;if(!gale){const o=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();o.buffer=nbuf();o.loop=true;f.type='bandpass';f.Q.value=.7;f.frequency.value=500;g.gain.value=0;o.connect(f).connect(g).connect(ac.destination);o.start();gale={f,g}}
+ const on=!mute&&LV.id=='dock'&&['play','radio','lock','lore','inv','enter'].includes(G.mode),t=G.t,gust=.55+.3*Math.sin(t*.23)+.15*Math.sin(t*.71+1.3)+.1*Math.sin(t*1.9);
+ gale.g.gain.setTargetAtTime(on?.05+.07*gust*(G.mode=='radio'?.5:1):0,ac.currentTime,.25);gale.f.frequency.setTargetAtTime(320+380*gust,ac.currentTime,.4)};
+const crunch=()=>{if(!ac||mute)return;const o=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime;o.buffer=nbuf();f.type='highpass';f.frequency.value=1800+Math.random()*1200;g.gain.setValueAtTime(P.slow?.025:.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+.07);o.connect(f).connect(g).connect(ac.destination);o.start(t,Math.random()*1.5,.09)};
 
 /* ---------- game state ---------- */
 const G={mode:'title',t:0,time:0,caught:0,seen:0,pie:false,alert:0,toyCd:0,toy:null,rings:[],zs:[],fade:0,prints:[],wet:0,out:true,stepAt:0,pid:0,hunt:false,calm:0,hx:0,hy:0};
@@ -330,7 +368,7 @@ for(const n of['pointerup','pointercancel'])V.addEventListener(n,e=>{if(e.pointe
 const doBasket=()=>{if(G.mode!='play')return;P.basket=!P.basket;sfx.basket();$('basket').setAttribute('aria-pressed',P.basket)};
 const doToy=()=>{if(G.mode!='play'||G.toyCd>0||P.basket)return;let x=P.x,y=P.y-2;for(let i=0;i<28;i++){const a=x+Math.cos(P.ang)*2,b=y+Math.sin(P.ang)*2;if(sp(a,b))break;x=a;y=b}G.toy={x0:P.x,y0:P.y-8,x,y,t:0,life:8};G.toyCd=9};
 $('basket').onclick=doBasket;$('toy').onclick=doToy;
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(G.mode=='photo'){if(k=='f'||k=='escape')shutPhoto();return}if(G.mode!='play')return;if(e.target.closest?.('button')&&(k==' '||k=='enter'))e.target.blur();if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();if(!e.repeat){if(k==' ')doBasket();if(k=='e')doToy();if(k=='q')knock();if(k=='r')throwFlour();if(k=='x')fireCream();if(k=='v')pipeIcing();if(k=='f')openPhoto();if(k=='m')$('mute').click()}keys.add(k)});
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(G.mode=='photo'){if(k=='f'||k=='escape')shutPhoto();return}if(G.mode=='inv'){if(k=='arrowleft'||k=='a')step(-1);else if(k=='arrowright'||k=='d')step(1);else if(k=='enter'||k==' ')pickWheel();else if(k=='escape'||k=='1'||k=='2')closeWheel();e.preventDefault();return}if(G.mode!='play')return;if(e.target.closest?.('button')&&(k==' '||k=='enter'))e.target.blur();if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();if(!e.repeat){if(k==' ')useSlot('i');if(k=='e')useSlot('w');if(k=='1')openWheel('w');if(k=='2')openWheel('i');if(k=='q')knock();if(k=='r'&&WEAP[1].has()){G.weq='flour';useSlot('w')}if(k=='x'&&WEAP[2].has()){G.weq='cream';useSlot('w')}if(k=='v'&&WEAP[3].has()){G.weq='icing';useSlot('w')}if(k=='f')openPhoto();if(k=='m')$('mute').click()}keys.add(k)});
 addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>{keys.clear();drop()});
 const muteLab=()=>$('mute').textContent=mute?'Sound off':'Sound on';muteLab();$('mute').onclick=()=>{mute=!mute;store('pie-mute',mute?'1':'0');muteLab();wake()};
 
@@ -369,7 +407,7 @@ function update(dt){G.time+=dt;
   if(LV.id=='cabin'&&!G.scent&&G.wet<WETRUN-1.2){const d=dogs[0],o=G.prints.find(q=>!q.sw&&DRY-q.t>3&&q.y>17*T);if(o&&(d.st=='patrol'||d.st=='back')&&send(d,...near(o.x,o.y))){G.scent=true;d.st='trail';d.tr=o.id-1;d.act=null;d.look=0;d.spot=0;d.mark=1.4;d.bub='?';sfx.sniff()}}if(G.wet<=0){G.wet=0;G.dry=2.5;sfx.warm()}}G.dry=Math.max(0,(G.dry||0)-dt);
  {const c=$('paws'),t=LV.coldLabel?.()||(outside||G.wet>0?(cosy?'Warming paws':'Wet paws'):G.dry>0?'Paws are dry':'');if(c.dataset.t!=t){c.dataset.t=t;c.textContent=t;c.hidden=!t}c.style.setProperty('--p',100*(1-G.wet/WETRUN)+'%')}
  if(LV.id=='cabin')mice(dt);
- {const snow=(LV.soft||',').includes(at(...tile(P)));if(!outside&&(G.wet>0||snow)&&P.step-G.stepAt>=8){G.stepAt=P.step;const n=G.pid++,o=n%2?2.5:-2.5;G.prints.push({id:n,x:P.x,y:P.y,ox:-Math.sin(P.ang)*o,oy:Math.cos(P.ang)*o,t:0,a:snow?1:.5+.5*Math.max(0,G.wet)/WETRUN,snow,life:snow?16:DRY})}}
+ {const snow=(LV.soft||',').includes(at(...tile(P)));if(!outside&&(G.wet>0||snow)&&P.step-G.stepAt>=8){G.stepAt=P.step;const n=G.pid++,o=n%2?2.5:-2.5;G.prints.push({id:n,x:P.x,y:P.y,ox:-Math.sin(P.ang)*o,oy:Math.cos(P.ang)*o,t:0,a:snow?1:.5+.5*Math.max(0,G.wet)/WETRUN,snow,life:snow?16:DRY});if(snow&&LV.id=='dock')crunch()}}
  let sweeping=false;for(const q of G.prints){q.t+=dt;if(q.sw)q.sw+=dt;else if(P.slow&&TAIL.some((n,i)=>i>2&&Math.hypot(n.x-q.x-q.ox,n.y-q.y-q.oy)<8))q.sw=.01;if(q.sw)sweeping=P.slow}G.prints=G.prints.filter(q=>q.t<(q.life||DRY)&&!(q.sw>.5));
  if(G.toyCd>0)G.toyCd-=dt;$('toy').disabled=G.toyCd>0||P.basket;
  if(G.toy){const o=G.toy,was=o.t;o.t+=dt;if(was<.4&&o.t>=.4){sfx.squeak();hear(o.x,o.y,100,1)}if(o.t>o.life)G.toy=null}
@@ -419,7 +457,7 @@ function update(dt){G.time+=dt;
  if(LV.id=='cabin'){if(!G.pie&&Math.hypot(P.x-256,P.y-92)<25){G.pie=true;sfx.pie();goal();if(!G.told){G.told=1;if(!hunting)say([[0,"Got it. It's still warm."],[1,"Lovely. Now bring it back out the front door, and mind the crumbs."]])}}
  if(!G.gap&&!hunting&&P.x>16*T&&P.y<18.5*T&&P.y>14*T){G.gap=1;say([[1,"Straight ahead, across the hall, there's a gap in the wall. Only a fox would fit."],[0,"Where does it come out?"],[1,"Right beside old Dumpling, who is asleep. Tiptoe past him, dear. Even creeping will wake him."]])}
  if(G.pie&&P.y>(SN+.6)*T)win()}
- bt-=dt;if(bt<=0){bt=hunting?.17:G.hunt?.28:.42;const f=TUNE[beat++%16];if(f)tone(f*(hunting?1.5:1),hunting?.14:.5,'triangle',.05);if(!hunting&&beat%16==9)tone(440,.9,'sine',.018);if(!hunting&&beat%32==13)tone(523,.9,'sine',.018)}
+ music(dt,hunting);
 }
 const clock=s=>`${s/60|0}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 /* walking out with the pie ends the simulation: the cabin dissolves, then Nana, then the score */
@@ -446,7 +484,7 @@ const STAGES=LEVELS.flatMap((l,i)=>l.stages.map(s=>({...s,level:`Level ${i}: ${l
 /* SAVE.at is the furthest stage reached. It lives in memory too, so the game still works when storage is blocked. */
 const SAVE=(()=>{let d=null;try{d=JSON.parse(store('pie-save'))}catch(e){}return{at:Math.max(0,nth(d?.at)),done:Array.isArray(d?.done)?d.done.filter(i=>nth(i)>=0):[]}})();let kept=true;
 const checkpoint=id=>{if(!SAVE.done.includes(id))SAVE.done.push(id);SAVE.at=Math.max(SAVE.at,Math.min(nth(id)+1,STAGES.length-1));const s=JSON.stringify({at:STAGES[SAVE.at].id,done:SAVE.done});store('pie-save',s);kept=store('pie-save')===s};
-const clear=()=>{for(const i of['title','end','brief','pick','radio','lock','lore'])$(i).hidden=true;$('radio').classList.remove('over')};
+const clear=()=>{for(const i of['title','end','brief','pick','radio','lock','lore','wheel'])$(i).hidden=true;$('radio').classList.remove('over')};
 const go=i=>{wake();STAGES[i].go()};
 /* designer shortcuts: ?stage=1-1 opens a stage, ?stage=0-1&pie starts at the cabin door with the pie in hand */
 const ask=new URLSearchParams(location.search);let jump=nth(ask.get('stage'));
@@ -532,9 +570,9 @@ const DOCK={id:'dock',knock:true,tools:true,M:DOCK_M,SN:35,H:35,HH:35,SOL:'#YXUF
   /* staying wet out in the cold gives Bramble the sniffles, and a sneeze carries */
   /* drying off in time prevents a cold; once Bramble has one, only medicine stops the sneezing */
   if(G.wet>0&&!P.swim&&!G.cosy&&!G.cold){G.chill+=dt;if(G.chill>13&&!G.warned&&!G.alert){G.warned=1;say([[1,"Bramble, you're still soaking wet. Dry off at a steam vent before you catch a cold."],[0,"I never catch c... c... I'm fine."]]);return}}else if(G.wet<=0)G.chill=0;
-  if(G.chill>19&&!G.cold){G.chill=0;if(G.meds){G.meds=0;G.zs.push({x:P.x,y:P.y-20,t:0,s:'*gulp* honey drop',m:1})}else{G.cold=true;G.sneezeT=2;if(!G.coldTold&&!G.alert){G.coldTold=1;say([[0,"Ah... ahh... ACHOO!"],[1,"That's a proper cold, dear. Drying off won't stop it now. You need medicine."],[1,"The crew keep a first-aid box on their sentry hut, and somebody's always leaving honey-lemon drops about the dock."]]);return}}}
+  if(G.chill>19&&!G.cold){G.chill=0;{G.cold=true;if(G.meds>0)G.ieq='meds';G.sneezeT=2;if(!G.coldTold&&!G.alert){G.coldTold=1;say([[0,"Ah... ahh... ACHOO!"],[1,"That's a proper cold, dear. Drying off won't stop it now. You need medicine."],[1,"The crew keep a first-aid box on their sentry hut, and somebody's always leaving honey-lemon drops about the dock. Put it in your item slot and take it."]]);return}}}
   if(G.cold&&(G.sneezeT-=dt)<=0){G.sneezeT=6+Math.random()*5;sfx.sneeze();G.zs.push({x:P.x,y:P.y-20,t:0,s:'ACHOO!'});hear(P.x,P.y,74)}
-  MEDS.forEach((m,i)=>{if(!G.medGot[i]&&Math.hypot(P.x-m[0],P.y-m[1])<13){G.medGot[i]=1;sfx.pie();if(G.cold){G.cold=false;G.zs.push({x:P.x,y:P.y-20,t:0,s:'Sniffles gone!'})}else{G.meds=1;G.zs.push({x:P.x,y:P.y-20,t:0,s:i?'Honey drops!':'First-aid box!'})}}});
+  MEDS.forEach((m,i)=>{if(!G.medGot[i]&&Math.hypot(P.x-m[0],P.y-m[1])<13){G.medGot[i]=1;sfx.pie();G.meds=(G.meds||0)+1;if(G.cold)G.ieq='meds';G.zs.push({x:P.x,y:P.y-20,t:0,s:i?'Honey drops!':'First-aid box!'})}});
   for(const d of dogs){if(d.st=='sniffing'&&!d.gag){d.gag=1;if(Math.random()<.7)G.zs.push({x:d.x,y:d.y-31,t:0,s:['Laundry? Out here?','Smells like wet fox.','Hmm. Laundry.'][(d.i+G.caught)%3]})}if(d.st!='sniffing')d.gag=0}
   /* the searchlight sweeps the lower yard; once it has you, it follows you for a moment */
   const sx=160+Math.sin(G.t*.31)*128,sy=16.6*T+Math.sin(G.t*.53+.7)*80,hold=G.beamHold>0,k=Math.min(1,dt*(hold?4:2.2));
@@ -608,7 +646,7 @@ const DOCK_INTRO=[[1,"Bramble, do you read me? You should be in the lake behind 
  [1,"Meringue's guards. No nightcaps this time. If you want one to come over, knock on a crate or a wall, then slip round the other side."],
  [1,"The back door has a speaker lock, and I don't have the password. Keep your ears open."],[0,"Copy that. Going in."]];
 const dock=(first=true)=>{clear();useLevel(DOCK);Object.assign(G,{flourGot:false,frog:store('pie-frog-1')=='1',wrong:0});reset();Object.assign(G,{time:0,caught:0,seen:0,told:0,rings:[],zs:[],mode:'play',hint:first?12:0,quick:false,banner:5.2});show(true);
- $('hint').textContent=matchMedia('(pointer:coarse)').matches?'Snow keeps your footprints. Tiptoe to sweep them away.':'Hold C to tiptoe over your footprints. Q knocks, R throws flour.';snap();if(first)say(DOCK_INTRO)};
+ $('hint').textContent=matchMedia('(pointer:coarse)').matches?'Snow keeps your footprints. Hold a slot to switch items.':'Hold C to tiptoe over prints. E uses your weapon, Space your item; 1 and 2 switch.';snap();if(first)say(DOCK_INTRO)};
 /* the dock's map, drawn once: snow, concrete, ice, pier, water, crates, trucks, fence, tower */
 const buildDock=L=>{const w=mk(W*T,L.HH*T),g=w.getContext('2d'),R=(c,x,y,ww,h)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(ww),Math.round(h))},A=(x,y)=>L.M[y]?.[x]||'#';seed=21;
  const road=(x,y)=>x==9||x==10||y>=23&&y<=27&&x>=6;
@@ -674,7 +712,7 @@ const MILL={id:'mill',M:MILL_M,SN:34,H:34,HH:34,SOL:'#TXOSZDo',OPQ:'#XOSZD',bg:'
  homes:[],sets:[4,6,5,7,4],start:[10*T,32*T+8],warm:[],dump:-1,
  build:L=>buildMill(L),
  goal:()=>G.cool?'Find the head baker':'Find the head baker, in the cold room',
- reset(){Object.assign(G,{clouds:[],rocket:null,splats:[],cream:G.canGot?3:0,heat:0,hotMsg:0,flour:G.flourGot?2:0,icing:G.bagGot?3:0,lockCd:0,knockCd:0});if(!G.cool){MILL.SOL='#TXOSZDo';SOL=MILL.SOL;MILL.rmap=null}MILL.rmap=MILL.rmap||radarMap(MILL);RMAP=MILL.rmap;toolLab()},
+ reset(){Object.assign(G,{meds:0,clouds:[],rocket:null,splats:[],cream:G.canGot?3:0,heat:0,hotMsg:0,flour:G.flourGot?2:0,icing:G.bagGot?3:0,lockCd:0,knockCd:0});if(!G.cool){MILL.SOL='#TXOSZDo';SOL=MILL.SOL;MILL.rmap=null}MILL.rmap=MILL.rmap||radarMap(MILL);RMAP=MILL.rmap;toolLab()},
  status:()=>G.rocket?'Steering the cream':G.heat>2.5?'Hot duct!':null,
  caughtLine:()=>[[1,"They marched you out the back door again, didn't they?"],[0,"And gave me a bun. I didn't eat it, Nana."],[1,"Good fox. Back in you go."]],
  tick(dt){G.knockCd=Math.max(0,G.knockCd-dt);G.hotMsg=Math.max(0,G.hotMsg-dt);
@@ -751,7 +789,7 @@ const MILL_INTRO=[[1,"Was somebody else on this channel just now, dear? I heard 
  [1,"Spilled flour keeps your prints, same as snow. And there are supplies on the shelves by the door. Have a look."],[0,"Moving."]];
 const mill=(first=true)=>{clear();Object.assign(G,{canGot:false,canTold:false,bagGot:false,cool:false,thistle2:0,bakerDown:0,scene:0,frog2:store('pie-frog-2')=='1',flourGot:store('pie-lore-1')=='1'});useLevel(MILL);reset();
  Object.assign(G,{time:0,caught:0,seen:0,told:0,rings:[],zs:[],mode:'play',hint:first?12:0,quick:false,banner:5.2});show(true);
- $('hint').textContent=matchMedia('(pointer:coarse)').matches?'Fire a cream can, then drag to steer it.':'X fires a cream can; steer it with the arrow keys.';snap();if(first){G.thistle=0;say(THISTLE_1,()=>say(MILL_INTRO))}};
+ $('hint').textContent=matchMedia('(pointer:coarse)').matches?'Hold the weapon slot to pick the cream can, tap to fire, then drag to steer.':'X fires a cream can; steer with the arrows. 1 and 2 switch items.';snap();if(first){G.thistle=0;say(THISTLE_1,()=>say(MILL_INTRO))}};
 const buildMill=L=>{const w=mk(W*T,L.HH*T),g=w.getContext('2d'),R=(c,x,y,ww,h)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(ww),Math.round(h))},A=(x,y)=>L.M[y]?.[x]||'#';seed=33;
  for(let y=0;y<L.H;y++)for(let x=0;x<W;x++){const c=A(x,y),X=x*T,Y=y*T;
   if(c=='#'){const face=A(x,y+1)!='#'&&y<L.H-1;R('#2a1d16',X,Y,T,T);R('#33251c',X,Y,T,1);if(face){R('#c9b48f',X,Y,T,T);R('#b49d78',X,Y+4,T,1);R('#6b4a2c',X,Y+11,T,5);R('#5a3d24',X,Y+11,T,1)}continue}
@@ -779,6 +817,36 @@ const buildMill=L=>{const w=mk(W*T,L.HH*T),g=w.getContext('2d'),R=(c,x,y,ww,h)=>
  L.shade=[0,1,2].map(f=>{const c=mk(W*T,L.HH*T),h=c.getContext('2d');h.fillStyle='#1c100a78';h.fillRect(0,0,W*T,L.HH*T);h.globalCompositeOperation='destination-out';
   for(const[x,y,r,a=1]of L.LIGHTS)for(let i=0;i<8;i++){h.globalAlpha=.15*a;h.beginPath();h.arc(x*T,y*T,Math.max(3,r+4-i*7+(f==2?2:f)),0,7);h.fill()}
   h.globalCompositeOperation='source-over';for(const[x,y,r,a=1,col='#ff9d45']of L.LIGHTS)for(let i=0;i<4;i++){h.globalAlpha=.07*a;h.fillStyle=col;h.beginPath();h.arc(x*T,y*T,Math.max(4,r-i*13+f),0,7);h.fill()}return c})};
+
+/* ---------- the two item slots ---------- */
+/* Weapon slot: the thing you throw or fire. Item slot: the basket to wear, or medicine to take. Tap to use; press and hold to pick. */
+const WEAP=[{id:'bone',name:'Squeaky bone',short:'Bone',icon:()=>TOY,has:()=>true,n:()=>null,ok:()=>G.toyCd<=0,use:()=>doToy()},
+ {id:'flour',name:'Flour',short:'Flour',icon:()=>SACK,has:()=>LV.tools&&G.flourGot,n:()=>G.flour||0,ok:()=>G.flour>0,use:()=>throwFlour()},
+ {id:'cream',name:'Cream can',short:'Cream',icon:()=>CAN,has:()=>LV.id=='mill'&&G.canGot,n:()=>G.cream||0,ok:()=>G.cream>0&&!G.rocket,use:()=>fireCream()},
+ {id:'icing',name:'Piping bag',short:'Icing',icon:()=>PIPING,has:()=>LV.id=='mill'&&G.bagGot,n:()=>G.icing||0,ok:()=>G.icing>0,use:()=>pipeIcing()}];
+const ITEMS=[{id:'basket',name:'Basket',short:'Basket',icon:()=>BAS,has:()=>true,n:()=>null,ok:()=>!P.swim,on:()=>P.basket,use:()=>doBasket()},
+ {id:'meds',name:'Medicine',short:'Medicine',icon:()=>AID,has:()=>(G.meds||0)>0,n:()=>G.meds,ok:()=>G.meds>0,use:()=>takeMeds()}];
+const takeMeds=()=>{if(G.mode!='play'||!(G.meds>0))return;if(!G.cold){G.zs.push({x:P.x,y:P.y-20,t:0,s:'I feel fine.',m:1});return}G.meds--;G.cold=false;G.chill=0;sfx.warm();G.zs.push({x:P.x,y:P.y-20,t:0,s:'Sniffles gone!'})};
+const SLOT={w:{list:WEAP,key:'weq',el:'wslot',title:'Choose a weapon'},i:{list:ITEMS,key:'ieq',el:'islot',title:'Choose an item'}};
+const equipped=k=>{const S=SLOT[k],av=S.list.filter(o=>o.has());let o=av.find(o=>o.id==G[S.key]);if(!o){o=av[0];G[S.key]=o.id}return o};
+let slotSig='';const slots=()=>{const sig=['w','i'].map(k=>{const o=equipped(k);return o.id+o.n()+o.ok()+(o.on?.()||'')}).join('|');if(sig==slotSig)return;slotSig=sig;
+ for(const k of['w','i']){const o=equipped(k),b=$(SLOT[k].el),g=b.querySelector('canvas').getContext('2d'),ic=o.icon();g.clearRect(0,0,16,14);g.imageSmoothingEnabled=false;g.drawImage(ic,Math.round((16-ic.width)/2),Math.round((14-ic.height)/2));
+  b.querySelector('span').textContent=o.short;const n=o.n();b.querySelector('b').textContent=n==null?'':n;b.disabled=!o.ok()&&!o.on?.();b.classList.toggle('on',!!o.on?.());b.setAttribute('aria-label',SLOT[k].title.replace('Choose','Use')+': '+o.name)}};
+const useSlot=k=>{if(G.mode!='play')return;const o=equipped(k);if(o.ok()||o.on?.())o.use();slotSig=''};
+/* press and hold a slot: the inventory rolls up from the bottom */
+let wheelK=null;const openWheel=k=>{if(G.mode!='play')return;wheelK=k;const S=SLOT[k],av=S.list.filter(o=>o.has());G.mode='inv';keys.clear();drop();$('wtitle').textContent=S.title;
+ $('wroll').replaceChildren(...av.map(o=>{const b=document.createElement('button'),c=mk(16,14),n=o.n(),l=document.createElement('span'),i=document.createElement('i');const g=c.getContext('2d'),ic=o.icon();g.imageSmoothingEnabled=false;g.drawImage(ic,Math.round((16-ic.width)/2),Math.round((14-ic.height)/2));
+  l.textContent=o.name;i.textContent=n==null?'':'x '+n;b.append(c,l,i);b.dataset.id=o.id;b.onclick=()=>{if(b.classList.contains('mid'))pickWheel();else b.scrollIntoView({inline:'center',behavior:still?'auto':'smooth'})};return b}));
+ $('wheel').hidden=false;const cur=[...$('wroll').children].find(b=>b.dataset.id==G[S.key]);requestAnimationFrame(()=>{cur?.scrollIntoView({inline:'center'});roll()});$('wpick').focus({preventScroll:true});sfx.blip()};
+const roll=()=>{const R=$('wroll'),mid=R.scrollLeft+R.clientWidth/2;let best=null,bd=1e9;for(const b of R.children){const c=b.offsetLeft+b.offsetWidth/2,d=Math.abs(c-mid);if(d<bd){bd=d;best=b}const k=Math.min(1,d/220);b.style.transform=`scale(${1-k*.28}) translateY(${k*14}px)`;b.style.opacity=1-k*.55}
+ for(const b of R.children)b.classList.toggle('mid',b==best)};
+const step=d=>{const R=$('wroll'),c=[...R.children],i=c.findIndex(b=>b.classList.contains('mid'));c[Math.max(0,Math.min(c.length-1,i+d))]?.scrollIntoView({inline:'center',behavior:still?'auto':'smooth'});sfx.blip()};
+const pickWheel=()=>{const b=$('wroll').querySelector('.mid');if(b)G[SLOT[wheelK].key]=b.dataset.id;closeWheel()};
+const closeWheel=()=>{$('wheel').hidden=true;if(G.mode=='inv')G.mode='play';slotSig='';sfx.basket()};
+$('wroll').addEventListener('scroll',roll,{passive:true});$('wpick').onclick=pickWheel;$('wprev').onclick=()=>step(-1);$('wnext').onclick=()=>step(1);
+for(const k of['w','i']){const b=$(SLOT[k].el);let t=0,held=false;b.addEventListener('pointerdown',e=>{held=false;clearTimeout(t);t=setTimeout(()=>{held=true;openWheel(k)},380)});
+ b.addEventListener('pointerup',()=>{clearTimeout(t);if(!held)useSlot(k)});b.addEventListener('pointerleave',()=>clearTimeout(t));b.addEventListener('pointercancel',()=>clearTimeout(t));b.addEventListener('contextmenu',e=>e.preventDefault());
+ b.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();e.stopPropagation();useSlot(k)}})}
 
 /* ---------- draw ---------- */
 const v=V.getContext('2d');let S=2,vw=170,vh=300,cx=0,cy=0;
@@ -856,7 +924,7 @@ const put=(id,s,x=0,y=0,k=1)=>{const g=$(id).getContext?$(id).getContext('2d'):$
 $('snap').getContext('2d').drawImage(PHOTO,0,0);{const g=$('look').querySelector('canvas').getContext('2d');g.drawImage(PHOTO,0,0,36,27)}if(!matchMedia('(pointer:coarse)').matches)$('look').querySelector('span').textContent='Look (F)';G.photo=store('pie-photo-2')=='1';
 put('f0',FOX.d[0]);put('f1',HEDGE);put('toy',TOY,0,2);put('basket',BAS);put('flour',SACK);put('cream',CAN);put('icing',PIPING);put('knock',spr(["..kkkkkkkk..",".kttttttttk.",".kTkkTTkkTk.",".ktttttttTk.",".kTTTTTTTTk.","kkkkkkkkkkkk","..ll...ll...",".l..l.l..l.."]),1,2);
 menu();
-function tick(dt){G.t+=dt;crackle(dt);tailStep(dt);
+function tick(dt){G.t+=dt;crackle(dt);wind();tailStep(dt);if(!$('acts').hidden)slots();
  if(G.mode=='play'){G.hint-=dt;$('hint').hidden=!(G.hint>0)||J.id!==null;update(dt);if(G.fade>0)G.fade=Math.max(0,G.fade-dt*2)}
  else if(G.mode=='sim')simStep(dt);
  else if(G.mode=='enter')enterStep(dt);
