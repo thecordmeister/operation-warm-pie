@@ -306,13 +306,15 @@ const adiff=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const RANGE=70,HALF=.56;
 const hear=(x,y,r,toy)=>{G.rings.push({x,y,r,t:0});for(const d of dogs){if(d.st=='chase'||Math.hypot(d.x-x,d.y-y)>r||d.st=='drowsy')continue;if(d.st=='sleep'){rouse(d);continue}const n=near(x,y);if(!send(d,...n))continue;if(d.st!='look')sfx.hm();d.act=null;d.st='look';d.toy=!!toy;d.wait=toy?4:1.8;d.mark=1.2;d.bub='?'}};
 const say=(q,done)=>{G.mode='radio';let i=0,n=0,tm=0;keys.clear();drop();$('radio').hidden=false;sfx.ring();
- const show=()=>{const[w,s,pic,act]=q[i];act?.();if(pic&&pic!=G.slide){G.slide=pic;G.slideT=G.t;sfx.slide()}$('f0').className=w?'':'on';$('f1').className=w?'on':'';$('who').textContent=w==2?'Head baker':w?'Nana Hedge':'Bramble';face(w);n=0;clearInterval(tm);$('next').textContent=i==q.length-1?'Over and out':'Next';
-  tm=setInterval(()=>{n+=2;$('line').textContent=s.slice(0,n);if(n%6==0)(w==3?sfx.glitch:sfx.blip)();if(n>=s.length)clearInterval(tm)},28)};
+ const show=()=>{const[w,s,pic,act]=q[i];act?.();if(pic&&pic!=G.slide){G.slide=pic;G.slideT=G.t;sfx.slide()}$('f0').className=w?'':'on';$('f1').className=w?'on':'';$('who').textContent=w==2?'Head baker':w==4?'Sgt. Thistle':w?'Nana Hedge':'Bramble';face(w);n=0;clearInterval(tm);$('next').textContent=i==q.length-1?'Over and out':'Next';
+  tm=setInterval(()=>{n+=2;$('line').textContent=s.slice(0,n);if(n%6==0)(w==3?sfx.glitch:w==4?sfx.gruff:sfx.blip)();if(n>=s.length)clearInterval(tm)},28)};
  const end=()=>{clearInterval(tm);face(1);$('radio').hidden=true;G.mode='play';done?.()};
  $('next').onclick=()=>{if(!q[i])return;if(n<q[i][1].length){n=1e4;clearInterval(tm);$('line').textContent=q[i][1]}else if(++i<q.length)show();else end()};$('skip').onclick=end;show();$('next').focus({preventScroll:true})};
 /* the right-hand portrait: Nana, the head baker, or Nana breaking up into static */
+const THISTLE0=["..k........k..",".kWk......kgk.",".kgok....kogk.",".kooookkkooook","koooookkkkkkkk","kokkkkoooooook","kokkkkooopWook","koollllllllook",".kollllllllok.","..kkllkkllkk..","..kkllllllkk..","..kccccccccck.",".kcczcczcczck.",".kkkccccccckk."],
+ THISTLE=[0,1].map(i=>{const c=spr(THISTLE0,{o:'#9a7a62',g:'#6e5a4a',l:'#cfc2b0',p:'#2a2420',c:'#5d6b3a',z:'#46522a',W:'#ffffff'});return i?flip(c):c});
 let glitchT=0;const face=w=>{clearInterval(glitchT);const c=$('f1'),g=c.getContext('2d');g.imageSmoothingEnabled=false;$('call').classList.toggle('glitch',w==3);
- const plain=s=>{g.clearRect(0,0,14,14);g.drawImage(s,0,0)};if(w==2)return plain(BAKERP);plain(HEDGE);if(w!=3)return;
+ const plain=s=>{g.clearRect(0,0,14,14);g.drawImage(s,0,0)};if(w==2)return plain(BAKERP);if(w==4)return plain(THISTLE[(G.thistle||0)%2]);plain(HEDGE);if(w!=3)return;
  glitchT=setInterval(()=>{g.clearRect(0,0,14,14);for(let y=0;y<14;y++){const o=Math.random()<.35?(Math.random()*6-3|0):0;g.drawImage(HEDGE,0,y,14,1,o,y,14,1)}for(let i=0;i<6;i++){g.fillStyle=['#9fe8aa','#e2654a','#ffffff','#0c1c14'][i%4];g.fillRect(Math.random()*14|0,Math.random()*14|0,1+Math.random()*4|0,1)}},70)};
 const INTRO=[[1,"Bramble, do you read me? Nana Hedge here. You should be at the cabin door."],[0,"I'm here, Nana. It's snowing and my tail is freezing."],[1,"A blueberry pie is cooling in the kitchen, top right. Four dogs are in for the night. One is already snoring."],[1,"Creep along and they won't hear you. Run and they will. If one comes close, hold still under your laundry basket. It takes a second to tuck your tail in. Stay beside their path, though. If they bump into it, you're caught."],[1,"And your paws are wet. You'll leave prints the dogs can follow until you warm up by the fire. Tiptoe and your tail will sweep them away."],[1,"I'm watching the dogs on radar. The green shapes show what each one can see."],[0,"And if I need one to look the other way?"],[1,"Throw the squeaky bone, dear. No dog alive can resist it."]];
 
@@ -664,7 +666,7 @@ const CAN=spr(["..k..",".kwk.","kbbbk","kwwwk","kwbwk","kwwwk","kwbwk","kwwwk","
 const BAKER=spr(["....kkkkkk....","...kwwwwwwk...","..kwwwwwwwwk..","..kwwwwwwwwk..","...kkkkkkkk...","..kgggwwgggk..",".kggkgwwgkggk.",".kgggwwwwgggk.","..kggwkkwggk..","...kkwwwwkk...","..kwwwwwwwwk..",".kgwwwwwwwwgk.",".kgwwwrrwwwgk.","..kwwwwwwwwk..","..kgk....kgk..","..kkk....kkk.."],{g:'#4a4a4a',w:'#f3ead2',r:'#b5483c'});
 const PIPING=spr(["......kk","....kkwk","...kwwk.","..kwwwk.",".kwwwk..","kwwwk...","kpwk....",".kk....."],{w:'#f3ead2',p:'#e39a86'});
 const BAGX=4*T+6,BAGY=14*T+10,FROG2X=18*T+8,FROG2Y=12*T+10,PANEL=[14*T+8,6*T+11],CELL=[9*T+8,6*T+8],CANS=[3*T+8,30*T+10];
-Object.assign(sfx,{fizz(){tone(1200,.18,'sawtooth',.03,0,500)},splat(){tone(260,.16,'triangle',.08,0,70);tone(140,.12,'square',.04,.05,60)},yelp(){tone(700,.08,'square',.06,0,1300);tone(1100,.14,'square',.05,.09,500)},
+Object.assign(sfx,{gruff(){tone(330,.035,'square',.022)},fizz(){tone(1200,.18,'sawtooth',.03,0,500)},splat(){tone(260,.16,'triangle',.08,0,70);tone(140,.12,'square',.04,.05,60)},yelp(){tone(700,.08,'square',.06,0,1300);tone(1100,.14,'square',.05,.09,500)},
  down(){[523,392,294,196].forEach((f,i)=>tone(f,.22,'triangle',.07,i*.12,f*.9))},glitch(){tone(140+Math.random()*900,.035,'square',.06,0,60+Math.random()*400)},pipe(){tone(900,.05,'sine',.04,0,1300)}});
 const MILL={id:'mill',M:MILL_M,SN:34,H:34,HH:34,SOL:'#TXOSZDo',OPQ:'#XOSZD',bg:'#1a120e',soft:'f',knock:true,tools:true,
  LIGHTS:[[5,18.4,52],[14,18.4,52],[5,25.4,52],[14,25.4,52],[9.5,30.6,46],[7.6,13.6,40,1],[14.6,13.6,40,1],[9,8.4,40],[14,8.4,34],[2.6,11,40,.8,'#9fd0ff'],[9,3.6,34,.7,'#b8dcff']],
@@ -694,6 +696,7 @@ const MILL={id:'mill',M:MILL_M,SN:34,H:34,HH:34,SOL:'#TXOSZDo',OPQ:'#XOSZD',bg:'
   /* clouds of flour, as on the dock */
   for(const c of G.clouds){c.t+=dt;if(c.t>=.35&&!c.on){c.on=1;sfx.poof()}if(c.on)c.r=Math.min(26,c.r+dt*90)}G.clouds=G.clouds.filter(c=>c.t<c.life);
   for(const d of dogs){const c=G.clouds.find(c=>c.on&&c.t<c.life-.6&&Math.hypot(d.x-c.x,d.y-4-c.y)<c.r);if(c){if(!(d.dazed>0)){G.zs.push({x:d.x,y:d.y-17,t:0,s:'ACHOO!'});sfx.sneeze();if(d.st=='chase'){d.st='search';d.first=true;hunt(d)}}d.dazed=1.4}}
+  if(!G.thistle2&&P.y<10.5*T&&!G.alert){G.thistle2=1;G.thistle=1;say([[4,"You're nearly at the cold room, lad. Proud of you."],[0,"Sergeant, your voice sounds different."],[4,"Seven years, Bramble. We all sound different. Mind the one by the door; he's lazy on his left side."],[4,"Thistle out."]]);return}
   /* the cold room door */
   if(Math.hypot(P.x-CELL[0],P.y-CELL[1])<9&&!G.alert&&!G.rocket)hostage()},
  under(ox,oy){const t=still?0:G.t;
@@ -737,14 +740,18 @@ const finishMill=()=>{const b=+store('pie-best-mill')||0,nb=!b||G.time<b;if(nb)s
  card({title:'The head baker',rows:[['Time',clock(G.time)],['Best time',clock(nb?G.time:b)],['Times spotted',G.seen],['Marched outside',G.caught],['Lore items',G.bagGot||store('pie-lore-2')=='1'?'1 of 1':'0 of 1'],['Frogs',G.frog2?'1 of 1':'0 of 1']],
   text:G.seen==0?'Your codename is Proving Drawer. Quiet, warm and never noticed.':G.caught==0?'Your codename is Hot Cross. Seen, but never caught.':G.caught<3?'Your codename is Burnt Crust. A little singed, still standing.':'Your codename is Day-Old Bun. The crew knows you by name.',
   main:['Next: Allies',()=>go(nth('1-4'))],alt:['Sneak in again',()=>mill(false)]})};
-const MILL_INTRO=[[1,"You're in the bakery hall, Bramble. Warm in there?"],[0,"Toasty. It smells like cinnamon and burnt sugar."],
+const THISTLE_1=[[4,"Bramble. Still answering the radio after seven years. You never could stay retired."],[0,"Sergeant Thistle? I haven't heard that voice since basic training. How did you get this channel?"],
+ [4,"Old instructors keep old frequencies. Hedge said you were going in. I thought you could use a second voice."],[0,"Nana didn't mention you."],
+ [4,"Hedge doesn't mention a lot of things. Listen. A bakery has a rhythm: ovens, proving, cooling. The crew moves with it. Learn it and you'll pass right through them."],
+ [4,"And keep that bandana on, lad. It suits you."],[0,"...Thanks, Sergeant."],[4,"Thistle out."]];
+const MILL_INTRO=[[1,"Was somebody else on this channel just now, dear? I heard static."],[0,"An old friend. Nothing to worry about."],[1,"Hm. You're in the bakery hall, Bramble. Warm in there?"],[0,"Toasty. It smells like cinnamon and burnt sugar."],
  [1,"The head baker is locked in the cold room, at the top of the mill. Between you and him are the ovens, and they've left them on full."],
  [1,"The floor in front of them is red hot. You'll not cross it with those paws until somebody switches the ovens off."],
  [1,"There's an icy store room on the west side that goes round, and a duct on the east that's hotter than the floor. Your choice, dear."],
  [1,"Spilled flour keeps your prints, same as snow. And there are supplies on the shelves by the door. Have a look."],[0,"Moving."]];
-const mill=(first=true)=>{clear();Object.assign(G,{canGot:false,canTold:false,bagGot:false,cool:false,bakerDown:0,scene:0,frog2:store('pie-frog-2')=='1',flourGot:store('pie-lore-1')=='1'});useLevel(MILL);reset();
+const mill=(first=true)=>{clear();Object.assign(G,{canGot:false,canTold:false,bagGot:false,cool:false,thistle2:0,bakerDown:0,scene:0,frog2:store('pie-frog-2')=='1',flourGot:store('pie-lore-1')=='1'});useLevel(MILL);reset();
  Object.assign(G,{time:0,caught:0,seen:0,told:0,rings:[],zs:[],mode:'play',hint:first?12:0,quick:false,banner:5.2});show(true);
- $('hint').textContent=matchMedia('(pointer:coarse)').matches?'Fire a cream can, then drag to steer it.':'X fires a cream can; steer it with the arrow keys.';snap();if(first)say(MILL_INTRO)};
+ $('hint').textContent=matchMedia('(pointer:coarse)').matches?'Fire a cream can, then drag to steer it.':'X fires a cream can; steer it with the arrow keys.';snap();if(first){G.thistle=0;say(THISTLE_1,()=>say(MILL_INTRO))}};
 const buildMill=L=>{const w=mk(W*T,L.HH*T),g=w.getContext('2d'),R=(c,x,y,ww,h)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(ww),Math.round(h))},A=(x,y)=>L.M[y]?.[x]||'#';seed=33;
  for(let y=0;y<L.H;y++)for(let x=0;x<W;x++){const c=A(x,y),X=x*T,Y=y*T;
   if(c=='#'){const face=A(x,y+1)!='#'&&y<L.H-1;R('#2a1d16',X,Y,T,T);R('#33251c',X,Y,T,1);if(face){R('#c9b48f',X,Y,T,T);R('#b49d78',X,Y+4,T,1);R('#6b4a2c',X,Y+11,T,5);R('#5a3d24',X,Y+11,T,1)}continue}
