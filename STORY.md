@@ -27,9 +27,9 @@ Each main character fills a role from the classic stealth formula, but their nam
 | Ottercon | Ally | Jittery otter engineer who loves Japanese culture and knows the Frostmill’s machines | Helped build the Great Whisk |
 | Nutter | Ally | Young squirrel soldier whom Nana trusts more than she should | Grandchild of Bramble’s real old commander, the one Nana is built from |
 
-**Bosses** in Meringue’s crew each test one stealth skill:
+**Bosses** in Meringue’s crew each test one stealth skill. One boss ends each level, the cat first. When a boss is beaten, the player chooses to spare them or bonk them, and the choice is remembered for the ending:
 
-- **The cat** reads your habits and punishes routes you repeat.
+- **The cat** (Velvet, a sleek grey cat with green eyes and a purple collar) reads your habits and punishes routes you repeat. She introduces herself in the granary at the end of Level 1.
 - **The owl** snipes from above a wide snowfield.
 - **The bear** tracks your scent, not your movement.
 
@@ -64,7 +64,9 @@ The game runs from a tutorial cabin to the Frostmill and its weapon. Each level 
 | 2. Loading dock | Sneak in through the icy dock. “Coconut” opens the back door | Ice that slides, patrols on a lake shore | Built |
 | 3. Hostage | Find the head baker. He collapses mid-sentence. Nana’s portrait glitches | A guided rocket shaped like a whipped cream can, which the player steers like a remote-controlled missile | Built |
 | 4. Allies | Meet the otter engineer and the young soldier | A rolling pin, a new weapon that knocks guards out without killing them | Built |
-| 5. Bosses | The cat, the owl and the bear | Habit-reading, sniper sightlines, scent tracking | Planned |
+| 5. The cat (end of Level 1) | Velvet, Meringue's cat, waits in the granary and learns Bramble's habits. Three bonks from behind beat her; the player spares her or bonks her | Habit-reading boss, cookie cutter opens new doorways, bell traps on favourite doorways | Built |
+| Level 2 (to plan) | Ends with the owl | Sniper sightlines across a snowfield | Planned |
+| Level 3 (to plan) | Ends with the bear. The cinnamon stick is found before him | Scent tracking | Planned |
 | 6. The Great Whisk | Find the walking mixer that can launch a pie anywhere in the forest | Combine every mechanic to beat the walking mixer | Planned |
 | 7. Finale | Face Meringue. The siblings reveal and the bandana twist. Choose an ending | Ending choice | Planned |
 
@@ -76,7 +78,7 @@ The game runs from a tutorial cabin to the Frostmill and its weapon. Each level 
 | Piping bag | Pipe a fake trail of icing that sends trackers the wrong way | 3. Hostage, near the head baker |
 | Cookie cutter | Cut fox-sized holes through thin walls to open shortcuts | 4. Allies, Ottercon’s workshop |
 | Egg timer | Show a countdown on the radar for when each patrol turns | 4. Allies, the Frostmill offices |
-| Cinnamon stick | Hide your scent from the bear and from tracking dogs | 5. Bosses, before the bear |
+| Cinnamon stick | Hide your scent from the bear and from tracking dogs | Level 3, before the bear |
 | Oven mitt | Grab hot things and quietly turn metal door handles | 6. The Great Whisk, in the ovens |
 
 **Easter egg:** hidden frog figurines to find, as a nod to the frog collectibles in Metal Gear Solid 3. They use an original frog design rather than copies of the originals.
@@ -105,7 +107,7 @@ The player picks the ending in the finale, and choices along the way unlock or c
 | Walk away | Stops the Great Whisk and refuses both sides | Bramble leaves alone into the snow | Always available |
 | Exposure | Reveals the Guild’s role and destroys the Foxglaze | The siblings leave together | Every lore item found |
 
-Smaller choices could also shape these, such as sparing bosses, never being spotted, or earning Dumpling’s trust.
+Smaller choices could also shape these, such as sparing bosses (saved as `pie-boss-cat` and so on), never being spotted, or earning Dumpling’s trust.
 
 ## Open questions
 

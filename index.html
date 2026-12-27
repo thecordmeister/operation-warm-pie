@@ -137,7 +137,7 @@ h1{margin:0;font-size:clamp(42px,12vw,68px);line-height:.98;font-weight:700;max-
 </div></div>
 <div id="end" hidden><h2 id="etitle"></h2><dl id="score"></dl><p id="rank"></p><div class="btns"><button class="go" id="onward"></button><button id="again"></button></div><small id="saved" role="status"></small></div>
 <div id="title"><canvas id="poster"></canvas><div><h1>Operation Warm Pie</h1><p>One fox. Four sleepy dogs.<br>One blueberry pie.</p></div>
-<div class="f"><div class="btns"><button class="go" id="play">Start sneaking</button><button id="stages" hidden>Stages</button></div><small id="best">Best with sound on</small><small id="ver">Version: 27 Dec, 13:30</small></div></div>
+<div class="f"><div class="btns"><button class="go" id="play">Start sneaking</button><button id="stages" hidden>Stages</button></div><small id="best">Best with sound on</small><small id="ver">Version: 27 Dec, 16:10</small></div></div>
 <div id="pick" hidden><h2>Stages</h2><div id="list"></div><button id="unpick">Back</button></div>
 
 <script>
@@ -293,7 +293,7 @@ const CAUTION={roots:[45,41,43,40],bass:[0,0,12,0,0,12,0,7,0,0,12,0,3,12,0,7],ca
 const hit=(hp,v,d)=>{if(!ac||mute)return;const o=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime;o.buffer=nbuf();f.type='highpass';f.frequency.value=hp;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(f).connect(g).connect(ac.destination);o.start(t,Math.random()*1.5,d+.02)};
 let mstep=0,mwas='';
 const music=(dt,hunting)=>{bt-=dt;if(bt>0)return;const mode=hunting?'chase':G.hunt?'tense':'calm';if(mode!=mwas){mwas=mode;mstep=0}
- if(mode=='calm'&&LV.id!='cabin'){bt=1;if(LV.id=='dock')return;if(LV.id=='office'){bt=.5;const i=mstep++;tone(i%2?1500:1900,.02,'square',.01);if(i%8==0)[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]][(i/8|0)%4].forEach((n,j)=>tone(mtof(n),2.6,'sine',j?.009:.02,j*.04));if(i%16==6)tone(mtof(72+[0,4,7,5][(i/16|0)%4]),1.2,'sine',.012);return}bt=.42;const f=TUNE[beat++%16];if(f)tone(f,.5,'triangle',.05);if(beat%16==9)tone(440,.9,'sine',.018);if(beat%32==13)tone(523,.9,'sine',.018);return}
+ if(mode=='calm'&&LV.id!='cabin'){bt=1;if(LV.id=='dock')return;if(LV.id=='cat'){bt=.32;const i=mstep++,B=[45,48,50,51,52,51,50,47];if(i%2==0)tone(mtof(B[(i/2|0)%8]),.3,'triangle',.06);else tone(7000,.015,'square',.003);if(i%32==20)[57,60,64].forEach((n,j)=>tone(mtof(n),1.6,'sine',.012,j*.09));return}if(LV.id=='office'){bt=.5;const i=mstep++;tone(i%2?1500:1900,.02,'square',.01);if(i%8==0)[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]][(i/8|0)%4].forEach((n,j)=>tone(mtof(n),2.6,'sine',j?.009:.02,j*.04));if(i%16==6)tone(mtof(72+[0,4,7,5][(i/16|0)%4]),1.2,'sine',.012);return}bt=.42;const f=TUNE[beat++%16];if(f)tone(f,.5,'triangle',.05);if(beat%16==9)tone(440,.9,'sine',.018);if(beat%32==13)tone(523,.9,'sine',.018);return}
  if(mode!='calm'){const chase=mode=='chase',i=mstep++,pos=i%16,bar=(i/16|0)%4,rt=CAUTION.roots[bar];bt=chase?.088:.11;
   tone(mtof(rt+CAUTION.bass[pos]),.09,'square',chase?.03:.024);if(pos%4==0)tone(130,.12,'sine',.11,0,45);if(pos==4||pos==12)hit(1400,.09,.12);if(pos%2==0)hit(7000,.025,.03);
   if((pos==0&&(bar%2==0||chase))||(chase&&pos==8))for(const n of[0,3,7])tone(mtof(rt+24+n),.22,'sawtooth',.016);
@@ -361,8 +361,8 @@ const hear=(x,y,r,toy)=>{G.rings.push({x,y,r,t:0});for(const d of dogs){if(d.st=
   if(d.st=='look'){d.wait=toy?4:1.8;d.mark=1.2;d.bub='?'}else if(d.st!='heard'){sfx.hm();d.st='heard';d.look=0;d.wait=.5+Math.random()*.5;d.mark=d.wait+.3;d.bub='?'}}};
 /* say(lines, done, cut): radio calls use the codec panel; cut=true is a cutscene, played in the open with the game in the top half and the words in the bottom half */
 const say=(q,done,cut)=>{G.mode='radio';let i=0,n=0,tm=0;keys.clear();drop();$('radio').hidden=false;G.cut=!!cut;$('radio').classList.toggle('cut',!!cut);$('skip').textContent=cut?'Skip scene':'Skip call';if(cut)show(false);else sfx.ring();
- const line=()=>{const[w,s,pic,act]=q[i];act?.();if(pic&&pic!=G.slide){G.slide=pic;G.slideT=G.t;sfx.slide()}$('f0').className=w?'':'on';$('f1').className=w?'on':'';$('who').textContent=(w==2?'Head baker':w==4?'Sgt. Thistle':w==5?'Nutter':w==6?'Ottercon':w?'Nana Hedge':'Bramble')+(G.cut&&(w==1||w==3)?', on the radio':'');$('who').classList.toggle('far',!!G.cut&&(w==1||w==3));$('radio').classList.toggle('far',!!G.cut&&(w==1||w==3));face(w);n=0;clearInterval(tm);$('next').textContent=i==q.length-1?'Over and out':'Next';
-  tm=setInterval(()=>{n+=2;$('line').textContent=s.slice(0,n);if(n%6==0)(w==3?sfx.glitch:w==4?sfx.gruff:w==5?sfx.chirp:w==6?sfx.otter:sfx.blip)();if(n>=s.length)clearInterval(tm)},28)};
+ const line=()=>{const[w,s,pic,act]=q[i];act?.();if(pic&&pic!=G.slide){G.slide=pic;G.slideT=G.t;sfx.slide()}$('f0').className=w?'':'on';$('f1').className=w?'on':'';$('who').textContent=(w==2?'Head baker':w==4?'Sgt. Thistle':w==5?'Nutter':w==6?'Ottercon':w==7?'Velvet':w?'Nana Hedge':'Bramble')+(G.cut&&(w==1||w==3)?', on the radio':'');$('who').classList.toggle('far',!!G.cut&&(w==1||w==3));$('radio').classList.toggle('far',!!G.cut&&(w==1||w==3));face(w);n=0;clearInterval(tm);$('next').textContent=i==q.length-1?(G.cut?'Continue':'Over and out'):'Next';
+  tm=setInterval(()=>{n+=2;$('line').textContent=s.slice(0,n);if(n%6==0)(w==3?sfx.glitch:w==4?sfx.gruff:w==5?sfx.chirp:w==6?sfx.otter:w==7?sfx.purr:sfx.blip)();if(n>=s.length)clearInterval(tm)},28)};
  const end=()=>{clearInterval(tm);face(1);$('radio').hidden=true;G.mode='play';if(G.cut){G.cut=false;$('radio').classList.remove('cut');show(true)}done?.()};
  $('next').onclick=()=>{if(!q[i])return;if(n<q[i][1].length){n=1e4;clearInterval(tm);$('line').textContent=q[i][1]}else if(++i<q.length)line();else end()};$('skip').onclick=end;line();$('next').focus({preventScroll:true})};
 /* the right-hand portrait: Nana, the head baker, or Nana breaking up into static */
@@ -385,7 +385,7 @@ for(const n of['pointerup','pointercancel'])V.addEventListener(n,e=>{if(e.pointe
 const doBasket=()=>{if(G.mode!='play')return;P.basket=!P.basket;sfx.basket();$('basket').setAttribute('aria-pressed',P.basket)};
 const doToy=()=>{if(G.mode!='play'||G.toyCd>0||P.basket)return;let x=P.x,y=P.y-2;for(let i=0;i<28;i++){const a=x+Math.cos(P.ang)*2,b=y+Math.sin(P.ang)*2;if(sp(a,b))break;x=a;y=b}G.toy={x0:P.x,y0:P.y-8,x,y,t:0,life:8};G.toyCd=9};
 $('basket').onclick=doBasket;$('toy').onclick=doToy;
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(G.mode=='photo'){if(k=='f'||k=='escape')shutPhoto();return}if(G.mode=='inv'){if(k=='arrowleft'||k=='a')step(-1);else if(k=='arrowright'||k=='d')step(1);else if(k=='enter'||k==' ')pickWheel();else if(k=='escape'||k=='1'||k=='2')closeWheel();e.preventDefault();return}if(G.mode!='play')return;if(e.target.closest?.('button')&&(k==' '||k=='enter'))e.target.blur();if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();if(!e.repeat){if(k==' ')useSlot('i');if(k=='e')useSlot('w');if(k=='1')openWheel('w');if(k=='2')openWheel('i');if(k=='q')knock();if(k=='r'&&WEAP[1].has()){G.weq='flour';useSlot('w')}if(k=='x'&&WEAP[2].has()){G.weq='cream';useSlot('w')}if(k=='v'&&WEAP[3].has()){G.weq='icing';useSlot('w')}if(k=='f'){if(LV.id=='cabin')openPhoto();else if(WEAP[4].has()){G.weq='pin';useSlot('w')}}if(k=='m')$('mute').click()}keys.add(k)});
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(G.mode=='photo'){if(k=='f'||k=='escape')shutPhoto();return}if(G.mode=='inv'){if(k=='arrowleft'||k=='a')step(-1);else if(k=='arrowright'||k=='d')step(1);else if(k=='enter'||k==' ')pickWheel();else if(k=='escape'||k=='1'||k=='2')closeWheel();e.preventDefault();return}if(G.mode!='play')return;if(e.target.closest?.('button')&&(k==' '||k=='enter'))e.target.blur();if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();if(!e.repeat){if(k==' ')useSlot('i');if(k=='e')useSlot('w');if(k=='1')openWheel('w');if(k=='2')openWheel('i');if(k=='q')knock();if(k=='r'&&WEAP[1].has()){G.weq='flour';useSlot('w')}if(k=='x'&&WEAP[2].has()){G.weq='cream';useSlot('w')}if(k=='v'&&WEAP[3].has()){G.weq='icing';useSlot('w')}if(k=='f'){if(LV.id=='cabin')openPhoto();else if(WEAP[4].has()){G.weq='pin';useSlot('w')}}if(k=='c'&&LV.cut){G.weq='cutter';useSlot('w')}if(k=='m')$('mute').click()}keys.add(k)});
 addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>{keys.clear();drop()});
 const muteLab=()=>$('mute').textContent=mute?'Sound off':'Sound on';muteLab();$('mute').onclick=()=>{mute=!mute;store('pie-mute',mute?'1':'0');muteLab();wake()};
 
@@ -501,7 +501,8 @@ const cabin=(first=true,pie=false)=>{clear();useLevel(LV0);reset();for(const i o
 /* ---------- levels, stages and checkpoints ---------- */
 /* To add a stage: give it an id and a go() that starts it, and call checkpoint(id) when it is finished. */
 const LEVELS=[{name:'The snowy cabin',stages:[{id:'0-1',name:'Steal the pie',go:()=>cabin()}]},
- {name:'The Frostmill',stages:[{id:'1-1',name:'Briefing',go:()=>briefing()},{id:'1-2',name:'Loading dock',go:()=>dock()},{id:'1-3',name:'The hostage',go:()=>mill()},{id:'1-4',name:'Allies',go:()=>office()},{id:'1-5',name:'The bosses',go:()=>soon('The bosses')}]}];
+ {name:'The Frostmill',stages:[{id:'1-1',name:'Briefing',go:()=>briefing()},{id:'1-2',name:'Loading dock',go:()=>dock()},{id:'1-3',name:'The hostage',go:()=>mill()},{id:'1-4',name:'Allies',go:()=>office()},{id:'1-5',name:'The cat',go:()=>cat()}]},
+ {name:'Coming next',stages:[{id:'2-1',name:'Level 2',go:()=>soon('Level 2')}]}];
 const STAGES=LEVELS.flatMap((l,i)=>l.stages.map(s=>({...s,level:`Level ${i}: ${l.name}`}))),nth=id=>STAGES.findIndex(s=>s.id===id);
 /* SAVE.at is the furthest stage reached. It lives in memory too, so the game still works when storage is blocked. */
 const SAVE=(()=>{let d=null;try{d=JSON.parse(store('pie-save'))}catch(e){}return{at:Math.max(0,nth(d?.at)),done:Array.isArray(d?.done)?d.done.filter(i=>nth(i)>=0):[]}})();let kept=true;
@@ -858,7 +859,7 @@ const EGG=spr(["...kkkk...","..kwwwwk..",".kwwkwwwk.",".kwwkwwwk.","kwwwkkwwwk",
 const CUTTER=spr(["k........k","kk......kk","kxk....kxk","kxxkkkkxxk","kxxxxxxxxk",".kxxxxxxk.","..kxxxxk..","...kxxk...","....kk...."],{x:'#c9d3d8'});
 const TIMERX=3*T+15,TIMERY=31*T+2,FROG3X=18*T+8,FROG3Y=10*T+12,CAMS=[{x:17*T+2,y:12*T+4,ph:0},{x:17*T+2,y:22*T+4,ph:2.3}],WDOOR=[9*T+8,7*T+6],NUTHOME=[13*T+8,30*T+10];
 Object.assign(sfx,{bonk(){tone(180,.06,'square',.1,0,90);tone(1250,.05,'triangle',.05,.05,1500);tone(1650,.12,'triangle',.04,.11,1300)},whoosh(){tone(520,.12,'triangle',.04,0,160)},
- chirp(){tone(1150+Math.random()*200,.03,'square',.018)},otter(){tone(640+Math.random()*260,.03,'triangle',.03)},beep(){tone(1760,.05,'square',.025)},scurry(){for(let i=0;i<6;i++)tone(1600+i*90,.025,'square',.02,i*.05)}});
+ purr(){tone(300+Math.random()*120,.04,'triangle',.03)},chirp(){tone(1150+Math.random()*200,.03,'square',.018)},otter(){tone(640+Math.random()*260,.03,'triangle',.03)},beep(){tone(1760,.05,'square',.025)},scurry(){for(let i=0;i<6;i++)tone(1600+i*90,.025,'square',.02,i*.05)}});
 /* carpet in the open office and the manager's office, boards everywhere else */
 const offFloor=(x,y)=>x>=7&&x<=15&&y>=10&&y<=26||x<=5&&y>=30?'carpet':'wood';
 const OFFICE={id:'office',M:OFF_M,SN:34,H:34,HH:34,SOL:'#CpAPTqOWD',OPQ:'#CpAPWD',bg:'#120d10',knock:true,tools:true,pin:true,timer:true,floor:offFloor,
@@ -909,7 +910,7 @@ const OFFICE={id:'office',M:OFF_M,SN:34,H:34,HH:34,SOL:'#CpAPTqOWD',OPQ:'#CpAPWD
  radarMark(ra,p,q){if((G.t*3|0)%2){ra.fillStyle='#a9b4ff';ra.fillRect(p(9*T)|0,q(6*T)|0,6,6)}
   for(const C of G.cams||[]){ra.fillStyle=C.hot||C.hold>0?'#e2654acc':'#f0b66088';ra.beginPath();ra.moveTo(p(C.x),q(C.y));for(let i=0;i<=8;i++){const b=C.a-.38+.76*i/8;let l=3;while(l<90&&!op(C.x+Math.cos(b)*l,C.y+Math.sin(b)*l))l+=3;ra.lineTo(p(C.x+Math.cos(b)*l),q(C.y+Math.sin(b)*l))}ra.fill()}}};
 /* the rolling pin: from behind, or at a guard who can't see you, it's a bonk and a nap. Face to face, it's just a swish. */
-const swingPin=()=>{if(G.mode!='play'||P.basket||P.swim||G.pinCd>0||!G.pinGot)return;G.pinCd=.7;G.swing=.3;sfx.whoosh();
+const swingPin=()=>{if(G.mode!='play'||P.basket||P.swim||G.pinCd>0||!G.pinGot)return;G.pinCd=.7;G.swing=.3;sfx.whoosh();if(LV.id=='cat'){bonkVel();return}
  let best=null,bd=1e9;for(const d of dogs){if(d.st=='out')continue;const dx=d.x-P.x,dy=d.y-P.y,l=Math.hypot(dx,dy);if(l>19||l>bd)continue;if(l>7&&Math.abs(adiff(Math.atan2(dy,dx),P.ang))>1.2)continue;best=d;bd=l}
  if(!best)return;const d=best,behind=Math.abs(adiff(d.ang+d.look,Math.atan2(P.y-d.y,P.x-d.x)))>1.25;
  if(d.dazed>0||(behind||blind(d))&&d.st!='chase')bonk(d);else if(d.st!='chase'){d.see=Math.max(d.see,.9);d.act=null;d.ang=Math.atan2(P.y-d.y,P.x-d.x);G.zs.push({x:d.x,y:d.y-31,t:0,s:'Whoa!'})}};
@@ -965,7 +966,7 @@ const finishOffice=()=>{const b=+store('pie-best-office')||0,nb=!b||G.time<b;if(
  const lore=(G.timerGot||store('pie-lore-3')=='1'?1:0)+1;
  card({title:'Allies',rows:[['Time',clock(G.time)],['Best time',clock(nb?G.time:b)],['Times spotted',G.seen],['Sent to the break room',G.caught],['Guards bonked',G.bonks||0],['Lore items',lore+' of 2'],['Frogs',G.frog3?'1 of 1':'0 of 1']],
   text:G.seen==0?'Your codename is Night Shift. Nobody even looked up from their desk.':G.caught==0?'Your codename is Coffee Break. Seen, but never caught.':G.caught<3?'Your codename is Paper Jam. A little crumpled, still going.':'Your codename is Office Plant. The crew waters you on Thursdays.',
-  main:['Next: The bosses',()=>go(nth('1-5'))],alt:['Sneak in again',()=>office(false)]})};
+  main:['Next: The cat',()=>go(nth('1-5'))],alt:['Sneak in again',()=>office(false)]})};
 /* the offices, drawn once */
 const buildOffice=L=>{const w=mk(W*T,L.HH*T),g=w.getContext('2d'),R=(c,x,y,ww,h)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(ww),Math.round(h))},A=(x,y)=>L.M[y]?.[x]||'#';seed=44;
  for(let y=0;y<L.H;y++)for(let x=0;x<W;x++){const c=A(x,y),X=x*T,Y=y*T;
@@ -999,13 +1000,129 @@ const buildOffice=L=>{const w=mk(W*T,L.HH*T),g=w.getContext('2d'),R=(c,x,y,ww,h)
   for(const[x,y,r,a=1]of L.LIGHTS)for(let i=0;i<8;i++){h.globalAlpha=.15*a;h.beginPath();h.arc(x*T,y*T,Math.max(3,r+4-i*7+(f==2?2:f)),0,7);h.fill()}
   h.globalCompositeOperation='source-over';for(const[x,y,r,a=1,col='#ffd08a']of L.LIGHTS)for(let i=0;i<4;i++){h.globalAlpha=.06*a;h.fillStyle=col;h.beginPath();h.arc(x*T,y*T,Math.max(4,r-i*13+f),0,7);h.fill()}return c})};
 
+/* ---------- level 1, stage 5: the cat ---------- */
+/* The last stage of Level 1: the granary, a grid of nine rooms joined by narrow doorways. Velvet, Meringue's cat, remembers every doorway Bramble uses
+   and waits by his favourites. Cracked plaster walls can be cut open with the cookie cutter to make brand-new doorways she hasn't learned yet.
+   Three rolling-pin bonks from behind beat her; then the player chooses whether to spare her. The fourth frog is in a sealed closet. */
+const CAT_M0=["####################", "####################", "#..#..#......#.....#", "#..c..#......c..S..#", "###..........#.....#", "#.....#..SS........#", "#...S.c......#..k..#", "#.....#.k....#.....#", "#c#.######.#c###.#c#", "#.....#......#.....#", "#..S..c..SS..#..S..#", "#.....#..SS...k....#", "#.k..........#..S..#", "#.....#......c.....#", "#...S.#.k....#.....#", "##.##c###.#c###c#.##", "#.....#......#.....#", "#..S..#..k...c..S..#", "#.k..........#.....#", "#.....#.S..S..k....#", "#...S.c......#..S..#", "#.....#......#.....#", "###c######.#####c###", "#..................#", "#..................#", "#########DD#########"];
+const CATP={x:9*T+8,y:9*T+12},FROG4X=1*T+12,FROG4Y=2*T+13,CUTPOS=new Set();
+const CATS=spr(["k..........k","kk........kk","kgk......kgk","kggkkkkkkggk","kggggggggggk","kgyyggggyygk","kgykggggkygk","kggggppggggk",".kgggwwgggk.","..kkgwwgkk..",".kgggwwgggk.","kggggwwggggk","kggggggggggk","kggpgggggpgk",".kwwk..kwwk.",".kkk....kkk."],{g:'#7d8790',y:'#b6f06a',p:'#e79ab0',w:'#f3f3ee'});
+const CATB=spr(["k..........k","kk........kk","kgk......kgk","kggkkkkkkggk","kggggggggggk","kgGggggggGgk","kggGggggGggk","kggggggggggk",".kggggggggk.","..kkggggkk..",".kGggggggGk.","kggGggggGggk","kggggggggggk","kggggggggggk",".kwwk..kwwk.",".kkk....kkk."],{g:'#7d8790',G:'#5e676f',w:'#f3f3ee'});
+Object.assign(sfx,{hiss(){tone(2600,.25,'sawtooth',.02,0,900)},meow(){tone(700,.35,'triangle',.05,0,520);tone(900,.2,'triangle',.03,.05,650)},bell(){for(let i=0;i<4;i++)tone(2400+(i%2)*300,.18,'sine',.05,i*.07)},scrape(){for(let i=0;i<5;i++)tone(160+i*30,.07,'sawtooth',.03,i*.06,90)}});
+/* the doorways: any open tile in a wall line with wall on both sides */
+const catGaps=()=>{const g=[];for(let y=2;y<23;y++)for(let x=1;x<19;x++){if(solid(x,y))continue;const lr=solid(x-1,y)&&solid(x+1,y),ud=solid(x,y-1)&&solid(x,y+1);if((x==6||x==13)&&ud)g.push({x,y,k:x+','+y,v:0});else if((y==8||y==15||y==22)&&lr)g.push({x,y,k:x+','+y,v:1})}return g};
+const CATLV={id:'cat',M:CAT_M0.slice(),SN:26,H:26,HH:26,SOL:'#cSD',OPQ:'#cSDk',bg:'#14100c',knock:true,tools:true,pin:true,cut:true,floor:()=>'wood',
+ LIGHTS:[[3.5,5,44],[10,5,50],[16,5,44],[3.5,12,44],[10,12,50],[16,12,44],[3.5,19,44],[10,19,50],[16,19,44],[10,24,46]],
+ routes:[],homes:[],sets:[],start:[10*T+8,24*T+8],warm:[],dump:-1,
+ build:L=>buildCat(L),goal:()=>G.vel?.bonks?`Bonk Velvet from behind: ${G.vel.bonks} of 3`:'Get past whoever is waiting in the granary',
+ reset(){/* getting caught doesn't undo the bonks, and she keeps everything she has learned about you */
+  Object.assign(G,{clouds:[],flour:G.flourGot?2:0,icing:G.bagGot?3:0,knockCd:0,swing:0,pinCd:0,cutCd:0,hab:G.hab||{},hide:G.hide||{},bells:[],lastGap:null,vel:{x:CATP.x,y:CATP.y,ang:Math.PI/2,st:'prowl',t:2,path:[],see:0,bonks:G.velBonks||0,watch:null,stun:0,say:0}});toolLab()},
+ status:()=>{const c=G.vel;return!c?null:c.st=='hunt'?'Velvet sees you!':c.st=='stun'?'Velvet is dazed':c.st=='heard'||c.st=='go'?'Velvet heard something':null},
+ caughtLine:()=>[[1,"She caught you, dear. Cats always land on their feet."],[0,"She let me go. She said she wanted to watch me try again."],[1,"Then don't give her the same show twice."]],
+ tick(dt){G.knockCd=Math.max(0,G.knockCd-dt);G.pinCd=Math.max(0,G.pinCd-dt);G.swing=Math.max(0,G.swing-dt);G.cutCd=Math.max(0,G.cutCd-dt);
+  if(!G.frog4&&Math.hypot(P.x-FROG4X,P.y-FROG4Y)<12){G.frog4=true;store('pie-frog-4','1');sfx.croak();G.zs.push({x:FROG4X,y:FROG4Y-8,t:0,s:'ribbit!'})}
+  for(const c of G.clouds){c.t+=dt;if(c.t>=.35&&!c.on){c.on=1;sfx.poof()}if(c.on)c.r=Math.min(26,c.r+dt*90)}G.clouds=G.clouds.filter(c=>c.t<c.life);
+  /* habits: count every doorway Bramble walks through, and every pallet he hides under */
+  const[tx,ty]=tile(P),k=tx+','+ty;if(k!=G.lastTile){G.lastTile=k;if(catGaps().some(g=>g.k==k)){G.hab[k]=(G.hab[k]||0)+1;
+   const b=G.bells.find(b=>b.k==k);if(b){G.bells=G.bells.filter(o=>o!==b);sfx.bell();G.zs.push({x:P.x,y:P.y-18,t:0,s:'ding-a-ling!'});velHear(P.x,P.y,true)}}}
+  if(P.inBox&&!G.inBoxWas)G.hide[k]=(G.hide[k]||0)+1;G.inBoxWas=P.inBox;
+  for(const r of G.rings)if(!r.cat){r.cat=1;if(Math.hypot(r.x-G.vel.x,r.y-G.vel.y)<r.r*1.6+20)velHear(r.x,r.y,false)}
+  velvet(dt)},
+ under(){if(!G.frog4)v.drawImage(FROG,FROG4X-5,FROG4Y-9-(!still&&Math.sin(G.t*2.3)>.92?2:0));
+  /* bell traps: a thread across the doorway with a little bell. Look closely. */
+  for(const b of G.bells){const X=b.x*T,Y=b.y*T;v.fillStyle='#d4583f99';if(b.v)v.fillRect(X,Y+9,T,1);else v.fillRect(X+8,Y,1,T);v.fillStyle=(G.t*3|0)%3?'#f0b660':'#fff3cf';v.fillRect(b.v?X+12:X+9,b.v?Y+10:Y+11,2,2)}},
+ over(ox,oy){const c=G.vel;if(c&&G.scene!=2){const X=Math.round(c.x),Y=Math.round(c.y),back=Math.sin(c.ang)<-.3,side=Math.abs(Math.cos(c.ang))>.75;
+   const tw=still?0:Math.sin(G.t*(c.st=='hunt'?14:3))*3;v.strokeStyle='#18211f';v.lineWidth=3;v.beginPath();v.moveTo(X,Y-3);v.quadraticCurveTo(X+(Math.cos(c.ang)>0?-10:10),Y-6,X+(Math.cos(c.ang)>0?-9:9)+tw,Y-16);v.stroke();v.strokeStyle='#7d8790';v.lineWidth=1.6;v.stroke();
+   v.fillStyle='#00000040';v.fillRect(X-6,Y-1,12,3);const im=back?CATB:CATS;if(side&&Math.cos(c.ang)<0){v.save();v.translate(X,0);v.scale(-1,1);v.drawImage(im,-6,Y-16);v.restore()}else v.drawImage(im,X-6,Y-16);
+   v.fillStyle='#6b4ab0';v.fillRect(X-4,Y-8,8,1);
+   if(c.st=='stun'&&!still)for(let i=0;i<3;i++){const a=G.t*4+i*2.1;v.fillStyle=i%2?'#ffe27a':'#fff8e4';v.fillRect(X+Math.cos(a)*7-1|0,Y-19+Math.sin(a)*2.5|0,2,2)}
+   if(c.see>.05&&c.st!='hunt'){v.fillStyle='#18211f';v.fillRect(X-1,Y-27,4,8);v.fillStyle='#f0b660';v.fillRect(X,Y-26,2,Math.min(6,c.see*6))}}
+  for(const c of G.clouds){if(!c.on){const p=c.t/.35;v.drawImage(SACK,Math.round(c.x0+(c.x-c.x0)*p-6),Math.round(c.y0+(c.y-c.y0)*p-6-Math.sin(p*Math.PI)*14),12,10);continue}
+   const f=Math.min(1,(c.life-c.t)/1.2);for(let i=0;i<6;i++){const a=i*1.05+c.t*.6,q=c.r*.45;v.globalAlpha=.55*f;blob(v,c.x+Math.cos(a)*q,c.y+Math.sin(a)*q*.7,c.r*.55,i%2?'#f6f2e6':'#e6dfcc')}v.globalAlpha=1}
+  if(G.swing>0){const k=1-G.swing/.3,a=P.ang-1.1+k*2.2;v.save();v.translate(P.x,P.y-7);v.rotate(a);v.drawImage(PIN,3,-3);v.restore()}
+  banner(ox,oy,'THE GRANARY','Frostmill, 00:41');
+  {const on=canKnock(),b=$('knock');if(b.hidden==on)b.hidden=!on;b.disabled=G.knockCd>0}},
+ radarMark(ra,p,q){const c=G.vel;if(!c||c.st=='stun')return;ra.fillStyle=c.st=='hunt'?'#e2654acc':'#b58cf088';const r=c.st=='watch'?88:76;ra.beginPath();ra.moveTo(p(c.x),q(c.y-4));for(let i=0;i<=8;i++){const b=c.ang-.42+.84*i/8;let l=3;while(l<r&&!op(c.x+Math.cos(b)*l,c.y-4+Math.sin(b)*l))l+=3;ra.lineTo(p(c.x+Math.cos(b)*l),q(c.y-4+Math.sin(b)*l))}ra.fill();ra.fillStyle='#e7c6ff';ra.fillRect(p(c.x)-2|0,q(c.y)-2|0,4,4)}};
+/* Velvet's brain */
+const velGo=(c,tx,ty)=>{const[x,y]=tile(c),p=path(x,y,tx,ty);c.path=p||[];return!!p};
+const velMove=(c,v,dt)=>{if(!c.path.length)return true;const[tx,ty]=ctr(c.path[0]),dx=tx-c.x,dy=ty-c.y,l=Math.hypot(dx,dy),m=v*dt;if(l<=m+.2){c.x=tx;c.y=ty;c.path.shift()}else{c.x+=dx/l*m;c.y+=dy/l*m;c.ang+=adiff(Math.atan2(dy,dx),c.ang)*Math.min(1,dt*10)}return false};
+const velSay=(s)=>{const c=G.vel;if(c.say>0)return;c.say=4;G.zs.push({x:c.x,y:c.y-26,t:0,s})};
+const velHear=(x,y,bell)=>{const c=G.vel;if(!c||c.st=='stun'||c.st=='hunt'||G.scene)return;c.sx=x;c.sy=y;if(bell){c.st='go';const n=near(x,y);velGo(c,...n);velSay('There you are.');return}
+ if(c.st!='heard'&&c.st!='go'){c.st='heard';c.t=.5+Math.random()*.5;G.zs.push({x:c.x,y:c.y-26,t:0,s:'?'})}};
+/* pick a doorway to wait by: the ones Bramble uses most are the likeliest. She sits two steps past it, on the far side from him, facing it. */
+const velPick=c=>{const gs=catGaps();let tot=0;const w=gs.map(g=>{const n=G.hab[g.k]||0,v=(g.k==c.watch?.k?0:n*n*3+.5);tot+=v;return v});let r=Math.random()*tot,g=gs[0];for(let i=0;i<gs.length;i++){r-=w[i];if(r<=0){g=gs[i];break}}
+ const[gx,gy]=ctr([g.x,g.y]),nx=g.v?0:1,ny=g.v?1:0,s=((P.x-gx)*nx+(P.y-gy)*ny)>0?-1:1;let spot=null;for(const d of[2,1])if(walk(g.x+nx*s*d,g.y+ny*s*d)){spot=[g.x+nx*s*d,g.y+ny*s*d];break}
+ if(!spot)spot=near(gx,gy);c.watch=g;c.face=Math.atan2(-ny*s,-nx*s);velGo(c,...spot);c.st='prowl';if((G.hab[g.k]||0)>=2&&Math.random()<.6)c.taunt=1};
+const velvet=dt=>{const c=G.vel;if(!c||G.mode!='play'||G.scene)return;if(!c.watch)velPick(c);c.say=Math.max(0,c.say-dt);const spd=34+c.bonks*7;
+ /* can she see him? */
+ const dx=P.x-c.x,dy=P.y-3-(c.y-4),q=Math.hypot(dx,dy),range=c.st=='watch'?88:c.st=='hunt'?120:76;
+ let hid=(P.basket&&P.tuck>=1&&q>10)||(P.inBox&&!(q<20&&(G.hide[tile(P).join()]||0)>1));
+ const sees=c.st!='stun'&&q<range&&Math.abs(adiff(Math.atan2(dy,dx),c.ang))<.42&&!hid&&sight(c.x,c.y-4,P.x,P.y-3);
+ if(sees){c.see+=dt*(q<36?4:1.6)*(P.slow?.7:1);c.lx=P.x;c.ly=P.y}else c.see=Math.max(0,c.see-dt*.8);
+ if(c.see>=1&&c.st!='hunt'){c.st='hunt';c.t=0;c.see=1;if(!G.hunt)G.seen++;G.hunt=true;G.calm=0;sfx.hiss();velSay(['Found you.','Same old fox.','I knew you\'d come this way.'][G.seen%3])}
+ if(c.st=='hunt'){G.hunt=true;G.calm=0;G.hx=P.x;G.hy=P.y;if(sees){c.t=0;const l=Math.max(1,q),m=72*dt;if(walkT(c.x+dx/l*m,c.y+dy/l*m)){c.x+=dx/l*m;c.y+=dy/l*m}else{if(!c.path.length)velGo(c,...tile(P));velMove(c,72,dt)}c.ang=Math.atan2(dy,dx)}
+  else{c.t+=dt;if(!c.path.length&&c.t<.2)velGo(c,...near(c.lx,c.ly));velMove(c,60,dt);if(c.t>3.5){c.st='prowl';c.see=0;velPick(c)}}
+  if(Math.hypot(P.x-c.x,P.y-c.y)<9&&!(P.inBox||P.basket&&P.tuck>=1)){c.st='prowl';c.see=0;caught(null);return}return}
+ if(c.st=='stun'){c.t-=dt;if(c.t<=0){c.st='prowl';velPick(c);velSay(['Lucky.','Not bad, old fox.','That one I didn\'t see.'][c.bonks-1]||'Hm.')}return}
+ if(c.st=='heard'){c.ang+=adiff(Math.atan2(c.sy-c.y,c.sx-c.x),c.ang)*Math.min(1,dt*7);c.t-=dt;if(c.t<=0){c.st='go';velGo(c,...near(c.sx,c.sy))}return}
+ if(c.st=='go'){if(velMove(c,spd+12,dt)){c.st='look';c.t=2.5}return}
+ if(c.st=='look'){c.t-=dt;c.ang+=Math.sin(G.t*2.2)*dt*2;if(c.t<=0){c.st='prowl';velPick(c)}return}
+ if(c.st=='prowl'){if(velMove(c,spd,dt)){c.st='watch';c.t=8+Math.random()*4-c.bonks;if(c.taunt){c.taunt=0;velSay(['This door again?','Creature of habit.','I know this one.','Predictable.'][Math.random()*4|0])}}return}
+ if(c.st=='watch'){c.ang+=adiff(c.face+Math.sin(G.t*.9)*.2,c.ang)*Math.min(1,dt*4);c.t-=dt;if(c.t<=0)velPick(c)}};
+/* the rolling pin on Velvet: only from behind, and never while she's after you */
+const bonkVel=()=>{const c=G.vel;if(!c||c.st=='stun')return false;const dx=c.x-P.x,dy=c.y-P.y,l=Math.hypot(dx,dy);if(l>19||l>7&&Math.abs(adiff(Math.atan2(dy,dx),P.ang))>1.2)return false;
+ const behind=Math.abs(adiff(c.ang,Math.atan2(P.y-c.y,P.x-c.x)))>1.3;if(!behind||c.st=='hunt'){c.see=1;c.st='hunt';c.t=0;if(!G.hunt)G.seen++;G.hunt=true;sfx.hiss();velSay('Rude.');return true}
+ c.bonks++;G.velBonks=c.bonks;G.bonks=(G.bonks||0)+1;sfx.bonk();sfx.meow();G.zs.push({x:c.x,y:c.y-20,t:0,s:'BONK!'});c.see=0;c.path=[];
+ if(c.bonks>=3){c.st='stun';c.t=99;catDown();return true}
+ c.st='stun';c.t=2.4;/* she leaves a bell on his favourite doorway */const gs=catGaps().filter(g=>!G.bells.some(b=>b.k==g.k)).sort((a,b)=>(G.hab[b.k]||0)-(G.hab[a.k]||0));if(gs[0]&&(G.hab[gs[0].k]||0)>0){G.bells.push(gs[0]);if(G.bells.length>2)G.bells.shift()}return true};
+/* the cookie cutter: face cracked plaster and cut a fox-sized hole */
+const cutWall=()=>{if(G.mode!='play'||G.cutCd>0||!LV.cut)return;const[tx,ty]=tile(P),dx=Math.round(Math.cos(P.ang)),dy=Math.round(Math.sin(P.ang));let hit=null;
+ for(const[a,b]of[[dx,dy],[1,0],[-1,0],[0,1],[0,-1]])if(at(tx+a,ty+b)=='c'){hit=[tx+a,ty+b];break}
+ if(!hit){G.zs.push({x:P.x,y:P.y-18,t:0,s:'No cracked wall here'});return}
+ G.cutCd=1;sfx.scrape();const[x,y]=hit,L=LV;L.M[y]=L.M[y].slice(0,x)+'.'+L.M[y].slice(x+1);M=L.M;L.build(L);world=L.world;shade=L.shade;L.rmap=radarMap(L);RMAP=L.rmap;G.zs.push({x:x*T+8,y:y*T,t:0,s:'scritch scratch'});G.rings.push({x:x*T+8,y:y*T+8,r:70,t:0})};
+/* the fight */
+const CAT_IN=[[0,"A granary. Rows of flour sacks and nine little rooms. Something's watching me."],[3,"Bram...ble. Bramble, dear. Careful. Something on the shelf."],
+ [7,"Mrrrow. So you're the old fox. Meringue said you'd come up the back stairs."],[0,"And you are?"],[7,"Velvet. I watch things, Bramble. I watch where foxes go, and where they go again."],
+ [7,"Everyone has habits. The door you like. The pallet you trust. I'll learn yours."],[7,"Here's the game. Bonk me three times from behind with that silly pin. Get caught, and I'll let you go... and remember exactly how you did it."],[7,"Try not to be predictable."],
+ [1,"She's Meringue's best, dear. Don't take the same doorway twice if you can help it. And that cutter of yours, the cracked plaster..."]];
+const cat=(first=true)=>{clear();CATLV.M=CAT_M0.slice();CATLV.world=null;useLevel(CATLV);Object.assign(G,{hab:{},hide:{},velBonks:0,frog4:store('pie-frog-4')=='1',flourGot:store('pie-lore-1')=='1',bagGot:store('pie-lore-2')=='1',canGot:false,pinGot:true,weq:'pin',scene:0,bonks:0,velFate:null,nut:null});reset();
+ Object.assign(G,{time:0,caught:0,seen:0,told:0,rings:[],zs:[],mode:'play',hint:first?12:0,quick:false,banner:5.2});show(true);
+ $('hint').textContent=matchMedia('(pointer:coarse)').matches?'Hold the weapon slot to pick the cookie cutter, then tap it next to a cracked wall to cut a new doorway.':'C cuts a cracked wall with the cookie cutter. F swings the rolling pin.';snap();
+ if(first){G.scene=1;G.cutF=[CATP.x,CATP.y+16];say(CAT_IN,()=>{G.scene=0;velPick(G.vel)},true)}else velPick(G.vel)};
+const catDown=()=>{G.scene=1;G.mode='scene';keys.clear();drop();const c=G.vel;G.cutF=[(c.x+P.x)/2,(c.y+P.y)/2];
+ say([[7,"Three. Three times. You kept... changing."],[0,"Old foxes learn new tricks. Slowly."],[7,"Go on, then. Finish it. Meringue would."]],
+  ()=>card({title:'Velvet is down',text:'She can barely stand. What will Bramble do?',main:['Spare her',()=>catFate('spare')],alt:['Bonk her',()=>catFate('bonk')]}),true)};
+const catFate=f=>{G.velFate=f;store('pie-boss-cat',f);clear();show(true);G.mode='play';G.scene=1;const c=G.vel;G.cutF=[(c.x+P.x)/2,(c.y+P.y)/2];
+ const lines=f=='spare'?[[0,"No. Go home, Velvet. Have a saucer of milk."],[7,"...You're strange, Bramble. I'll remember this. I remember everything.",'',()=>{G.scene=2;sfx.meow()}],[1,"You let her go? ...Well. It's your mission, dear."]]
+  :[[0,"Sorry, Velvet. Sweet dreams.",'',()=>{sfx.bonk();c.st='stun'}],[7,"Mrrr... zzz..."],[1,"Good. She won't be watching anyone for a while. Tie her up with a tea towel, dear."]];
+ say(lines,()=>say([[1,"That's the end of the Frostmill's front line, Bramble. Rest a moment. What's waiting deeper in is worse than a cat."]],finishCat),true)};
+const finishCat=()=>{const b=+store('pie-best-cat')||0,nb=!b||G.time<b;if(nb)store('pie-best-cat',G.time);checkpoint('1-5');G.mode='end';
+ card({title:'Level 1 complete',rows:[['Time',clock(G.time)],['Best time',clock(nb?G.time:b)],['Times spotted',G.seen],['Caught by Velvet',G.caught],['Doorways cut',(CAT_M0.join('').split('c').length-1)-(LV.M.join('').split('c').length-1)],['Velvet',G.velFate=='spare'?'Spared':'Bonked'],['Frogs',G.frog4?'1 of 1':'0 of 1']],
+  text:G.seen==0?'Your codename is Tom Kitten. She never even saw your tail.':G.caught==0?'Your codename is Catnap. Seen, but never caught.':G.caught<3?'Your codename is Hairball. Messy, but you got there.':'Your codename is Scratching Post. She had a lovely time.',
+  main:['Next: Level 2',()=>go(nth('2-1'))],alt:['Face Velvet again',()=>cat(false)]})};
+const buildCat=L=>{const w=mk(W*T,L.HH*T),g=w.getContext('2d'),R=(c,x,y,ww,h)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(ww),Math.round(h))},A=(x,y)=>L.M[y]?.[x]||'#';seed=66;
+ for(let y=0;y<L.H;y++)for(let x=0;x<W;x++){const c=A(x,y),X=x*T,Y=y*T;
+  if(c=='#'||c=='c'){const face=!'#c'.includes(A(x,y+1))&&y<L.H-1;R('#2a211a',X,Y,T,T);R('#352a21',X,Y,T,1);if(face){R('#c9b48f',X,Y,T,T);R('#b39d78',X,Y+11,T,5);R('#8a7356',X,Y+11,T,1)}
+   if(c=='c'){const fy=face?Y:Y+2;R('#d9c7a2',X+1,fy,14,face?11:13);g.fillStyle='#6b5640';for(const[a,b,l,dir]of[[3,2,6,1],[8,4,5,0],[5,7,4,1],[10,1,4,1]]){for(let i=0;i<l;i++)g.fillRect(X+a+(dir?i%2:i),fy+b+(dir?i:i%2),1,1)}}continue}
+  R('#8a6a46',X,Y,T,T);for(let i=0;i<4;i++){R(i%2?'#7e5f3e':'#866643',X,Y+i*4,T,3);R('#6b4f33',X+((x*5+i*7)%16),Y+i*4,1,3)}if(rnd()>.6)R('#e8dcc0',X+(rnd()*12|0),Y+(rnd()*12|0),2,1);if('#c'.includes(A(x,y-1)))R('#140c0844',X,Y,T,4)}
+ for(let y=0;y<L.H;y++)for(let x=0;x<W;x++){const c=A(x,y),X=x*T,Y=y*T;
+  if(c=='S'){R('#161d18',X,Y-6,T,22);for(const[a,b]of[[1,6],[1,-5],[8,0]]){R('#e8dcc0',X+a,Y+b,7,10);R('#d4c4a0',X+a,Y+b+7,7,3);R('#c0573f',X+a+2,Y+b+3,3,1)}}
+  if(c=='k'){R('#161d18',X-1,Y-4,T+2,20);R('#a8784a',X,Y-3,T,5);R('#8c6337',X,Y+2,T,2);R('#0b0f12',X+1,Y+4,T-2,10);R('#8c6337',X,Y+4,2,10);R('#8c6337',X+14,Y+4,2,10);R('#e8dcc0',X+3,Y-6,9,4)}
+  if(c=='D'&&A(x-1,y)!='D'){R('#1c2226',X+1,Y,30,T);R('#56616b',X+3,Y,26,12);R('#3e474f',X+15,Y,2,12)}}
+ L.world=w;
+ L.shade=[0,1,2].map(f=>{const c=mk(W*T,L.HH*T),h=c.getContext('2d');h.fillStyle='#100a0890';h.fillRect(0,0,W*T,L.HH*T);h.globalCompositeOperation='destination-out';
+  for(const[x,y,r]of L.LIGHTS)for(let i=0;i<8;i++){h.globalAlpha=.15;h.beginPath();h.arc(x*T,y*T,Math.max(3,r+4-i*7+(f==2?2:f)),0,7);h.fill()}
+  h.globalCompositeOperation='source-over';for(const[x,y,r]of L.LIGHTS)for(let i=0;i<4;i++){h.globalAlpha=.06;h.fillStyle='#ffd08a';h.beginPath();h.arc(x*T,y*T,Math.max(4,r-i*13+f),0,7);h.fill()}return c})};
+
+
 /* ---------- the two item slots ---------- */
 /* Weapon slot: the thing you throw or fire. Item slot: the basket to wear, or medicine to take. Tap to use; press and hold to pick. */
 const WEAP=[{id:'bone',name:'Squeaky bone',short:'Bone',icon:()=>TOY,has:()=>true,n:()=>null,ok:()=>G.toyCd<=0,use:()=>doToy()},
  {id:'flour',name:'Flour',short:'Flour',icon:()=>SACK,has:()=>LV.tools&&G.flourGot,n:()=>G.flour||0,ok:()=>G.flour>0,use:()=>throwFlour()},
  {id:'cream',name:'Cream can',short:'Cream',icon:()=>CAN,has:()=>LV.id=='mill'&&G.canGot,n:()=>G.cream||0,ok:()=>G.cream>0&&!G.rocket,use:()=>fireCream()},
  {id:'icing',name:'Piping bag',short:'Icing',icon:()=>PIPING,has:()=>LV.id=='mill'&&G.bagGot,n:()=>G.icing||0,ok:()=>G.icing>0,use:()=>pipeIcing()},
- {id:'pin',name:'Rolling pin',short:'Pin',icon:()=>PIN,has:()=>!!LV.pin&&!!G.pinGot,n:()=>null,ok:()=>!(G.pinCd>0)&&!P.basket,use:()=>swingPin()}];
+ {id:'pin',name:'Rolling pin',short:'Pin',icon:()=>PIN,has:()=>!!LV.pin&&!!G.pinGot,n:()=>null,ok:()=>!(G.pinCd>0)&&!P.basket,use:()=>swingPin()},
+ {id:'cutter',name:'Cookie cutter',short:'Cutter',icon:()=>CUTTER,has:()=>!!LV.cut,n:()=>null,ok:()=>!(G.cutCd>0),use:()=>cutWall()}];
 const ITEMS=[{id:'basket',name:'Basket',short:'Basket',icon:()=>BAS,has:()=>true,n:()=>null,ok:()=>!P.swim,on:()=>P.basket,use:()=>doBasket()},
  {id:'meds',name:'Medicine',short:'Medicine',icon:()=>AID,has:()=>(G.meds||0)>0,n:()=>G.meds,ok:()=>G.meds>0,use:()=>takeMeds()}];
 const takeMeds=()=>{if(G.mode!='play'||!(G.meds>0))return;if(!G.cold){G.zs.push({x:P.x,y:P.y-20,t:0,s:'I feel fine.',m:1});return}G.meds--;G.cold=false;G.chill=0;sfx.warm();G.zs.push({x:P.x,y:P.y-20,t:0,s:'Sniffles gone!'})};
@@ -1114,6 +1231,6 @@ function tick(dt){G.t+=dt;crackle(dt);wind();tailStep(dt);if(!$('acts').hidden)s
  else if(G.mode=='fade'){G.fade+=dt*1.3;if(G.fade>=1.2){const t=G.caught;reset();snap();G.mode='play';$('state').textContent='All quiet';$('state').className='';if(t==1)say(LV.caughtLine?LV.caughtLine():[[1,"They walked you to the door and gave you a biscuit, didn't they?"],[0,"...It was a good biscuit."],[1,"The pie's back on the table. Try again, dear. "+(G.bump?"Hide beside their path, not on it.":"Watch where they're looking.")]])}}}
 let last=0;const loop=n=>{const dt=Math.min(.05,(n-last)/1000||0);last=n;if(G.mode!='title'){tick(dt);draw(dt)}requestAnimationFrame(loop)};
 addEventListener('resize',size);reset();size();requestAnimationFrame(loop);
-window.pieGame={DOCK,dock,MILL,mill,OFFICE,office,get LV(){return LV},useLevel,SAVE,STAGES,checkpoint,go,RUNS,PX,PY,M,TAIL,onRouteAny:()=>dogs.some(onRoute),G,P,J,keys,tick,path,tile,ctr,get dogs(){return dogs}};
+window.pieGame={DOCK,dock,MILL,mill,OFFICE,office,CATLV,cat,get LV(){return LV},useLevel,SAVE,STAGES,checkpoint,go,RUNS,PX,PY,M,TAIL,onRouteAny:()=>dogs.some(onRoute),G,P,J,keys,tick,path,tile,ctr,sight,get dogs(){return dogs}};
 }
 </script></body></html>
