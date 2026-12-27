@@ -30,6 +30,8 @@ Levels: `LEVELS` lists every stage with an id such as `1-2` and a `go()` that st
 
 Designer shortcuts, added to the end of the address: `?stage=1-1` opens a stage, and `?stage=0-1&pie` starts at the cabin door holding the pie, to see the ending.
 
+The test room (`?stage=lab`, or the last button in the Stages list) is a sandbox with every surface (snow, ice, concrete, carpet, metal, wood, water), crates, desks to crawl under, a vent, up to four guards and all tools. Its Tune panel changes guard and Bramble settings live (`KNOB`, defaults in `KNOB_DEF`), saved in `pie-lab`; they only apply in the test room and reset on any other stage. "Copy settings" copies them as plain text for the designer to paste back. When a setting is approved, change the default in `KNOB_DEF` (and the tuned list below).
+
 `window.pieGame` exposes state and `tick(dt)` for automated tests. Keep it.
 
 ### Behaviour already tuned with me (don't change without asking)
