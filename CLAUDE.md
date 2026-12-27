@@ -49,6 +49,23 @@ Designer shortcuts, added to the end of the address: `?stage=1-1` opens a stage,
 3. The Level 1 briefing and the loading dock are built. Build the hostage stage next. See the Stages table in `STORY.md`.
 4. When the code outgrows one file, split it into plain ES modules (`<script type="module">`) and a folder per level. No bundler.
 
+## Level design standard: multiple routes
+
+Every stage must offer at least two, ideally three, different routes to its goal. They should differ in how they play, not just in which corridor you take. For example:
+
+- **Main route:** a direct but exposed way past guards or a searchlight.
+- **Sneaky route:** a fox-only gap, a vent or a hole in a fence, with tighter timing or its own hazard.
+- **Long route:** slower, and it passes the stage's lore item or a secret.
+
+Rules:
+
+- Each route must be beatable without being seen. Check this with the automated player before calling a stage done, and report how often each route succeeds.
+- No route should be so safe that the others feel pointless. Give the easier routes a cost, such as time, wet paws or a guard you have to time.
+- Lore items and Easter eggs sit off the quickest route, so exploring is rewarded.
+- Where it fits, let the player's tools (knocking, the squeaky bone, flour, the basket) open up a route that would otherwise be too risky.
+
+Already met: the cabin (long way past the photo, or the fox-sized gap past Dumpling) and the loading dock (in at the pier or by the boathouse, then up the searchlit center road or through the fence hole).
+
 ## Rules for content
 
 - All characters, names, art and music are original. The game nods to Metal Gear Solid's structure, but never copies its characters, names, art, sound or text. The frog Easter egg uses our own frog design.
@@ -72,3 +89,4 @@ Before telling me something is done:
 - Open the game in a headless browser (Playwright, if installed) at a phone size of 390 by 720 and take a screenshot of what changed. Look at it.
 - Check the console for errors.
 - For AI or difficulty changes, run the game fast through `window.pieGame.tick(1/60)` and report numbers, such as how often a dog notices you, or whether a careful player can still finish without being seen.
+- For a new or changed stage, run the automated player along each route and report how many it gets through unseen (see the multiple routes standard).
