@@ -55,16 +55,17 @@ Every stage must offer at least two, ideally three, different routes to its goal
 
 - **Main route:** a direct but exposed way past guards or a searchlight.
 - **Sneaky route:** a fox-only gap, a vent or a hole in a fence, with tighter timing or its own hazard.
-- **Long route:** slower, and it passes the stage's lore item or a secret.
+- **Long route:** slower, with its own cost, such as a hazard or a guard you have to time.
 
 Rules:
 
-- Each route must be beatable without being seen. Check this with the automated player before calling a stage done, and report how often each route succeeds.
+- At least one route must be reliably beatable without being seen. The others don't have to be: the hardest route can be genuinely risky.
+- The hardest route holds the Easter egg and any bonus items, so taking the risk is rewarded.
 - No route should be so safe that the others feel pointless. Give the easier routes a cost, such as time, wet paws or a guard you have to time.
-- Lore items and Easter eggs sit off the quickest route, so exploring is rewarded.
+- Check every route with the automated player before calling a stage done, and report how often each one gets through unseen.
 - Where it fits, let the player's tools (knocking, the squeaky bone, flour, the basket) open up a route that would otherwise be too risky.
 
-Already met: the cabin (long way past the photo, or the fox-sized gap past Dumpling) and the loading dock (in at the pier or by the boathouse, then up the searchlit center road or through the fence hole).
+Already met: the cabin (long way past the photo, or the fox-sized gap past Dumpling) and the loading dock (in at the pier or by the boathouse, then through the fence hole, or up the searchlit center road, the hardest route, where the frog sits at the foot of the searchlight tower).
 
 ## Rules for content
 

@@ -501,7 +501,7 @@ CREW.forEach(p=>{const s=set(DD,DU,DS,dl,p);s.yawn=[spr(DYAWN,p)];s.scratch=DSCR
 const SACK=spr(["....kkkk....","...kxkxk....","..kkxxxkk...",".kxxxxxxxk..","kxxxxxxxxxk.","kxxwwxxwxxk.","kxwxxwxxwxk.","kxxxxxxxxxk.",".kxxxxxxxk..","..kkkkkkk..."],{x:'#e8dcc0',w:'#b9a77f'});
 /* our own frog: a little green baker in a chef's hat */
 const FROG=spr(["...kkkk...","..kwwwwk..","..kwwwwk..","..kkkkkk..",".kgkggkgk.","kgwkggkwgk","kggggggggk","kgllllllgk",".kgkkkkgk.","kgk....kgk"],{g:'#5fae4a',l:'#d8ecb0',w:'#ffffff'});
-const SACKX=2*T+9,SACKY=25*T+7,FROGX=2*T+8,FROGY=29*T+9,DOOR={x:10*T,y:3*T+4},LAMP=[13*T+17,13*T-16];
+const SACKX=2*T+9,SACKY=25*T+7,FROGX=15*T+8,FROGY=14*T+10,DOOR={x:10*T,y:3*T+4},LAMP=[13*T+17,13*T-16];
 const VENTS=[[7*T+8,4*T+8],[15*T+8,24*T+8]];
 Object.assign(sfx,{poof(){tone(380,.3,'sawtooth',.035,0,70);tone(220,.25,'triangle',.04,.05,60)},sneeze(){tone(500,.07,'square',.05,0,900);tone(980,.16,'square',.06,.13,180)},
  croak(){tone(170,.09,'square',.06,0,120);tone(150,.12,'square',.06,.14,100)},knock(){tone(150,.05,'square',.13,0,80);tone(140,.05,'square',.13,.17,75)},
