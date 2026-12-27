@@ -61,6 +61,7 @@ Rules:
 
 - At least one route must be reliably beatable without being seen. The others don't have to be: the hardest route can be genuinely risky.
 - The hardest route holds the Easter egg and any bonus items, so taking the risk is rewarded.
+- Helpful items (tools like the flour sack) are easier to find than bonus items, but never obvious: put them a little off the quickest route, on a path worth exploring (like the boathouse on the dock), not on the hardest route.
 - No route should be so safe that the others feel pointless. Give the easier routes a cost, such as time, wet paws or a guard you have to time.
 - Check every route with the automated player before calling a stage done, and report how often each one gets through unseen.
 - Where it fits, let the player's tools (knocking, the squeaky bone, flour, the basket) open up a route that would otherwise be too risky.
