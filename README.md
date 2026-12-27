@@ -7,4 +7,4 @@ Play it in your browser, on a phone or a computer. Sound on is best.
 ## Controls
 
 - **Phone:** drag anywhere to move. Inside the small ring you tiptoe; past the outer ring you run. Tap Basket to hide and Squeak to throw a toy.
-- **Keyboard:** arrow keys or WASD to creep, hold C to tiptoe, Shift to run, Space for the basket, E to squeak, F to look at things, Q to knock on a wall, R to throw flour, X to fire a cream can (steer it with the arrows), V to pipe icing, M to mute.
+- **Keyboard:** arrow keys or WASD to creep, hold C to tiptoe, Shift to run, Space for the basket, E to squeak, F to look at things, Q to knock on a wall, R to throw flour, X to fire a cream can (steer it with the arrows), V to pipe icing, F to swing the rolling pin (outside the cabin), M to mute.
