@@ -137,7 +137,7 @@ h1{margin:0;font-size:clamp(42px,12vw,68px);line-height:.98;font-weight:700;max-
 </div></div>
 <div id="end" hidden><h2 id="etitle"></h2><dl id="score"></dl><p id="rank"></p><div class="btns"><button class="go" id="onward"></button><button id="again"></button></div><small id="saved" role="status"></small></div>
 <div id="title"><canvas id="poster"></canvas><div><h1>Operation Warm Pie</h1><p>One fox. Four sleepy dogs.<br>One blueberry pie.</p></div>
-<div class="f"><div class="btns"><button class="go" id="play">Start sneaking</button><button id="stages" hidden>Stages</button></div><small id="best">Best with sound on</small><small id="ver">Version: 27 Dec, 19:47</small></div></div>
+<div class="f"><div class="btns"><button class="go" id="play">Start sneaking</button><button id="stages" hidden>Stages</button></div><small id="best">Best with sound on</small><small id="ver">Version: 27 Dec, 20:43</small></div></div>
 <div id="pick" hidden><h2>Stages</h2><div id="list"></div><button id="unpick">Back</button></div>
 
 <script>
@@ -293,7 +293,7 @@ const CAUTION={roots:[45,41,43,40],bass:[0,0,12,0,0,12,0,7,0,0,12,0,3,12,0,7],ca
 const hit=(hp,v,d)=>{if(!ac||mute)return;const o=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime;o.buffer=nbuf();f.type='highpass';f.frequency.value=hp;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(f).connect(g).connect(ac.destination);o.start(t,Math.random()*1.5,d+.02)};
 let mstep=0,mwas='';
 const music=(dt,hunting)=>{bt-=dt;if(bt>0)return;const mode=hunting?'chase':G.hunt?'tense':'calm';if(mode!=mwas){mwas=mode;mstep=0}
- if(mode=='calm'&&LV.id!='cabin'){bt=1;if(LV.id=='dock')return;if(LV.id=='mantis'){bt=.42;const i=mstep++;if(i%16==0)[50,57,62].forEach((n,j)=>tone(mtof(n),6.5,'sine',j?.008:.016));if([0,3,6,10,12].includes(i%16))tone(150-(i%16==0?40:0),.18,'sine',.06,0,70);if(i%4==2)tone(mtof([74,76,79,81,79,76][(i/4|0)%6]),.5,'triangle',.012,0,mtof([74,76,79,81,79,76][(i/4|0)%6])*1.02);return}if(LV.id=='cat'){bt=.32;const i=mstep++,B=[45,48,50,51,52,51,50,47];if(i%2==0)tone(mtof(B[(i/2|0)%8]),.3,'triangle',.06);else tone(7000,.015,'square',.003);if(i%32==20)[57,60,64].forEach((n,j)=>tone(mtof(n),1.6,'sine',.012,j*.09));return}if(LV.id=='office'){bt=.5;const i=mstep++;tone(i%2?1500:1900,.02,'square',.01);if(i%8==0)[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]][(i/8|0)%4].forEach((n,j)=>tone(mtof(n),2.6,'sine',j?.009:.02,j*.04));if(i%16==6)tone(mtof(72+[0,4,7,5][(i/16|0)%4]),1.2,'sine',.012);return}bt=.42;const f=TUNE[beat++%16];if(f)tone(f,.5,'triangle',.05);if(beat%16==9)tone(440,.9,'sine',.018);if(beat%32==13)tone(523,.9,'sine',.018);return}
+ if(mode=='calm'&&LV.id!='cabin'){bt=1;if(LV.id=='dock')return;if(LV.id=='orchard'){bt=.5;const i=mstep++,N=[76,79,81,84,86,88];if(Math.random()<.35)tone(mtof(N[Math.random()*6|0]),1.4,'sine',.01);if(i%16==0)tone(mtof(52),5,'sine',.01);return}if(LV.id=='glass'){bt=.3;const i=mstep++,A=[69,72,76,79,76,72,67,71];if(i%2==0)tone(mtof(A[(i/2|0)%8]),.35,'triangle',.022);if(i%16==0)tone(mtof(45),2.4,'sine',.02);return}if(LV.id=='mantis'){bt=.42;const i=mstep++;if(i%16==0)[50,57,62].forEach((n,j)=>tone(mtof(n),6.5,'sine',j?.008:.016));if([0,3,6,10,12].includes(i%16))tone(150-(i%16==0?40:0),.18,'sine',.06,0,70);if(i%4==2)tone(mtof([74,76,79,81,79,76][(i/4|0)%6]),.5,'triangle',.012,0,mtof([74,76,79,81,79,76][(i/4|0)%6])*1.02);return}if(LV.id=='cat'){bt=.32;const i=mstep++,B=[45,48,50,51,52,51,50,47];if(i%2==0)tone(mtof(B[(i/2|0)%8]),.3,'triangle',.06);else tone(7000,.015,'square',.003);if(i%32==20)[57,60,64].forEach((n,j)=>tone(mtof(n),1.6,'sine',.012,j*.09));return}if(LV.id=='office'){bt=.5;const i=mstep++;tone(i%2?1500:1900,.02,'square',.01);if(i%8==0)[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]][(i/8|0)%4].forEach((n,j)=>tone(mtof(n),2.6,'sine',j?.009:.02,j*.04));if(i%16==6)tone(mtof(72+[0,4,7,5][(i/16|0)%4]),1.2,'sine',.012);return}bt=.42;const f=TUNE[beat++%16];if(f)tone(f,.5,'triangle',.05);if(beat%16==9)tone(440,.9,'sine',.018);if(beat%32==13)tone(523,.9,'sine',.018);return}
  if(mode!='calm'){const chase=mode=='chase',i=mstep++,pos=i%16,bar=(i/16|0)%4,rt=CAUTION.roots[bar];bt=chase?.088:.11;
   tone(mtof(rt+CAUTION.bass[pos]),.09,'square',chase?.03:.024);if(pos%4==0)tone(130,.12,'sine',.11,0,45);if(pos==4||pos==12)hit(1400,.09,.12);if(pos%2==0)hit(7000,.025,.03);
   if((pos==0&&(bar%2==0||chase))||(chase&&pos==8))for(const n of[0,3,7])tone(mtof(rt+24+n),.22,'sawtooth',.016);
@@ -385,7 +385,7 @@ for(const n of['pointerup','pointercancel'])V.addEventListener(n,e=>{if(e.pointe
 const doBasket=()=>{if(G.mode!='play')return;P.basket=!P.basket;sfx.basket();$('basket').setAttribute('aria-pressed',P.basket)};
 const doToy=()=>{if(G.mode!='play'||G.toyCd>0||P.basket)return;let x=P.x,y=P.y-2;for(let i=0;i<28;i++){const a=x+Math.cos(P.ang)*2,b=y+Math.sin(P.ang)*2;if(sp(a,b))break;x=a;y=b}G.toy={x0:P.x,y0:P.y-8,x,y,t:0,life:8};G.toyCd=9};
 $('basket').onclick=doBasket;$('toy').onclick=doToy;
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(G.mode=='photo'){if(k=='f'||k=='escape')shutPhoto();return}if(G.mode=='inv'){if(k=='arrowleft'||k=='a')step(-1);else if(k=='arrowright'||k=='d')step(1);else if(k=='enter'||k==' ')pickWheel();else if(k=='escape'||k=='1'||k=='2')closeWheel();e.preventDefault();return}if(G.mode!='play')return;if(e.target.closest?.('button')&&(k==' '||k=='enter'))e.target.blur();if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();if(!e.repeat){if(k==' ')useSlot('i');if(k=='e')useSlot('w');if(k=='1')openWheel('w');if(k=='2')openWheel('i');if(k=='q')knock();if(k=='r'&&WEAP[1].has()){G.weq='flour';useSlot('w')}if(k=='x'&&WEAP[2].has()){G.weq='cream';useSlot('w')}if(k=='v'&&WEAP[3].has()){G.weq='icing';useSlot('w')}if(k=='f'){if(LV.id=='cabin')openPhoto();else if(WEAP[4].has()){G.weq='pin';useSlot('w')}}if(k=='c'&&LV.cut)cutWall(true);if(k=='m')$('mute').click()}keys.add(k)});
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(G.mode=='photo'){if(k=='f'||k=='escape')shutPhoto();return}if(G.mode=='inv'){if(k=='arrowleft'||k=='a')step(-1);else if(k=='arrowright'||k=='d')step(1);else if(k=='enter'||k==' ')pickWheel();else if(k=='escape'||k=='1'||k=='2')closeWheel();e.preventDefault();return}if(G.mode!='play')return;if(e.target.closest?.('button')&&(k==' '||k=='enter'))e.target.blur();if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();if(!e.repeat){if(k==' ')useSlot('i');if(k=='e')useSlot('w');if(k=='1')openWheel('w');if(k=='2')openWheel('i');if(k=='q')knock();if(k=='r'&&WEAP[1].has()){G.weq='flour';useSlot('w')}if(k=='x'&&WEAP[2].has()){G.weq='cream';useSlot('w')}if(k=='v'&&WEAP[3].has()){G.weq='icing';useSlot('w')}if(k=='f'){if(LV.id=='cabin')openPhoto();else if(WEAP[4].has()){G.weq='pin';useSlot('w')}}if(k=='c'&&LV.cut)cutWall(true);if(k=='g'&&LV.apples&&G.apples>0){G.weq='apple';useSlot('w')}if(k=='m')$('mute').click()}keys.add(k)});
 addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>{keys.clear();drop()});
 const muteLab=()=>$('mute').textContent=mute?'Sound off':'Sound on';muteLab();$('mute').onclick=()=>{mute=!mute;store('pie-mute',mute?'1':'0');muteLab();wake()};
 
@@ -424,7 +424,7 @@ function update(dt){G.time+=dt;
   if(LV.id=='cabin'&&!G.scent&&G.wet<WETRUN-1.2){const d=dogs[0],o=G.prints.find(q=>!q.sw&&DRY-q.t>3&&q.y>17*T);if(o&&(d.st=='patrol'||d.st=='back')&&send(d,...near(o.x,o.y))){G.scent=true;d.st='trail';d.tr=o.id-1;d.act=null;d.look=0;d.spot=0;d.mark=1.4;d.bub='?';sfx.sniff()}}if(G.wet<=0){G.wet=0;G.dry=2.5;sfx.warm()}}G.dry=Math.max(0,(G.dry||0)-dt);
  {const c=$('paws'),t=LV.coldLabel?.()||(outside||G.wet>0?(cosy?'Warming paws':'Wet paws'):G.dry>0?'Paws are dry':'');if(c.dataset.t!=t){c.dataset.t=t;c.textContent=t;c.hidden=!t}c.style.setProperty('--p',100*(1-G.wet/WETRUN)+'%')}
  if(LV.id=='cabin')mice(dt);
- {const snow=(LV.soft||',').includes(at(...tile(P)));if(!outside&&(G.wet>0||snow)&&P.step-G.stepAt>=8){G.stepAt=P.step;const n=G.pid++,o=n%2?2.5:-2.5;G.prints.push({id:n,x:P.x,y:P.y,ox:-Math.sin(P.ang)*o,oy:Math.cos(P.ang)*o,t:0,a:snow?1:.5+.5*Math.max(0,G.wet)/WETRUN,snow,life:snow?16:DRY});if(snow&&LV.id=='dock')crunch()}}
+ {const snow=(LV.soft||',').includes(at(...tile(P)));if(!outside&&(G.wet>0||snow)&&P.step-G.stepAt>=8){G.stepAt=P.step;const n=G.pid++,o=n%2?2.5:-2.5;G.prints.push({id:n,x:P.x,y:P.y,ox:-Math.sin(P.ang)*o,oy:Math.cos(P.ang)*o,t:0,a:snow?1:.5+.5*Math.max(0,G.wet)/WETRUN,snow,life:snow?16:DRY});if(snow&&(LV.id=='dock'||LV.crunch))crunch()}}
  let sweeping=false;for(const q of G.prints){q.t+=dt;if(q.sw)q.sw+=dt;else if(P.slow&&TAIL.some((n,i)=>i>2&&Math.hypot(n.x-q.x-q.ox,n.y-q.y-q.oy)<8))q.sw=.01;if(q.sw)sweeping=P.slow}G.prints=G.prints.filter(q=>q.t<(q.life||DRY)&&!(q.sw>.5));
  if(G.toyCd>0)G.toyCd-=dt;$('toy').disabled=G.toyCd>0||P.basket;
  if(G.toy){const o=G.toy,was=o.t;o.t+=dt;if(was<.4&&o.t>=.4){sfx.squeak();hear(o.x,o.y,100,1)}if(o.t>o.life)G.toy=null}
@@ -502,11 +502,11 @@ const cabin=(first=true,pie=false)=>{clear();useLevel(LV0);reset();for(const i o
 /* To add a stage: give it an id and a go() that starts it, and call checkpoint(id) when it is finished. */
 const LEVELS=[{name:'The snowy cabin',stages:[{id:'0-1',name:'Steal the pie',go:()=>cabin()}]},
  {name:'The Frostmill',stages:[{id:'1-1',name:'Briefing',go:()=>briefing()},{id:'1-2',name:'Loading dock',go:()=>dock()},{id:'1-3',name:'The hostage',go:()=>mill()},{id:'1-4',name:'Allies',go:()=>office()},{id:'1-5',name:'The cat',go:()=>cat()}]},
- {name:'The glasshouse',stages:[{id:'2-1',name:'Stages 1 to 4',go:()=>soon('Stages 1 to 4')},{id:'2-5',name:'Psyched Mantis',go:()=>mantis()}]},
+ {name:'The gardens and the vaults',stages:[{id:'2-1',name:'The orchard',go:()=>orchard()},{id:'2-2',name:'The glasshouses',go:()=>glass()},{id:'2-M',name:'Psyched Mantis',go:()=>mantis()},{id:'2-3',name:'The cellars',go:()=>soon('The cellars')},{id:'2-4',name:'The owl',go:()=>soon('The owl')}]},
  {name:'Coming next',stages:[{id:'3-1',name:'Level 3',go:()=>soon('Level 3')}]}];
 const STAGES=LEVELS.flatMap((l,i)=>l.stages.map(s=>({...s,level:`Level ${i}: ${l.name}`}))),nth=id=>STAGES.findIndex(s=>s.id===id);
 /* SAVE.at is the furthest stage reached. It lives in memory too, so the game still works when storage is blocked. */
-const SAVE=(()=>{let d=null;try{d=JSON.parse(store('pie-save'))}catch(e){}return{at:Math.max(0,nth(d?.at)),done:Array.isArray(d?.done)?d.done.filter(i=>nth(i)>=0):[]}})();let kept=true;
+const SAVE=(()=>{let d=null;try{d=JSON.parse(store('pie-save'))}catch(e){}/* the mantis used to be stage 2-5 */const mv=i=>i=='2-5'?'2-M':i;if(d){d.at=mv(d.at);if(Array.isArray(d.done))d.done=d.done.map(mv)}return{at:Math.max(0,nth(d?.at)),done:Array.isArray(d?.done)?d.done.filter(i=>nth(i)>=0):[]}})();let kept=true;
 const checkpoint=id=>{if(!SAVE.done.includes(id))SAVE.done.push(id);SAVE.at=Math.max(SAVE.at,Math.min(nth(id)+1,STAGES.length-1));const s=JSON.stringify({at:STAGES[SAVE.at].id,done:SAVE.done});store('pie-save',s);kept=store('pie-save')===s};
 const clear=()=>{for(const i of['title','end','brief','pick','radio','lock','lore','wheel'])$(i).hidden=true;$('radio').classList.remove('over')};
 const go=i=>{wake();STAGES[i].go()};
@@ -1210,11 +1210,11 @@ const orcDown=()=>{G.scene=1;G.mode='scene';keys.clear();drop();const o=G.orc;G.
 const orcFate=f=>{G.orcFate=f;store('pie-boss-mantis',f);clear();show(true);G.mode='play';G.scene=1;const o=G.orc;G.cutF=[(o.x+P.x)/2,(o.y+P.y)/2];
  const lines=f=='spare'?[[0,"No. Go and water your plants, Mantis. Peace."],[8,"Peace, man. Didn't see that coming either. ...Stay groovy, Bramble. I'll be feeling your vibes.",'',()=>{G.scene=2;sfx.blink()}],[1,"...You let her go? Well. I suppose that's your way, dear."]]
   :[[0,"Sorry. Sweet dreams.",'',()=>{sfx.bonk();o.st='stun'}],[8,"Far... out... zzz..."],[1,"Good. All that talk of vibes was giving me a headache, dear."]];
- say(lines,()=>say([[1,"Level 2 is behind you, Bramble. The crew's getting desperate. Rest your paws."]],finishMantis),true)};
+ say(lines,()=>say([[1,"The cellars are right below the glasshouse, dear. Whatever the crew is hiding, it's down there."]],finishMantis),true)};
 const finishMantis=()=>{const b=+store('pie-best-mantis')||0,nb=!b||G.time<b;if(nb)store('pie-best-mantis',G.time);checkpoint('2-5');G.mode='end';
- card({title:'Level 2 complete',rows:[['Time',clock(G.time)],['Best time',clock(nb?G.time:b)],['Times spotted',G.seen],['Caught',G.caught],['Swings she saw coming',G.miss||0],['Psyched Mantis',G.orcFate=='spare'?'Spared':'Bonked'],['Frogs',G.frog5?'1 of 1':'0 of 1']],
+ card({title:'Psyched Mantis beaten',rows:[['Time',clock(G.time)],['Best time',clock(nb?G.time:b)],['Times spotted',G.seen],['Caught',G.caught],['Swings she saw coming',G.miss||0],['Psyched Mantis',G.orcFate=='spare'?'Spared':'Bonked'],['Frogs',G.frog5?'1 of 1':'0 of 1']],
   text:G.miss<=1?'Your codename is Bad Vibes. She never felt you coming.':G.caught==0?'Your codename is Mellow Yellow. Read, but never caught.':'Your codename is Open Book. She read you cover to cover, man.',
-  main:['Next: Level 3',()=>go(nth('3-1'))],alt:['Face the mantis again',()=>mantis(false)]})};
+  main:['Next: The cellars',()=>go(nth('2-3'))],alt:['Face the mantis again',()=>mantis(false)]})};
 const buildMantis=L=>{const w=mk(W*T,L.HH*T),g=w.getContext('2d'),R=(c,x,y,ww,h)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(ww),Math.round(h))},A=(x,y)=>L.M[y]?.[x]||'#';seed=77;
  for(let y=0;y<L.H;y++)for(let x=0;x<W;x++){const c=A(x,y),X=x*T,Y=y*T;
   if(c=='#'){/* glass walls: frames with panes showing the snowy night */const face=A(x,y+1)!='#'&&y<L.H-1;R('#1c2a26',X,Y,T,T);if(face){R('#27414a',X,Y,T,T);R('#3d6670',X+1,Y+1,6,9);R('#3d6670',X+9,Y+1,6,9);R('#9fc8d0',X+2,Y+2,2,3);R('#e6f0f6',X+(x*7%12)+1,Y+3,1,1);R('#4a5257',X,Y+11,T,5)}continue}
@@ -1231,6 +1231,107 @@ const buildMantis=L=>{const w=mk(W*T,L.HH*T),g=w.getContext('2d'),R=(c,x,y,ww,h)
   h.globalCompositeOperation='source-over';for(const[x,y,r,a=1,col='#ffd08a']of L.LIGHTS)for(let i=0;i<4;i++){h.globalAlpha=.07*a;h.fillStyle=col;h.beginPath();h.arc(x*T,y*T,Math.max(4,r-i*13+f),0,7);h.fill()}return c})};
 
 
+/* ---------- level 2, stages 1 and 2: the orchard and the glasshouses ---------- */
+/* Level 2 runs through the Frostmill's gardens (the orchard, then the glasshouses), then Psyched Mantis in the great glasshouse,
+   then down into the cellars and the sugar vaults, where the owl waits. */
+const L2={"orch": ["EEEEEEEEEDDEEEEEEEEE", "E,,,,,,,,..,,,,,,,,E", "E,,,,,,,,..,,,,,,,,E", "E,,,,,,,,..,,,,,,,,E", "E,,,,,E,,..,,E,iii,E", "E,,,,,E,Y..Y,E,iii,E", "E,,,,,E,,..,,,,iii,E", "E,H,H,E,,..,,E,iii,E", "E,,,,,E,Y..Y,E,iii,E", "E,,,,,E,,..,,ERiii,E", "E,,,,,E,,..,,E,iii,E", "E,H,H,E,,..,,E,iii,E", "E,,,,,.,,..,,E,iiiRE", "E,,,,,E,Y..Y,E,iii,E", "E,,,,,E,,..,,bbbbbbE", "E,H,H,E,,..,,E,iii,E", "E,,,,,E,Y..Y,E,iii,E", "E,,,,,E,,..,,E,iii,E", "E,,,,,E,,..,,E,iii,E", "E,H,H,E,,..,,ERiii,E", "EA,,,,E,,..,,E,iii,E", "E,,,,,E,,..,,E,iii,E", "E,,,,,.,Y..Y,E,iiiRE", "E,,,,,E,,..,,E,iii,E", "E,,,,,E,,..,,E,iii,E", "E,,,,,E,Y..Y,E,iii,E", "EEE,EEEEE..EEEEE,EEE", "E,,,,,,,,..,,,,,,,,E", "E,,,,,,,,..,,,,,,,,E", "E,,,,,,,,..,,,,,,,,E", "EEEEEEEEEEEEEEEEEEEE"], "glass": ["EEEEEEEEEDDEEEEEEEEE", "E..................E", "E..................E", "E..................E", "Eqqnqq..qnqq..qqnqqE", "Eqnnnq..qnnq..qnnnqE", "Eqnnnq..qnkq..qnnnqE", "EqBBnq..qnnq..qkknqE", "Eqnnnq..qnnq..qnnnqE", "EqnnBq..qknq..qnnnqE", "Eqnnnq..qnnq..qkknqE", "EqBBnq..qnnq..qnnnqE", "Eqnnnq..nnkq..qnnnqE", "EqnnBq..qnnq..qkknqE", "Eqnnnn..qnnq..qnnnqE", "EqBBnq..qknq..qnnnqE", "Eqnnnq..qnnn..qkknqE", "EqnnBq..qnnq..qnnnqE", "Eqnnnq..qnkq..nnnnqE", "EqBBnq..qnnq..qnnnqE", "Eqnnnq..qnnq..qnnAqE", "Eqnnnq..qknq..qnnnqE", "EqBBnq..qnnq..qOOnqE", "Eqnnnq..qnnq..qnnnqE", "Eqnnnq..qnnq..qnnnqE", "Eqqnqq..qnqq..qqnqqE", "E..................E", "E..................E", "E..................E", "E..................E", "EEEEEEEEEEEEEEEEEEEE"]};
+const APPLE=spr(["....kk....","...kgk....","..kkkkkk..",".krrrrwrk.","krrrrrrwrk","krrrrrrrrk","krrrrrrrrk",".krrrrrrk.","..kkkkkk.."],{r:'#c8463c',w:'#f4b0a0',g:'#3f7d5a'});
+Object.assign(sfx,{buzz(){for(let i=0;i<6;i++)tone(180+Math.random()*40,.08,'sawtooth',.02,i*.05)},thunk(){tone(140,.08,'triangle',.08,0,70);tone(900,.03,'square',.02)},hoot(){tone(380,.35,'sine',.03,0,360);tone(300,.5,'sine',.03,.45,280)},drip(){tone(1400+Math.random()*600,.05,'sine',.02,0,900)}});
+/* shared bits for these stages: flour clouds and garden mist, the rolling pin swing, nap stars, the knock button */
+const l2Tick=dt=>{G.knockCd=Math.max(0,G.knockCd-dt);G.pinCd=Math.max(0,G.pinCd-dt);G.swing=Math.max(0,G.swing-dt);G.beeCd=Math.max(0,(G.beeCd||0)-dt);
+ for(const c of G.clouds){c.t+=dt;if(c.mist){c.r=Math.min(24,c.r+dt*40);continue}if(c.t>=.35&&!c.on){c.on=1;sfx.poof()}if(c.on)c.r=Math.min(26,c.r+dt*90)}G.clouds=G.clouds.filter(c=>c.t<c.life);
+ for(const d of dogs)if(d.st!='sleep'&&d.st!='out'){const c=G.clouds.find(c=>!c.mist&&c.on&&c.t<c.life-.6&&Math.hypot(d.x-c.x,d.y-4-c.y)<c.r);if(c){if(!(d.dazed>0)){G.zs.push({x:d.x,y:d.y-17,t:0,s:'ACHOO!'});sfx.sneeze();d.act=null;d.mark=0;if(d.st=='chase'){d.st='search';d.first=true;d.wait=0;hunt(d)}}d.dazed=1.4}}
+ for(const a of G.apl||[]){a.t+=dt;if(a.t>=.55&&!a.done){a.done=1;sfx.thunk();G.zs.push({x:a.x,y:a.y-10,t:0,s:'thunk!'});hear(a.x,a.y,90)}}G.apl=(G.apl||[]).filter(a=>a.t<.8)};
+const l2Over=(ox,oy,t1,t2)=>{for(const c of G.clouds){if(c.mist){const f=Math.min(1,c.t*2,(c.life-c.t)*1.5);for(let i=0;i<5;i++){const a=i*1.3+c.t*.5;v.globalAlpha=.32*f;blob(v,c.x+Math.cos(a)*c.r*.4,c.y+Math.sin(a)*c.r*.3,c.r*.6,'#e6f0f6')}if(!still){v.globalAlpha=.6*f;v.fillStyle='#cfe8ee';for(let i=0;i<6;i++)v.fillRect(c.x-c.r+Math.random()*c.r*2|0,c.y-c.r+Math.random()*c.r*2|0,1,3)}v.globalAlpha=1;continue}
+  if(!c.on){const p=c.t/.35;v.drawImage(SACK,Math.round(c.x0+(c.x-c.x0)*p-6),Math.round(c.y0+(c.y-c.y0)*p-6-Math.sin(p*Math.PI)*14),12,10);continue}
+  const f=Math.min(1,(c.life-c.t)/1.2);for(let i=0;i<6;i++){const a=i*1.05+c.t*.6,q=c.r*.45;v.globalAlpha=.55*f;blob(v,c.x+Math.cos(a)*q,c.y+Math.sin(a)*q*.7,c.r*.55,i%2?'#f6f2e6':'#e6dfcc')}v.globalAlpha=1}
+ for(const a of G.apl||[])if(!a.done){const k=a.t/.55;v.drawImage(APPLE,Math.round(a.x0+(a.x-a.x0)*k-4),Math.round(a.y0+(a.y-a.y0)*k-6-Math.sin(k*Math.PI)*16),8,8)}
+ if(G.swing>0){const k=1-G.swing/.3,a=P.ang-1.1+k*2.2;v.save();v.translate(P.x,P.y-7);v.rotate(a);v.drawImage(PIN,3,-3);v.restore()}
+ for(const d of dogs)if(d.st=='out'&&!still)for(let i=0;i<3;i++){const a=G.t*4+i*2.1;v.fillStyle=i%2?'#ffe27a':'#fff8e4';v.fillRect(d.x+Math.cos(a)*7-1|0,d.y-13+Math.sin(a)*2.5|0,2,2)}
+ banner(ox,oy,t1,t2);{const on=canKnock(),b=$('knock');if(b.hidden==on)b.hidden=!on;b.disabled=G.knockCd>0}};
+/* frozen apples: throw one and it thunks where it lands, and guards nearby come to look */
+const throwApple=()=>{if(G.mode!='play'||!(G.apples>0)||P.basket)return;let x=P.x,y=P.y-2;for(let i=0;i<40;i++){const a=x+Math.cos(P.ang)*2,b=y+Math.sin(P.ang)*2;if(sp(a,b))break;x=a;y=b}G.apples--;(G.apl=G.apl||[]).push({x0:P.x,y0:P.y-8,x,y,t:0});sfx.swish()};
+const pickApples=(x,y)=>{if(Math.hypot(P.x-x,P.y-y)<20&&!G.applesGot){G.applesGot=1;G.apples=3;G.weq='apple';sfx.pie();G.zs.push({x:P.x,y:P.y-18,t:0,s:'Frozen apples!'});
+ $('hint').textContent=matchMedia('(pointer:coarse)').matches?'Three frozen apples. Pick them in the weapon slot and tap to throw: guards go to look where they land.':'G throws a frozen apple. Guards go to look where it lands.';G.hint=8}};
+const l2Card=(id,title,best,extra,code,next,again)=>{const b=+store(best)||0,nb=!b||G.time<b;if(nb)store(best,G.time);checkpoint(id);G.mode='end';
+ card({title,rows:[['Time',clock(G.time)],['Best time',clock(nb?G.time:b)],['Times spotted',G.seen],['Caught',G.caught],...extra],text:code,main:next,alt:again})};
+const l2Start=(L,first,frog,intro,hint)=>{clear();useLevel(L);Object.assign(G,{flourGot:store('pie-lore-1')=='1',bagGot:store('pie-lore-2')=='1',canGot:false,pinGot:true,weq:'pin',scene:0,bonks:0,nut:null,vel:null,orc:null,applesGot:0,apples:0,apl:[],[frog]:store('pie-'+frog.replace('frog','frog-'))=='1'});reset();
+ Object.assign(G,{time:0,caught:0,seen:0,told:0,rings:[],zs:[],mode:'play',hint:first?10:0,quick:false,banner:5.2});show(true);$('hint').textContent=hint;snap();if(first&&intro)say(intro)};
+/* ---- 2-1 the orchard ---- */
+const FROG6=[16*T+8,11*T+10],ACRATE=[1*T+8,20*T+12];
+const ORCH={id:'orchard',M:L2.orch,SN:31,H:31,HH:31,SOL:'#EYHRDA',OPQ:'#EYRD',bg:'#10161a',knock:true,tools:true,pin:true,apples:true,soft:',',crunch:true,
+ LIGHTS:[[9.5,2,50],[3,9,36,.8],[3,17,36,.8],[9.5,10,40,.8],[9.5,19,40,.8],[16,14,40],[9.5,28,46]],
+ routes:[[[2,2],[17,2]],[[3,5],[3,25]],[[7,10],[12,10]],[[12,19],[7,19]],[[18,5],[18,25]],[[13,14],[18,14]]],speeds:[15,17,17,17,16,14],homes:[],sets:[4,5,6,7,5,6],start:[10*T,28*T+8],warm:[],dump:-1,
+ build:L=>buildL2(L,'orchard'),goal:()=>'Reach the garden gate at the top',
+ reset(){Object.assign(G,{clouds:[],flour:G.flourGot?2:0,icing:G.bagGot?3:0,knockCd:0,swing:0,pinCd:0,apl:[],apples:G.applesGot?Math.max(G.apples,1):0});toolLab()},
+ caughtLine:()=>[[1,"They walked you back to the meadow, dear. Snow tells tales. Mind your footprints."],[0,"I'll tiptoe. It sweeps them away with my tail."]],
+ tick(dt){l2Tick(dt);pickApples(...ACRATE);
+  if(!G.frog6&&Math.hypot(P.x-FROG6[0],P.y-FROG6[1])<12){G.frog6=true;store('pie-frog-6','1');sfx.croak();G.zs.push({x:FROG6[0],y:FROG6[1]-8,t:0,s:'ribbit!'})}
+  /* the hives buzz if you stomp past them; tiptoe and the bees sleep on */
+  if(P.mv&&!P.slow&&!P.basket&&G.beeCd<=0)for(let y=0;y<31;y++)for(const x of[2,4])if(at(x,y)=='H'&&Math.hypot(P.x-(x*T+8),P.y-(y*T+8))<22){G.beeCd=2;sfx.buzz();G.zs.push({x:x*T+8,y:y*T-4,t:0,s:'bzzzz!'});hear(x*T+8,y*T+8,70);break}
+  if(!still&&Math.random()<dt*.04)sfx.hoot();
+  if(P.y<2*T&&P.x>9*T&&P.x<11*T&&!G.alert)finishOrchard()},
+ under(){if(!G.applesGot){v.fillStyle='#18211f';v.fillRect(ACRATE[0]-7,ACRATE[1]-8,14,10);v.fillStyle='#8a6238';v.fillRect(ACRATE[0]-6,ACRATE[1]-7,12,8);for(let i=0;i<3;i++)v.drawImage(APPLE,ACRATE[0]-6+i*4,ACRATE[1]-11,6,6)}
+  if(!G.frog6)v.drawImage(FROG,FROG6[0]-5,FROG6[1]-9-(!still&&Math.sin(G.t*2.3)>.92?2:0))},
+ over(ox,oy){l2Over(ox,oy,'THE ORCHARD','Frostmill gardens, 01:12')},
+ radarMark(ra,p,q){if((G.t*3|0)%2){ra.fillStyle='#a9b4ff';ra.fillRect(p(9*T)|0,q(0)|0,12,6)}}};
+const ORCH_IN=[[1,"Bramble? Well done with the cat, dear. You're out in the Frostmill's gardens now."],[6,"Hi! Ottercon here! The glaze crates go out through the glasshouses at night. Through the orchard, then the glasshouses, then... somewhere under them."],
+ [6,"Careful in the snow. The crew dogs follow footprints. Tiptoe and your tail sweeps them away."],[0,"Snow. Wonderful."],[6,"And don't stomp near the beehives. Sleepy bees are grumpy bees."],[1,"...Was that an owl? Keep your head down, dear."]];
+const orchard=(first=true)=>l2Start(ORCH,first,'frog6',ORCH_IN,matchMedia('(pointer:coarse)').matches?'Snow keeps your footprints. Tiptoe (small drags) to sweep them away with your tail.':'Snow keeps your footprints. Tiptoe (hold C or a light touch) to sweep them away.');
+const finishOrchard=()=>l2Card('2-1','The orchard','pie-best-orchard',[['Apples thrown',G.applesGot?3-G.apples:0],['Frogs',G.frog6?'1 of 1':'0 of 1']],
+ G.seen==0?'Your codename is Snow Angel. Not a print out of place.':G.caught==0?'Your codename is Windfall. Spotted, but never caught.':'Your codename is Bruised Apple. Still sweet inside.',['Next: The glasshouses',()=>go(nth('2-2'))],['Sneak in again',()=>orchard(false)]);
+/* ---- 2-2 the glasshouses ---- */
+const FROG7=[3*T+8,5*T+10],GCRATE=[17*T+8,20*T+12];
+/* the misting sprinklers: each glasshouse mists in turn, hiding whoever's inside, but wet paws leave prints */
+const MISTS=[[[3,6],[3,10],[3,14],[3,18],[3,22]],[[9.5,7],[9.5,12],[9.5,17],[9.5,22]],[[16,6],[16,11],[16,16]]];
+const GLASS={id:'glass',M:L2.glass,SN:31,H:31,HH:31,SOL:'#EqBkODA'.replace('k',''),OPQ:'#EBkOD',bg:'#0f1814',knock:true,tools:true,pin:true,apples:true,soft:'',
+ LIGHTS:[[9.5,2,50],[3,8,34,.8,'#9fe8d0'],[3,18,34,.8,'#9fe8d0'],[9.5,10,30,.7,'#9fe8d0'],[9.5,20,30,.7,'#9fe8d0'],[16,9,34,.8,'#9fe8d0'],[16,22,40,1,'#ffb070'],[6.5,14,30,.7],[12.5,14,30,.7],[9.5,28,46]],
+ routes:[[[4,2],[15,2]],[[6,26],[6,3]],[[13,3],[13,26]],[[16,5],[16,20]]],speeds:[12,17,17,15],homes:[],sets:[4,5,6,7],start:[10*T,28*T+8],warm:[[16*T,21*T+4]],dump:-1,
+ build:L=>buildL2(L,'glass'),goal:()=>'Reach the great glasshouse at the top',
+ reset(){Object.assign(G,{clouds:[],flour:G.flourGot?2:0,icing:G.bagGot?3:0,knockCd:0,swing:0,pinCd:0,apl:[],mistOn:[-1,-1,-1],apples:G.applesGot?Math.max(G.apples,1):0});toolLab()},
+ caughtLine:()=>[[1,"Glass walls, dear. They can see straight through. So can you, mind."],[0,"I'll wait for the mist."]],
+ tick(dt){l2Tick(dt);pickApples(...GCRATE);
+  if(!G.frog7&&Math.hypot(P.x-FROG7[0],P.y-FROG7[1])<12){G.frog7=true;store('pie-frog-7','1');sfx.croak();G.zs.push({x:FROG7[0],y:FROG7[1]-8,t:0,s:'ribbit!'})}
+  const ph=G.time%15;MISTS.forEach((hs,i)=>{const on=ph>=i*5&&ph<i*5+4.2;if(on&&G.mistOn[i]<0){G.mistOn[i]=1;for(const[x,y]of hs)G.clouds.push({mist:1,on:1,x:x*T+8,y:y*T+8,r:6,t:0,life:4.2});sfx.drip()}if(!on)G.mistOn[i]=-1});
+  if(G.clouds.some(c=>c.mist&&Math.hypot(P.x-c.x,P.y-c.y)<c.r)){G.wet=WETRUN}else if(G.wet>0&&!G.cosy)G.wet=Math.max(0,G.wet-dt*.35)
+  if(!still&&Math.random()<dt*.6)sfx.drip();
+  if(P.y<2*T&&P.x>9*T&&P.x<11*T&&!G.alert)finishGlass()},
+ under(){if(!G.applesGot){v.fillStyle='#18211f';v.fillRect(GCRATE[0]-7,GCRATE[1]-8,14,10);v.fillStyle='#8a6238';v.fillRect(GCRATE[0]-6,GCRATE[1]-7,12,8);for(let i=0;i<3;i++)v.drawImage(APPLE,GCRATE[0]-6+i*4,GCRATE[1]-11,6,6)}
+  if(!G.frog7)v.drawImage(FROG,FROG7[0]-5,FROG7[1]-9-(!still&&Math.sin(G.t*2.3)>.92?2:0))},
+ over(ox,oy){l2Over(ox,oy,'THE GLASSHOUSES','Frostmill gardens, 01:47')},
+ status:()=>G.wet>0?'Wet paws: leaving prints':null,
+ radarMark(ra,p,q){if((G.t*3|0)%2){ra.fillStyle='#a9b4ff';ra.fillRect(p(9*T)|0,q(0)|0,12,6)}}};
+const GLASS_IN=[[6,"The glasshouses! Glass walls, so you can see the guards. Which means they can see you."],[6,"The sprinklers mist each glasshouse in turn. Hide in the mist... but it'll soak your paws, and wet paws leave prints."],[0,"Is there anywhere warm?"],[6,"The boiler in the east glasshouse. Stand by it to dry off."]];
+const glass=(first=true)=>l2Start(GLASS,first,'frog7',GLASS_IN,matchMedia('(pointer:coarse)').matches?'Glass walls hide nothing. Wait for the mist, or crawl under the potting benches.':'Glass walls hide nothing. Wait for the mist, or crawl under the potting benches.');
+const finishGlass=()=>l2Card('2-2','The glasshouses','pie-best-glass',[['Frogs',G.frog7?'1 of 1':'0 of 1']],
+ G.seen==0?'Your codename is Morning Dew. Gone before anyone noticed.':G.caught==0?'Your codename is Greenhouse Effect. Things got warm, but never too warm.':'Your codename is Wilted Fern. Needs more water. And less getting caught.',['Next: Psyched Mantis',()=>go(nth('2-M'))],['Sneak in again',()=>glass(false)]);
+/* drawing both garden stages */
+const buildL2=(L,kind)=>{const w=mk(W*T,L.HH*T),g=w.getContext('2d'),R=(c,x,y,ww,h)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(ww),Math.round(h))},A=(x,y)=>L.M[y]?.[x]||'E';seed=kind=='glass'?88:99;
+ for(let y=0;y<L.H;y++)for(let x=0;x<W;x++){const c=A(x,y),X=x*T,Y=y*T;
+  if(c==','){R('#d6e2e6',X,Y,T,T);for(let i=0;i<4;i++)R(rnd()>.5?'#c4d3d8':'#e8f0f2',X+(rnd()*14|0),Y+(rnd()*14|0),2,1);continue}
+  if(c=='i'){R('#a9d6df',X,Y,T,T);R('#cdeaf0',X+(rnd()*6|0),Y+(rnd()*10|0),7,1);R('#86bccb',X+(rnd()*10|0),Y+(rnd()*10|0),1,5);if(A(x-1,y)!='i')R('#7aa9b6',X,Y,1,T);if(A(x+1,y)!='i')R('#7aa9b6',X+15,Y,1,T);continue}
+  if(c=='b'){R('#7a5a3c',X,Y,T,T);for(let i=0;i<T;i+=4)R('#5e432b',X+i,Y,1,T);R('#4a3423',X,Y,T,1);R('#4a3423',X,Y+15,T,1);continue}
+  if(c=='n'||c=='k'||c=='O'||c=='A'||c=='B'&&kind=='glass'){R((x+y)%2?'#6b7f70':'#647869',X,Y,T,T);R('#596c5d',X,Y+15,T,1);if(c=='n'&&rnd()>.8)blob(g,X+8,Y+8,1.5,'#4f8f73')}
+  else if(c=='.'||c=='D'||c=='q'){R(kind=='glass'?'#8a8070':'#9a9284',X,Y,T,T);for(let i=0;i<3;i++)R(rnd()>.5?'#7e7464':'#a49c8c',X+(rnd()*13|0),Y+(rnd()*13|0),3,2)}
+  else if(c=='E'){R('#173a2a',X,Y,T,T);for(let i=0;i<5;i++)blob(g,X+rnd()*16,Y+rnd()*16,3,i%2?'#1f4a34':'#2a5a3e');if(kind=='orchard'&&A(x,y-1)!='E')R('#e8f0f2',X,Y,T,3);continue}
+  else R('#d6e2e6',X,Y,T,T)}
+ for(let y=0;y<L.H;y++)for(let x=0;x<W;x++){const c=A(x,y),X=x*T,Y=y*T;
+  if(c=='Y'){R('#3a2819',X+6,Y+4,4,12);for(const[a,b,r,col]of[[8,-2,9,'#173a2a'],[8,-3,8,'#2a5a3e'],[4,-1,5,'#2f6b4a'],[12,-1,5,'#2f6b4a'],[8,-8,5,'#3f7d5a']])blob(g,X+a,Y+b,r,col);for(const[a,b]of[[4,-8],[11,-9],[7,-12],[13,-3]])R('#eef4f6',X+a,Y+b,3,2);if((x+y)%2)R('#c8463c',X+10,Y+1,2,2)}
+  if(c=='H'){R('#161d18',X+2,Y-3,12,18);R('#e8dcc0',X+3,Y-2,10,15);R('#c9b48f',X+3,Y+2,10,1);R('#c9b48f',X+3,Y+6,10,1);R('#8a6238',X+2,Y-4,12,3);R('#18211f',X+6,Y+10,4,2);R('#eef4f6',X+2,Y-5,12,2)}
+  if(c=='R'){for(let i=0;i<4;i++){R('#3a5a3a',X+3+i*3,Y-2+(i%2)*3,2,14);R('#7a5a3c',X+3+i*3,Y-4+(i%2)*3,2,4)}}
+  if(c=='A'&&kind=='orchard'){}
+  if(c=='D'&&A(x-1,y)!='D'){R('#18211f',X,Y,32,T);R('#56616b',X+2,Y+2,28,14);for(let i=0;i<4;i++)R('#3e474f',X+5+i*7,Y+2,2,14)}
+  if(c=='q'){R('#18211f',X,Y-4,T,20);R('#3d6670',X+1,Y-3,14,18);R('#9fc8d0',X+2,Y-2,2,6);R('#5d8a9a',X+8,Y+4,5,1);R('#8f9aa1',X,Y-4,T,1);g.globalAlpha=.35;R('#cfe8ee',X+1,Y-3,14,18);g.globalAlpha=1}
+  if(c=='B'&&kind=='glass'){R('#161d18',X,Y-5,T,21);R('#6b4a2c',X+1,Y+8,14,7);for(const[a,b,r,col]of[[4,3,5,'#2f6b4a'],[11,2,5,'#3f7d5a'],[8,-2,5,'#5fae6a']])blob(g,X+a,Y+b,r,col);blob(g,X+6,Y-3,1.8,'#e79ab0')}
+  if(c=='k'&&A(x-1,y)!='k'){const wd=A(x+1,y)=='k'?32:T;R('#161d18',X,Y-6,wd,22);R('#8a6238',X+1,Y-5,wd-2,8);R('#a8784a',X+1,Y-5,wd-2,2);R('#0b0f12',X+2,Y+4,wd-4,11);R('#6b4a2c',X+1,Y+4,2,11);R('#6b4a2c',X+wd-3,Y+4,2,11);R('#b5483c',X+4,Y-9,5,5);blob(g,X+6,Y-11,3,'#3f7d5a')}
+  if(c=='O'&&A(x-1,y)!='O'){R('#161d18',X,Y-8,32,24);R('#5a3d24',X+1,Y-7,30,22);R('#2a1d14',X+4,Y-3,24,12);R('#ff9d45',X+8,Y+1,16,4);R('#ffd08a',X+12,Y+2,8,2);R('#8f9aa1',X+24,Y-16,4,9)}}
+ if(kind=='glass')for(const[x0,x1]of[[1,5],[8,11],[14,18]]){g.globalAlpha=.12;R('#cfe8ee',x0*T,4*T,(x1-x0+1)*T,22*T);g.globalAlpha=1}
+ L.world=w;
+ L.shade=[0,1,2].map(f=>{const c=mk(W*T,L.HH*T),h=c.getContext('2d');h.fillStyle=kind=='glass'?'#06101090':'#0a142090';h.fillRect(0,0,W*T,L.HH*T);h.globalCompositeOperation='destination-out';
+  for(const[x,y,r]of L.LIGHTS)for(let i=0;i<8;i++){h.globalAlpha=.15;h.beginPath();h.arc(x*T,y*T,Math.max(3,r+4-i*7+(f==2?2:f)),0,7);h.fill()}
+  h.globalCompositeOperation='source-over';for(const[x,y,r,a=1,col='#ffd08a']of L.LIGHTS)for(let i=0;i<4;i++){h.globalAlpha=.06*a;h.fillStyle=col;h.beginPath();h.arc(x*T,y*T,Math.max(4,r-i*13+f),0,7);h.fill()}return c})};
+
+
 /* ---------- the two item slots ---------- */
 /* Weapon slot: the thing you throw or fire. Item slot: the basket to wear, or medicine to take. Tap to use; press and hold to pick. */
 const WEAP=[{id:'bone',name:'Squeaky bone',short:'Bone',icon:()=>TOY,has:()=>true,n:()=>null,ok:()=>G.toyCd<=0,use:()=>doToy()},
@@ -1238,7 +1339,8 @@ const WEAP=[{id:'bone',name:'Squeaky bone',short:'Bone',icon:()=>TOY,has:()=>tru
  {id:'cream',name:'Cream can',short:'Cream',icon:()=>CAN,has:()=>LV.id=='mill'&&G.canGot,n:()=>G.cream||0,ok:()=>G.cream>0&&!G.rocket,use:()=>fireCream()},
  {id:'icing',name:'Piping bag',short:'Icing',icon:()=>PIPING,has:()=>LV.id=='mill'&&G.bagGot,n:()=>G.icing||0,ok:()=>G.icing>0,use:()=>pipeIcing()},
  {id:'pin',name:'Rolling pin',short:'Pin',icon:()=>PIN,has:()=>!!LV.pin&&!!G.pinGot,n:()=>null,ok:()=>!(G.pinCd>0)&&!P.basket,use:()=>swingPin()},
- {id:'cutter',name:'Cookie cutter',short:'Cutter',icon:()=>CUTTER,has:()=>!!LV.cut,n:()=>null,ok:()=>!(G.cutCd>0),use:()=>cutWall()}];
+ {id:'cutter',name:'Cookie cutter',short:'Cutter',icon:()=>CUTTER,has:()=>!!LV.cut,n:()=>null,ok:()=>!(G.cutCd>0),use:()=>cutWall()},
+ {id:'apple',name:'Frozen apple',short:'Apple',icon:()=>APPLE,has:()=>!!LV.apples&&G.apples>0,n:()=>G.apples,ok:()=>!P.basket,use:()=>throwApple()}];
 const ITEMS=[{id:'basket',name:'Basket',short:'Basket',icon:()=>BAS,has:()=>true,n:()=>null,ok:()=>!P.swim,on:()=>P.basket,use:()=>doBasket()},
  {id:'meds',name:'Medicine',short:'Medicine',icon:()=>AID,has:()=>(G.meds||0)>0,n:()=>G.meds,ok:()=>G.meds>0,use:()=>takeMeds()}];
 const takeMeds=()=>{if(G.mode!='play'||!(G.meds>0))return;if(!G.cold){G.zs.push({x:P.x,y:P.y-20,t:0,s:'I feel fine.',m:1});return}G.meds--;G.cold=false;G.chill=0;sfx.warm();G.zs.push({x:P.x,y:P.y-20,t:0,s:'Sniffles gone!'})};
@@ -1347,6 +1449,6 @@ function tick(dt){G.t+=dt;crackle(dt);wind();tailStep(dt);if(!$('acts').hidden)s
  else if(G.mode=='fade'){G.fade+=dt*1.3;if(G.fade>=1.2){const t=G.caught;reset();snap();G.mode='play';$('state').textContent='All quiet';$('state').className='';if(t==1)say(LV.caughtLine?LV.caughtLine():[[1,"They walked you to the door and gave you a biscuit, didn't they?"],[0,"...It was a good biscuit."],[1,"The pie's back on the table. Try again, dear. "+(G.bump?"Hide beside their path, not on it.":"Watch where they're looking.")]])}}}
 let last=0;const loop=n=>{const dt=Math.min(.05,(n-last)/1000||0);last=n;if(G.mode!='title'){tick(dt);draw(dt)}requestAnimationFrame(loop)};
 addEventListener('resize',size);reset();size();requestAnimationFrame(loop);
-window.pieGame={DOCK,dock,MILL,mill,OFFICE,office,CATLV,cat,MANLV,mantis,get LV(){return LV},useLevel,SAVE,STAGES,checkpoint,go,RUNS,PX,PY,M,TAIL,onRouteAny:()=>dogs.some(onRoute),G,P,J,keys,tick,path,tile,ctr,sight,get dogs(){return dogs}};
+window.pieGame={DOCK,dock,MILL,mill,OFFICE,office,CATLV,cat,MANLV,mantis,ORCH,orchard,GLASS,glass,get LV(){return LV},useLevel,SAVE,STAGES,checkpoint,go,RUNS,PX,PY,M,TAIL,onRouteAny:()=>dogs.some(onRoute),G,P,J,keys,tick,path,tile,ctr,sight,get dogs(){return dogs}};
 }
 </script></body></html>
