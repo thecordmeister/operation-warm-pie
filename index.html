@@ -137,7 +137,7 @@ h1{margin:0;font-size:clamp(42px,12vw,68px);line-height:.98;font-weight:700;max-
 </div></div>
 <div id="end" hidden><h2 id="etitle"></h2><dl id="score"></dl><p id="rank"></p><div class="btns"><button class="go" id="onward"></button><button id="again"></button></div><small id="saved" role="status"></small></div>
 <div id="title"><canvas id="poster"></canvas><div><h1>Operation Warm Pie</h1><p>One fox. Four sleepy dogs.<br>One blueberry pie.</p></div>
-<div class="f"><div class="btns"><button class="go" id="play">Start sneaking</button><button id="stages" hidden>Stages</button></div><small id="best">Best with sound on</small><small id="ver">Version: 27 Dec, 16:10</small></div></div>
+<div class="f"><div class="btns"><button class="go" id="play">Start sneaking</button><button id="stages" hidden>Stages</button></div><small id="best">Best with sound on</small><small id="ver">Version: 27 Dec, 19:47</small></div></div>
 <div id="pick" hidden><h2>Stages</h2><div id="list"></div><button id="unpick">Back</button></div>
 
 <script>
@@ -293,7 +293,7 @@ const CAUTION={roots:[45,41,43,40],bass:[0,0,12,0,0,12,0,7,0,0,12,0,3,12,0,7],ca
 const hit=(hp,v,d)=>{if(!ac||mute)return;const o=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime;o.buffer=nbuf();f.type='highpass';f.frequency.value=hp;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(f).connect(g).connect(ac.destination);o.start(t,Math.random()*1.5,d+.02)};
 let mstep=0,mwas='';
 const music=(dt,hunting)=>{bt-=dt;if(bt>0)return;const mode=hunting?'chase':G.hunt?'tense':'calm';if(mode!=mwas){mwas=mode;mstep=0}
- if(mode=='calm'&&LV.id!='cabin'){bt=1;if(LV.id=='dock')return;if(LV.id=='cat'){bt=.32;const i=mstep++,B=[45,48,50,51,52,51,50,47];if(i%2==0)tone(mtof(B[(i/2|0)%8]),.3,'triangle',.06);else tone(7000,.015,'square',.003);if(i%32==20)[57,60,64].forEach((n,j)=>tone(mtof(n),1.6,'sine',.012,j*.09));return}if(LV.id=='office'){bt=.5;const i=mstep++;tone(i%2?1500:1900,.02,'square',.01);if(i%8==0)[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]][(i/8|0)%4].forEach((n,j)=>tone(mtof(n),2.6,'sine',j?.009:.02,j*.04));if(i%16==6)tone(mtof(72+[0,4,7,5][(i/16|0)%4]),1.2,'sine',.012);return}bt=.42;const f=TUNE[beat++%16];if(f)tone(f,.5,'triangle',.05);if(beat%16==9)tone(440,.9,'sine',.018);if(beat%32==13)tone(523,.9,'sine',.018);return}
+ if(mode=='calm'&&LV.id!='cabin'){bt=1;if(LV.id=='dock')return;if(LV.id=='mantis'){bt=.42;const i=mstep++;if(i%16==0)[50,57,62].forEach((n,j)=>tone(mtof(n),6.5,'sine',j?.008:.016));if([0,3,6,10,12].includes(i%16))tone(150-(i%16==0?40:0),.18,'sine',.06,0,70);if(i%4==2)tone(mtof([74,76,79,81,79,76][(i/4|0)%6]),.5,'triangle',.012,0,mtof([74,76,79,81,79,76][(i/4|0)%6])*1.02);return}if(LV.id=='cat'){bt=.32;const i=mstep++,B=[45,48,50,51,52,51,50,47];if(i%2==0)tone(mtof(B[(i/2|0)%8]),.3,'triangle',.06);else tone(7000,.015,'square',.003);if(i%32==20)[57,60,64].forEach((n,j)=>tone(mtof(n),1.6,'sine',.012,j*.09));return}if(LV.id=='office'){bt=.5;const i=mstep++;tone(i%2?1500:1900,.02,'square',.01);if(i%8==0)[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]][(i/8|0)%4].forEach((n,j)=>tone(mtof(n),2.6,'sine',j?.009:.02,j*.04));if(i%16==6)tone(mtof(72+[0,4,7,5][(i/16|0)%4]),1.2,'sine',.012);return}bt=.42;const f=TUNE[beat++%16];if(f)tone(f,.5,'triangle',.05);if(beat%16==9)tone(440,.9,'sine',.018);if(beat%32==13)tone(523,.9,'sine',.018);return}
  if(mode!='calm'){const chase=mode=='chase',i=mstep++,pos=i%16,bar=(i/16|0)%4,rt=CAUTION.roots[bar];bt=chase?.088:.11;
   tone(mtof(rt+CAUTION.bass[pos]),.09,'square',chase?.03:.024);if(pos%4==0)tone(130,.12,'sine',.11,0,45);if(pos==4||pos==12)hit(1400,.09,.12);if(pos%2==0)hit(7000,.025,.03);
   if((pos==0&&(bar%2==0||chase))||(chase&&pos==8))for(const n of[0,3,7])tone(mtof(rt+24+n),.22,'sawtooth',.016);
@@ -361,8 +361,8 @@ const hear=(x,y,r,toy)=>{G.rings.push({x,y,r,t:0});for(const d of dogs){if(d.st=
   if(d.st=='look'){d.wait=toy?4:1.8;d.mark=1.2;d.bub='?'}else if(d.st!='heard'){sfx.hm();d.st='heard';d.look=0;d.wait=.5+Math.random()*.5;d.mark=d.wait+.3;d.bub='?'}}};
 /* say(lines, done, cut): radio calls use the codec panel; cut=true is a cutscene, played in the open with the game in the top half and the words in the bottom half */
 const say=(q,done,cut)=>{G.mode='radio';let i=0,n=0,tm=0;keys.clear();drop();$('radio').hidden=false;G.cut=!!cut;$('radio').classList.toggle('cut',!!cut);$('skip').textContent=cut?'Skip scene':'Skip call';if(cut)show(false);else sfx.ring();
- const line=()=>{const[w,s,pic,act]=q[i];act?.();if(pic&&pic!=G.slide){G.slide=pic;G.slideT=G.t;sfx.slide()}$('f0').className=w?'':'on';$('f1').className=w?'on':'';$('who').textContent=(w==2?'Head baker':w==4?'Sgt. Thistle':w==5?'Nutter':w==6?'Ottercon':w==7?'Velvet':w?'Nana Hedge':'Bramble')+(G.cut&&(w==1||w==3)?', on the radio':'');$('who').classList.toggle('far',!!G.cut&&(w==1||w==3));$('radio').classList.toggle('far',!!G.cut&&(w==1||w==3));face(w);n=0;clearInterval(tm);$('next').textContent=i==q.length-1?(G.cut?'Continue':'Over and out'):'Next';
-  tm=setInterval(()=>{n+=2;$('line').textContent=s.slice(0,n);if(n%6==0)(w==3?sfx.glitch:w==4?sfx.gruff:w==5?sfx.chirp:w==6?sfx.otter:w==7?sfx.purr:sfx.blip)();if(n>=s.length)clearInterval(tm)},28)};
+ const line=()=>{const[w,s,pic,act]=q[i];act?.();if(pic&&pic!=G.slide){G.slide=pic;G.slideT=G.t;sfx.slide()}$('f0').className=w?'':'on';$('f1').className=w?'on':'';$('who').textContent=(w==2?'Head baker':w==4?'Sgt. Thistle':w==5?'Nutter':w==6?'Ottercon':w==7?'Velvet':w==8?'Psyched Mantis':w?'Nana Hedge':'Bramble')+(G.cut&&(w==1||w==3)?', on the radio':'');$('who').classList.toggle('far',!!G.cut&&(w==1||w==3));$('radio').classList.toggle('far',!!G.cut&&(w==1||w==3));face(w);n=0;clearInterval(tm);$('next').textContent=i==q.length-1?(G.cut?'Continue':'Over and out'):'Next';
+  tm=setInterval(()=>{n+=2;$('line').textContent=s.slice(0,n);if(n%6==0)(w==3?sfx.glitch:w==4?sfx.gruff:w==5?sfx.chirp:w==6?sfx.otter:w==7?sfx.purr:w==8?sfx.whisper:sfx.blip)();if(n>=s.length)clearInterval(tm)},28)};
  const end=()=>{clearInterval(tm);face(1);$('radio').hidden=true;G.mode='play';if(G.cut){G.cut=false;$('radio').classList.remove('cut');show(true)}done?.()};
  $('next').onclick=()=>{if(!q[i])return;if(n<q[i][1].length){n=1e4;clearInterval(tm);$('line').textContent=q[i][1]}else if(++i<q.length)line();else end()};$('skip').onclick=end;line();$('next').focus({preventScroll:true})};
 /* the right-hand portrait: Nana, the head baker, or Nana breaking up into static */
@@ -379,13 +379,13 @@ $('look').onclick=openPhoto;$('shut').onclick=shutPhoto;
 /* ---------- input ---------- */
 const keys=new Set(),J={id:null,x:0,y:0,dx:0,dy:0};const V=$('view');
 const drop=()=>{J.id=null;J.dx=J.dy=0;$('stick').hidden=true};
-V.addEventListener('pointerdown',e=>{if(G.mode!='play'||J.id!==null)return;wake();J.id=e.pointerId;try{V.setPointerCapture(e.pointerId)}catch(_){}J.x=e.clientX;J.y=e.clientY;J.dx=J.dy=0;const s=$('stick');s.hidden=false;s.style.left=J.x+'px';s.style.top=J.y+'px';s.firstChild.style.transform='';G.hint=Math.min(G.hint,2)});
+V.addEventListener('pointerdown',e=>{if(G.mode!='play'||J.id!==null)return;wake();J.id=e.pointerId;J.side=e.clientX>innerWidth/2?'R':'L';try{V.setPointerCapture(e.pointerId)}catch(_){}J.x=e.clientX;J.y=e.clientY;J.dx=J.dy=0;const s=$('stick');s.hidden=false;s.style.left=J.x+'px';s.style.top=J.y+'px';s.firstChild.style.transform='';G.hint=Math.min(G.hint,2)});
 V.addEventListener('pointermove',e=>{if(e.pointerId!==J.id)return;let x=(e.clientX-J.x)/60,y=(e.clientY-J.y)/60;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}J.dx=x;J.dy=y;$('stick').firstChild.style.transform=`translate(${x*60}px,${y*60}px)`});
 for(const n of['pointerup','pointercancel'])V.addEventListener(n,e=>{if(e.pointerId===J.id)drop()});
 const doBasket=()=>{if(G.mode!='play')return;P.basket=!P.basket;sfx.basket();$('basket').setAttribute('aria-pressed',P.basket)};
 const doToy=()=>{if(G.mode!='play'||G.toyCd>0||P.basket)return;let x=P.x,y=P.y-2;for(let i=0;i<28;i++){const a=x+Math.cos(P.ang)*2,b=y+Math.sin(P.ang)*2;if(sp(a,b))break;x=a;y=b}G.toy={x0:P.x,y0:P.y-8,x,y,t:0,life:8};G.toyCd=9};
 $('basket').onclick=doBasket;$('toy').onclick=doToy;
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(G.mode=='photo'){if(k=='f'||k=='escape')shutPhoto();return}if(G.mode=='inv'){if(k=='arrowleft'||k=='a')step(-1);else if(k=='arrowright'||k=='d')step(1);else if(k=='enter'||k==' ')pickWheel();else if(k=='escape'||k=='1'||k=='2')closeWheel();e.preventDefault();return}if(G.mode!='play')return;if(e.target.closest?.('button')&&(k==' '||k=='enter'))e.target.blur();if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();if(!e.repeat){if(k==' ')useSlot('i');if(k=='e')useSlot('w');if(k=='1')openWheel('w');if(k=='2')openWheel('i');if(k=='q')knock();if(k=='r'&&WEAP[1].has()){G.weq='flour';useSlot('w')}if(k=='x'&&WEAP[2].has()){G.weq='cream';useSlot('w')}if(k=='v'&&WEAP[3].has()){G.weq='icing';useSlot('w')}if(k=='f'){if(LV.id=='cabin')openPhoto();else if(WEAP[4].has()){G.weq='pin';useSlot('w')}}if(k=='c'&&LV.cut){G.weq='cutter';useSlot('w')}if(k=='m')$('mute').click()}keys.add(k)});
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(G.mode=='photo'){if(k=='f'||k=='escape')shutPhoto();return}if(G.mode=='inv'){if(k=='arrowleft'||k=='a')step(-1);else if(k=='arrowright'||k=='d')step(1);else if(k=='enter'||k==' ')pickWheel();else if(k=='escape'||k=='1'||k=='2')closeWheel();e.preventDefault();return}if(G.mode!='play')return;if(e.target.closest?.('button')&&(k==' '||k=='enter'))e.target.blur();if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();if(!e.repeat){if(k==' ')useSlot('i');if(k=='e')useSlot('w');if(k=='1')openWheel('w');if(k=='2')openWheel('i');if(k=='q')knock();if(k=='r'&&WEAP[1].has()){G.weq='flour';useSlot('w')}if(k=='x'&&WEAP[2].has()){G.weq='cream';useSlot('w')}if(k=='v'&&WEAP[3].has()){G.weq='icing';useSlot('w')}if(k=='f'){if(LV.id=='cabin')openPhoto();else if(WEAP[4].has()){G.weq='pin';useSlot('w')}}if(k=='c'&&LV.cut)cutWall(true);if(k=='m')$('mute').click()}keys.add(k)});
 addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>{keys.clear();drop()});
 const muteLab=()=>$('mute').textContent=mute?'Sound off':'Sound on';muteLab();$('mute').onclick=()=>{mute=!mute;store('pie-mute',mute?'1':'0');muteLab();wake()};
 
@@ -404,7 +404,7 @@ const mice=dt=>{const m=G.mouse;G.tug=Math.max(0,(G.tug||0)-dt);
 const free=(x,y)=>!sp(x-4,y-5)&&!sp(x+4,y-5)&&!sp(x-4,y)&&!sp(x+4,y)&&x>6&&x<W*T-6&&y<(SN+2.6)*T;
 const dirOf=a=>{const c=Math.cos(a),s=Math.sin(a);return Math.abs(c)>=Math.abs(s)*.95?(c>0?'r':'l'):(s>0?'d':'u')};
 const follow=(d,v,dt)=>{if(!d.path.length)return true;const[tx,ty]=ctr(d.path[0]),dx=tx-d.x,dy=ty-d.y,l=Math.hypot(dx,dy),m=v*dt;if(l<=m+.2){d.x=tx;d.y=ty;d.path.shift()}else{d.x+=dx/l*m;d.y+=dy/l*m;d.ang+=adiff(Math.atan2(dy,dx),d.ang)*Math.min(1,dt*9)}d.step+=m;d.mv=1;return false};
-const caught=d=>{G.bump=P.basket;if(P.basket){P.basket=false;$('basket').setAttribute('aria-pressed',false);G.seen++}if(d){d.mark=2;d.bub='!';d.act=null}$('state').textContent='Caught!';$('state').className='a';G.caught++;sfx.caught();G.mode='fade';G.fade=0;drop();keys.clear()};
+const caught=d=>{G.bump=P.basket;if(P.basket){P.basket=false;$('basket').setAttribute('aria-pressed',false);G.seen++}if(d){d.mark=2;d.bub='!';d.act=null}$('state').textContent='Caught!';$('state').className='a';G.caught++;store('pie-caught-all',(+store('pie-caught-all')||0)+1);sfx.caught();G.mode='fade';G.fade=0;drop();keys.clear()};
 function update(dt){G.time+=dt;
  let x=J.dx,y=J.dy,run;const K=(a,b)=>keys.has(a)||keys.has(b);const kx=K('d','arrowright')-K('a','arrowleft'),ky=K('s','arrowdown')-K('w','arrowup');
  if(kx||ky){const l=Math.hypot(kx,ky),f=keys.has('shift')?1:keys.has('c')?.4:.6;x=kx/l*f;y=ky/l*f}
@@ -414,7 +414,7 @@ function update(dt){G.time+=dt;
  if(run)P.ran=.14;else{P.ran-=dt;if(!P.mv&&!P.basket&&P.ran>0){P.ran=0;P.swish=.75;sfx.swish();for(const d of dogs){const l=Math.hypot(d.x-P.x,d.y-P.y);if((d.st=='patrol'||d.st=='back')&&l<88&&d.act?.k!='yawn'&&sight(d.x,d.y-4,P.x,P.y-3)&&Math.random()<.65){d.act={k:'glance',t:1.5};d.mark=1.1;d.bub='?';sfx.hm()}else if(d.st=='sleep'&&l<44)d.stir+=.6}}}
  P.swish=Math.max(0,P.swish-dt);
  {const tc=at(...tile(P)),ice=tc=='i';P.swim=tc=='w';P.ice=ice;P.inBox=tc=='k';if(P.inBox&&P.basket){P.basket=false;$('basket').setAttribute('aria-pressed',false)}if(P.swim){run=P.run=P.slow=false;if(P.basket){P.basket=false;$('basket').setAttribute('aria-pressed',false)}}if($('basket').disabled!=P.swim)$('basket').disabled=P.swim;
- let tvx=0,tvy=0;if(P.mv){const v=P.swim?20:P.basket?24:run?64:P.slow?10+m*22:Math.min(36,14+m*32);P.ang=Math.atan2(y,x);P.dir=dirOf(P.ang);tvx=Math.cos(P.ang)*v;tvy=Math.sin(P.ang)*v}
+ let tvx=0,tvy=0;if(P.mv){const v=P.swim?20:P.basket?24:run?64:P.slow?10+m*22:Math.min(36,14+m*32);P.ang=Math.atan2(y,x);P.dir=dirOf(P.ang);tvx=Math.cos(P.ang)*v*(G.pdaze>0?0:1);tvy=Math.sin(P.ang)*v*(G.pdaze>0?0:1)}
  /* ice keeps your momentum: you can't stop or turn quickly */
  if(ice){const k=Math.min(1,dt*(P.mv?1.3:.5));P.vx+=(tvx-P.vx)*k;P.vy+=(tvy-P.vy)*k}else{P.vx=tvx;P.vy=tvy}
  const a=P.vx*dt,b=P.vy*dt;if(a||b){if(free(P.x+a,P.y))P.x+=a;else P.vx=0;if(free(P.x,P.y+b))P.y+=b;else P.vy=0;const before=P.step;P.step+=Math.hypot(a,b);if(run&&!ice&&(P.step/26|0)!=(before/26|0)&&P.y<SN*T){hear(P.x,P.y,46);tone(95,.04,'triangle',.07)}}}
@@ -502,7 +502,8 @@ const cabin=(first=true,pie=false)=>{clear();useLevel(LV0);reset();for(const i o
 /* To add a stage: give it an id and a go() that starts it, and call checkpoint(id) when it is finished. */
 const LEVELS=[{name:'The snowy cabin',stages:[{id:'0-1',name:'Steal the pie',go:()=>cabin()}]},
  {name:'The Frostmill',stages:[{id:'1-1',name:'Briefing',go:()=>briefing()},{id:'1-2',name:'Loading dock',go:()=>dock()},{id:'1-3',name:'The hostage',go:()=>mill()},{id:'1-4',name:'Allies',go:()=>office()},{id:'1-5',name:'The cat',go:()=>cat()}]},
- {name:'Coming next',stages:[{id:'2-1',name:'Level 2',go:()=>soon('Level 2')}]}];
+ {name:'The glasshouse',stages:[{id:'2-1',name:'Stages 1 to 4',go:()=>soon('Stages 1 to 4')},{id:'2-5',name:'Psyched Mantis',go:()=>mantis()}]},
+ {name:'Coming next',stages:[{id:'3-1',name:'Level 3',go:()=>soon('Level 3')}]}];
 const STAGES=LEVELS.flatMap((l,i)=>l.stages.map(s=>({...s,level:`Level ${i}: ${l.name}`}))),nth=id=>STAGES.findIndex(s=>s.id===id);
 /* SAVE.at is the furthest stage reached. It lives in memory too, so the game still works when storage is blocked. */
 const SAVE=(()=>{let d=null;try{d=JSON.parse(store('pie-save'))}catch(e){}return{at:Math.max(0,nth(d?.at)),done:Array.isArray(d?.done)?d.done.filter(i=>nth(i)>=0):[]}})();let kept=true;
@@ -910,7 +911,7 @@ const OFFICE={id:'office',M:OFF_M,SN:34,H:34,HH:34,SOL:'#CpAPTqOWD',OPQ:'#CpAPWD
  radarMark(ra,p,q){if((G.t*3|0)%2){ra.fillStyle='#a9b4ff';ra.fillRect(p(9*T)|0,q(6*T)|0,6,6)}
   for(const C of G.cams||[]){ra.fillStyle=C.hot||C.hold>0?'#e2654acc':'#f0b66088';ra.beginPath();ra.moveTo(p(C.x),q(C.y));for(let i=0;i<=8;i++){const b=C.a-.38+.76*i/8;let l=3;while(l<90&&!op(C.x+Math.cos(b)*l,C.y+Math.sin(b)*l))l+=3;ra.lineTo(p(C.x+Math.cos(b)*l),q(C.y+Math.sin(b)*l))}ra.fill()}}};
 /* the rolling pin: from behind, or at a guard who can't see you, it's a bonk and a nap. Face to face, it's just a swish. */
-const swingPin=()=>{if(G.mode!='play'||P.basket||P.swim||G.pinCd>0||!G.pinGot)return;G.pinCd=.7;G.swing=.3;sfx.whoosh();if(LV.id=='cat'){bonkVel();return}
+const swingPin=()=>{if(G.mode!='play'||P.basket||P.swim||G.pinCd>0||!G.pinGot)return;G.pinCd=.7;G.swing=.3;sfx.whoosh();if(LV.id=='cat'){bonkVel();return}if(LV.id=='mantis'){bonkOrc();return}
  let best=null,bd=1e9;for(const d of dogs){if(d.st=='out')continue;const dx=d.x-P.x,dy=d.y-P.y,l=Math.hypot(dx,dy);if(l>19||l>bd)continue;if(l>7&&Math.abs(adiff(Math.atan2(dy,dx),P.ang))>1.2)continue;best=d;bd=l}
  if(!best)return;const d=best,behind=Math.abs(adiff(d.ang+d.look,Math.atan2(P.y-d.y,P.x-d.x)))>1.25;
  if(d.dazed>0||(behind||blind(d))&&d.st!='chase')bonk(d);else if(d.st!='chase'){d.see=Math.max(d.see,.9);d.act=null;d.ang=Math.atan2(P.y-d.y,P.x-d.x);G.zs.push({x:d.x,y:d.y-31,t:0,s:'Whoa!'})}};
@@ -1076,9 +1077,9 @@ const bonkVel=()=>{const c=G.vel;if(!c||c.st=='stun')return false;const dx=c.x-P
  if(c.bonks>=3){c.st='stun';c.t=99;catDown();return true}
  c.st='stun';c.t=2.4;/* she leaves a bell on his favourite doorway */const gs=catGaps().filter(g=>!G.bells.some(b=>b.k==g.k)).sort((a,b)=>(G.hab[b.k]||0)-(G.hab[a.k]||0));if(gs[0]&&(G.hab[gs[0].k]||0)>0){G.bells.push(gs[0]);if(G.bells.length>2)G.bells.shift()}return true};
 /* the cookie cutter: face cracked plaster and cut a fox-sized hole */
-const cutWall=()=>{if(G.mode!='play'||G.cutCd>0||!LV.cut)return;const[tx,ty]=tile(P),dx=Math.round(Math.cos(P.ang)),dy=Math.round(Math.sin(P.ang));let hit=null;
+const cutWall=quiet=>{if(G.mode!='play'||G.cutCd>0||!LV.cut)return;const[tx,ty]=tile(P),dx=Math.round(Math.cos(P.ang)),dy=Math.round(Math.sin(P.ang));let hit=null;
  for(const[a,b]of[[dx,dy],[1,0],[-1,0],[0,1],[0,-1]])if(at(tx+a,ty+b)=='c'){hit=[tx+a,ty+b];break}
- if(!hit){G.zs.push({x:P.x,y:P.y-18,t:0,s:'No cracked wall here'});return}
+ if(!hit){if(quiet!==true)G.zs.push({x:P.x,y:P.y-18,t:0,s:'No cracked wall here'});return}
  G.cutCd=1;sfx.scrape();const[x,y]=hit,L=LV;L.M[y]=L.M[y].slice(0,x)+'.'+L.M[y].slice(x+1);M=L.M;L.build(L);world=L.world;shade=L.shade;L.rmap=radarMap(L);RMAP=L.rmap;G.zs.push({x:x*T+8,y:y*T,t:0,s:'scritch scratch'});G.rings.push({x:x*T+8,y:y*T+8,r:70,t:0})};
 /* the fight */
 const CAT_IN=[[0,"A granary. Rows of flour sacks and nine little rooms. Something's watching me."],[3,"Bram...ble. Bramble, dear. Careful. Something on the shelf."],
@@ -1113,6 +1114,121 @@ const buildCat=L=>{const w=mk(W*T,L.HH*T),g=w.getContext('2d'),R=(c,x,y,ww,h)=>{
  L.shade=[0,1,2].map(f=>{const c=mk(W*T,L.HH*T),h=c.getContext('2d');h.fillStyle='#100a0890';h.fillRect(0,0,W*T,L.HH*T);h.globalCompositeOperation='destination-out';
   for(const[x,y,r]of L.LIGHTS)for(let i=0;i<8;i++){h.globalAlpha=.15;h.beginPath();h.arc(x*T,y*T,Math.max(3,r+4-i*7+(f==2?2:f)),0,7);h.fill()}
   h.globalCompositeOperation='source-over';for(const[x,y,r]of L.LIGHTS)for(let i=0;i<4;i++){h.globalAlpha=.06;h.fillStyle='#ffd08a';h.beginPath();h.arc(x*T,y*T,Math.max(4,r-i*13+f),0,7);h.fill()}return c})};
+
+
+/* ---------- level 2, stage 5: the mantis ---------- */
+/* The glasshouse at the end of Level 2. Psyched Mantis, a far-out hippie mantis with psychic powers, reads Bramble's save, floats flower pots at him, plays tricks with the screen,
+   and reads his thumb: while he steers the way she has learned (left or right half of the screen, or WASD or the arrow keys), she dodges every bonk.
+   Switching hands muddles her for 12 seconds, long enough to bonk her. Three bonks beat her; then the player spares her or bonks her. Two hypnotised crew dogs patrol. */
+const MAN_M=["####################","#..................#","#.BB..p......p..BB.#","#.BB............BB.#","#......kk..kk......#","#..p............p..#","#....BBB....BBB....#","#....BBB....BBB....#","#..................#","#.k......FF......k.#","#........FF........#","#..................#","#....BBB....BBB....#","#....BBB....BBB....#","#..p............p..#","#......kk..kk......#","#.BB............BB.#","#.BB..p......p..BB.#","#..................#","#########DD#########"];
+const FROG5X=10*T,FROG5Y=8*T+12;
+Object.assign(sfx,{psy(){tone(520,.9,'sine',.03,0,780);tone(523,.9,'sine',.02,.02,790)},blink(){tone(1800,.12,'sine',.04,0,300)},pot(){tone(220,.08,'triangle',.08,0,90);tone(1200,.05,'square',.02,.02)},giggle(){for(let i=0;i<5;i++)tone(900+(i%2)*200,.06,'triangle',.03,i*.08)},whisper(){tone(400+Math.random()*300,.04,'sine',.025)}});
+const MANLV={id:'mantis',M:MAN_M,SN:20,H:20,HH:20,SOL:'#BFpD',OPQ:'#BpDk',bg:'#0c1410',knock:true,tools:true,pin:true,floor:()=>'wood',
+ LIGHTS:[[4,3,46,.9,'#cfa8ff'],[16,3,46,.9,'#cfa8ff'],[10,9.5,56,1,'#9fe8d0'],[4,16,46,.9,'#cfa8ff'],[16,16,46,.9,'#cfa8ff'],[10,18,40]],
+ routes:[[[3,8],[16,8],[16,11],[3,11]],[[1,1],[18,1],[18,5],[1,5]]],speeds:[17,15],homes:[],sets:[6,7],start:[10*T,18*T+8],warm:[],dump:-1,
+ build:L=>buildMantis(L),goal:()=>G.orc?.bonks?`Bonk the mantis: ${G.orc.bonks} of 3`:'Cross the glasshouse',
+ reset(){Object.assign(G,{clouds:[],flour:G.flourGot?2:0,icing:G.bagGot?3:0,knockCd:0,swing:0,pinCd:0,pots:[],splats:[],pdaze:0,
+   orc:{x:10*T,y:4*T,tx:10*T,ty:4*T,bonks:G.orcBonks||0,t:0,throwT:4,fade:0,blinkT:0,say:0,st:'read'}});toolLab()},
+ status:()=>!G.orc?null:G.pdaze>0?'Bonked by a flower pot':G.mud?'The mantis is muddled!':G.mread?'The mantis is reading you':null,
+ caughtLine:()=>[[1,"The crew walked you out, dear. Their eyes were all glowy. Most unsettling."],[0,"She told me to go with the flow. Then she waved."],[1,"Then let's give her something she doesn't see coming."]],
+ tick(dt){G.knockCd=Math.max(0,G.knockCd-dt);G.pinCd=Math.max(0,G.pinCd-dt);G.swing=Math.max(0,G.swing-dt);G.pdaze=Math.max(0,G.pdaze-dt);
+  if(!G.frog5&&Math.hypot(P.x-FROG5X,P.y-FROG5Y)<12){G.frog5=true;store('pie-frog-5','1');sfx.croak();G.zs.push({x:FROG5X,y:FROG5Y-8,t:0,s:'ribbit!'})}
+  for(const c of G.clouds){c.t+=dt;if(c.t>=.35&&!c.on){c.on=1;sfx.poof()}if(c.on)c.r=Math.min(26,c.r+dt*90)}G.clouds=G.clouds.filter(c=>c.t<c.life);
+  for(const d of dogs)if(d.st!='sleep'&&d.st!='out'){const c=G.clouds.find(c=>c.on&&c.t<c.life-.6&&Math.hypot(d.x-c.x,d.y-4-c.y)<c.r);if(c){if(!(d.dazed>0)){G.zs.push({x:d.x,y:d.y-17,t:0,s:'ACHOO!'});sfx.sneeze();d.act=null;if(d.st=='chase'){d.st='search';d.first=true;d.wait=0;hunt(d)}}d.dazed=1.4}}
+  orchid(dt)},
+ under(){if(!G.frog5)v.drawImage(FROG,FROG5X-5,FROG5Y-9-(!still&&Math.sin(G.t*2.3)>.92?2:0));for(const s of G.splats){v.globalAlpha=Math.min(1,s.t/2);blob(v,s.x,s.y,5,'#4a3020');blob(v,s.x+3,s.y+1,3,'#5d3d28');v.fillStyle='#b5483c';v.fillRect(s.x-4,s.y-2,3,2);v.fillRect(s.x+2,s.y+2,3,2);v.globalAlpha=1}},
+ over(ox,oy){const o=G.orc;if(o&&G.scene!=2)drawOrchid(o);
+  for(const p of G.pots){const k=Math.min(1,p.t/p.dur),x=p.x0+(p.tx-p.x0)*k,y=p.y0+(p.ty-p.y0)*k-Math.sin(k*Math.PI)*28;v.fillStyle='#00000040';v.fillRect(p.x0+(p.tx-p.x0)*k-4|0,p.y0+(p.ty-p.y0)*k|0,8,2);
+   v.fillStyle='#18211f';v.fillRect(x-5|0,y-6|0,10,9);v.fillStyle='#b5483c';v.fillRect(x-4|0,y-5|0,8,7);v.fillStyle='#d0604c';v.fillRect(x-4|0,y-5|0,8,2);blob(v,x,y-8,3,'#3f7d5a');
+   if(!still){v.globalAlpha=.4;v.fillStyle='#cfa8ff';v.fillRect(x-6|0,y-7|0,1,1);v.fillRect(x+5|0,y-3|0,1,1);v.globalAlpha=1}}
+  /* hypnotised crew: glowing purple eyes */
+  for(const d of dogs)if(d.st!='out'&&!still){v.fillStyle=(G.t*4|0)%2?'#e7c6ff':'#b58cf0';v.fillRect(d.x-3|0,d.y-14|0,2,1);v.fillRect(d.x+1|0,d.y-14|0,2,1)}
+  for(const c of G.clouds){if(!c.on){const p=c.t/.35;v.drawImage(SACK,Math.round(c.x0+(c.x-c.x0)*p-6),Math.round(c.y0+(c.y-c.y0)*p-6-Math.sin(p*Math.PI)*14),12,10);continue}
+   const f=Math.min(1,(c.life-c.t)/1.2);for(let i=0;i<6;i++){const a=i*1.05+c.t*.6,q=c.r*.45;v.globalAlpha=.55*f;blob(v,c.x+Math.cos(a)*q,c.y+Math.sin(a)*q*.7,c.r*.55,i%2?'#f6f2e6':'#e6dfcc')}v.globalAlpha=1}
+  if(G.swing>0){const k=1-G.swing/.3,a=P.ang-1.1+k*2.2;v.save();v.translate(P.x,P.y-7);v.rotate(a);v.drawImage(PIN,3,-3);v.restore()}
+  if(G.pdaze>0&&!still)for(let i=0;i<3;i++){const a=G.t*5+i*2.1;v.fillStyle='#ffe27a';v.fillRect(P.x+Math.cos(a)*7-1|0,P.y-17+Math.sin(a)*2.5|0,2,2)}
+  for(const d of dogs)if(d.st=='out'&&!still)for(let i=0;i<3;i++){const a=G.t*4+i*2.1;v.fillStyle=i%2?'#ffe27a':'#fff8e4';v.fillRect(d.x+Math.cos(a)*7-1|0,d.y-13+Math.sin(a)*2.5|0,2,2)}
+  banner(ox,oy,'THE GLASSHOUSE','Frostmill gardens, 02:13');
+  {const on=canKnock(),b=$('knock');if(b.hidden==on)b.hidden=!on;b.disabled=G.knockCd>0}},
+ radarMark(ra,p,q){const o=G.orc;if(!o)return;/* her mind fuzzes the radar while she reads you */if(G.mread&&!G.mud&&!still){ra.fillStyle='#b58cf033';for(let i=0;i<14;i++)ra.fillRect(Math.random()*ra.canvas.width|0,Math.random()*ra.canvas.height|0,6,2)}
+  ra.fillStyle='#e7c6ff';ra.fillRect(p(o.x)-2|0,q(o.y)-2|0,4,4)}};
+const drawOrchid=o=>{const X=Math.round(o.x),Y=Math.round(o.y-(still?0:Math.sin(G.t*2)*2)),mud=G.mud;v.globalAlpha=o.fade>0?Math.max(.15,1-o.fade):mud&&!still?.75+Math.sin(G.t*9)*.2:1;
+ v.fillStyle='#00000030';v.fillRect(X-7,Y+6,14,3);
+ for(const[a,b,r]of[[-6,4,3.2],[6,4,3.2],[-5,0,2.8],[5,0,2.8]])blob(v,X+a,Y+b,r+.8,'#18211f');for(const[a,b,r]of[[-6,4,3.2],[6,4,3.2],[-5,0,2.8],[5,0,2.8]])blob(v,X+a,Y+b,r,'#f3d6e8');
+ blob(v,X,Y+2,4.6,'#18211f');blob(v,X,Y+2,3.8,'#f0b660');blob(v,X-1,Y+1,2.2,'#e2654a');blob(v,X+1,Y+3,1.6,'#6fb6e0');blob(v,X,Y,1,'#9fe8aa');v.fillStyle='#18211f';v.fillRect(X-2,Y-9,4,8);v.fillStyle='#f3d6e8';v.fillRect(X-1,Y-8,2,7);
+ /* folded arms */v.fillStyle='#18211f';v.fillRect(X-5,Y-8,3,7);v.fillRect(X+2,Y-8,3,7);v.fillStyle='#e9bcd6';v.fillRect(X-4,Y-7,1,5);v.fillRect(X+3,Y-7,1,5);
+ /* head: a triangle with two big eyes */v.fillStyle='#18211f';v.beginPath();v.moveTo(X-7,Y-14);v.lineTo(X+7,Y-14);v.lineTo(X,Y-7);v.fill();v.fillStyle='#f7e6ef';v.beginPath();v.moveTo(X-5,Y-13);v.lineTo(X+5,Y-13);v.lineTo(X,Y-8.5);v.fill();
+ const glow=G.mread&&!mud;v.fillStyle='#18211f';v.fillRect(X-7,Y-16,5,5);v.fillRect(X+2,Y-16,5,5);v.fillStyle=glow?((G.t*6|0)%2?'#e7c6ff':'#b58cf0'):'#f0b660';v.fillRect(X-6,Y-15,3,3);v.fillRect(X+3,Y-15,3,3);v.fillStyle='#18211f';v.fillRect(X-2,Y-14,4,1);['#e2654a','#f0b660','#9fe8aa','#6fb6e0','#b58cf0'].forEach((c,i)=>{v.fillStyle=c;v.fillRect(X-7+i*3,Y-18,3,2)});v.fillStyle='#18211f';v.fillRect(X-4,Y-23,1,5);v.fillRect(X+3,Y-23,1,5);blob(v,X+4,Y-24,2,'#fff3cf');blob(v,X+4,Y-24,1,'#f0b660');
+ if(glow&&!still){v.globalAlpha=.18;blob(v,X,Y-6,16+Math.sin(G.t*3)*2,'#b58cf0')}v.globalAlpha=1;
+ if(o.st=='stun'&&!still)for(let i=0;i<3;i++){const a=G.t*4+i*2.1;v.fillStyle=i%2?'#ffe27a':'#fff8e4';v.fillRect(X+Math.cos(a)*8-1|0,Y-22+Math.sin(a)*2.5|0,2,2)}};
+/* which hand is steering: the left or right half of the screen, or WASD or the arrow keys */
+const steerSrc=()=>{const A=['arrowup','arrowdown','arrowleft','arrowright'].some(k=>keys.has(k)),Wk=['w','a','s','d'].some(k=>keys.has(k));if(A)return'the arrow keys';if(Wk)return'WASD';if(J.id!==null&&Math.hypot(J.dx,J.dy)>.16)return J.side=='R'?'the right side':'the left side';return null};
+const orcSay=s=>{const o=G.orc;if(o.say>0)return;o.say=3.5;G.zs.push({x:o.x,y:o.y-30,t:0,s});sfx.giggle()};
+const orcBlink=o=>{let best=null;for(let i=0;i<20;i++){const a=Math.random()*7,l=60+Math.random()*40,x=P.x+Math.cos(a)*l,y=P.y+Math.sin(a)*l;if(!sp(x,y)&&x>T&&x<19*T&&y>T&&y<18*T){best=[x,y];break}}if(best){o.x=o.tx=best[0];o.y=o.ty=best[1]}o.fade=1;sfx.blink()};
+const orchid=dt=>{const o=G.orc;if(!o||G.mode!='play'||G.scene)return;o.say=Math.max(0,o.say-dt);o.fade=Math.max(0,o.fade-dt*1.5);
+ /* reading the thumb */const s=steerSrc();if(s==G.mread)G.mswap=0;if(s){G.lastSrc=s;if(!G.mread){G.mlearn=(G.mlearn||0)+dt;if(G.mlearn>2){G.mread=s}}else if(s!=G.mread){G.mfresh=(G.mfresh||0)+dt;G.mswap=(G.mswap||0)+dt;if(G.mfresh>8-1.5*G.orc.bonks){G.mread=s;G.mfresh=0;orcSay('There you are, man.')}}}
+ /* it takes her a moment to notice the other hand */const mud=!!G.mread&&!!G.lastSrc&&G.lastSrc!=G.mread&&(G.mswap||0)>1.5&&o.st=='read';if(mud&&!G.mud)orcSay(['Whoa, fuzzy vibes...','Where\'s your aura?','Not cool, man.'][o.bonks%3]);G.mud=mud;
+ if(o.st=='stun'){o.t-=dt;if(o.t<=0){o.st='storm';o.t=8;orcBlink(o);orcPower(o)}return}
+ /* after a bonk: a psychic storm. She can't be touched, and the pots fly fast */if(o.st=='storm'){o.t-=dt;o.fade=Math.max(o.fade,.35);o.throwT-=dt;if(o.throwT<=0){o.throwT=1.3;G.pots.push({x0:o.x,y0:o.y-10,tx:P.x+P.vx*.9,ty:P.y+P.vy*.9,t:0,dur:1.1});sfx.psy()}if(o.t<=0){o.st='read';o.throwT=3;orcSay('Peace returns, man.')}orcPots(dt);return}
+ if(mud){/* muddled: she wobbles away from him, but can't see where he's going */const ex=o.x-P.x,ey=o.y-P.y,el=Math.hypot(ex,ey)||1,w=Math.sin(G.t*5)*.8;if(el<44){const a=Math.atan2(ey,ex)+w,x=o.x+Math.cos(a)*(13+4*o.bonks)*dt,y=o.y+Math.sin(a)*(13+4*o.bonks)*dt;if(!sp(x,y)&&x>T&&x<19*T&&y>T&&y<18*T){o.x=x;o.y=y}}return}
+ /* reading: too close and she just isn't there any more */if(Math.hypot(o.x-P.x,o.y-P.y)<34&&o.fade<=0){orcBlink(o);orcSay('Personal space, man.')}
+ /* and every so often she tells the crew where he is */if(G.mread){o.call=(o.call??10)-dt;if(o.call<=0){o.call=Math.max(6,10-o.bonks*1.5);let nd=null,bd=1e9;for(const d of dogs){if(d.st=='out'||d.st=='chase')continue;const l=Math.hypot(d.x-P.x,d.y-P.y);if(l<bd){bd=l;nd=d}}
+  if(nd){orcSay('Over there, friend.');const a=Math.random()*7,x=P.x+Math.cos(a)*28,y=P.y+Math.sin(a)*28;hear(x,y,Math.hypot(nd.x-x,nd.y-y)+2)}}}
+ /* reading: she keeps her distance, circling him, and throws pots where he's about to be */
+ const a=Math.atan2(o.y-P.y,o.x-P.x)+dt*.25,want=70;let tx=P.x+Math.cos(a)*want,ty=P.y+Math.sin(a)*want;if(sp(tx,ty)){tx=o.x;ty=o.y}const dx=tx-o.x,dy=ty-o.y,l=Math.hypot(dx,dy);if(l>1){const m=Math.min(l,(36+o.bonks*6)*dt);o.x+=dx/l*m;o.y+=dy/l*m}
+ if(G.mread){o.throwT-=dt;if(o.throwT<=0){o.throwT=Math.max(2.6,4.5-o.bonks*.7);const lead=.9;G.pots.push({x0:o.x,y0:o.y-10,tx:P.x+P.vx*lead,ty:P.y+P.vy*lead,t:0,dur:1.1});sfx.psy()}}
+ orcPots(dt)};
+const orcPots=dt=>{for(const p of G.pots){p.t+=dt;if(p.t>=p.dur&&!p.done){p.done=1;sfx.pot();G.splats.push({x:p.tx,y:p.ty,t:6});G.rings.push({x:p.tx,y:p.ty,r:40,t:0});hear(p.tx,p.ty,40);if(Math.hypot(P.x-p.tx,P.y-p.ty)<11&&!(P.basket&&P.tuck>=1)){G.pdaze=1.2;G.zs.push({x:P.x,y:P.y-20,t:0,s:'Ow!'})}}}
+ G.pots=G.pots.filter(p=>!p.done);for(const s of G.splats)s.t-=dt;G.splats=G.splats.filter(s=>s.t>0)};
+/* after each bonk, a trick */
+const orcPower=o=>{if(o.bonks==1){fakeScreen('caught')}else if(o.bonks==2){fakeScreen('dark')}};
+const fakeScreen=kind=>{G.mode='fake';keys.clear();drop();const d=document.createElement('div');d.id='fakescr';d.style.cssText='position:fixed;inset:0;z-index:60;display:grid;place-items:center;text-align:center;padding:24px;font:inherit;font-size:20px;color:#f3ead2;background:'+(kind=='dark'?'#000':'#08110de8');
+ d.innerHTML=kind=='caught'?'<div><b style="font-size:30px;color:#e2654a">Caught!</b><p>They walked you to the door and gave you a biscuit.</p><p style="opacity:.7">Starting the glasshouse again...</p></div>':'<div><div style="font-size:34px;letter-spacing:22px;color:#b58cf0">● ●</div><p style="opacity:.8">Is your screen broken?</p></div>';document.body.append(d);sfx.psy();
+ setTimeout(()=>{d.innerHTML='<div><p style="font-size:24px;color:#e7c6ff">Hee hee hee...</p><p>'+(kind=='caught'?'Fooled you. You were never caught.':'No, dear. It was me.')+'</p></div>';sfx.giggle();setTimeout(()=>{d.remove();if(G.mode=='fake')G.mode='play'},1800)},kind=='dark'?2600:2200)};
+/* the rolling pin on Orchid */
+const bonkOrc=()=>{const o=G.orc;if(!o||o.st=='stun')return;const dx=o.x-P.x,dy=o.y-P.y,l=Math.hypot(dx,dy);if(l>20)return;if(o.st=='storm'){orcBlink(o);orcSay('Not now, man.');return}
+ if(!G.mud){orcBlink(o);orcSay(['Saw that coming!','Too slow. Peace!','Felt that, man.'][G.miss=(G.miss||0)+1,G.miss%3]);if(!G.mhint&&G.miss>=1){G.mhint=1;setTimeout(()=>{if(G.mode=='play'&&LV.id=='mantis')orcHint()},1600)}return}
+ o.bonks++;G.orcBonks=o.bonks;G.bonks=(G.bonks||0)+1;sfx.bonk();G.zs.push({x:o.x,y:o.y-24,t:0,s:'BONK!'});G.pots=[];if(o.bonks>=3){o.st='stun';o.t=99;orcDown();return}o.st='stun';o.t=1.6;G.mread=G.lastSrc;G.mfresh=0};
+const orcHint=()=>{const kb=G.mread=='WASD'||G.mread=='the arrow keys',other=G.mread=='WASD'?'the arrow keys':G.mread=='the arrow keys'?'WASD':G.mread=='the right side'?'the left side':'the right side';
+ say([[6,"Bramble! It's Ottercon! I'm watching on the security feed. She's dodging before you even swing!"],[0,"She keeps saying she can feel my vibes."],[6,"Not your mind. Your thumb! She's learned how you steer. You've been using "+G.mread+(kb?' of the keyboard.':' of the screen.')],
+  [6,"Switch! Steer with "+other+(kb?'.':' of the screen instead.')+" She won't be able to read it. Not for a little while, anyway."],[0,"Change hands. Got it."]])};
+const MAN_IN=()=>{const frogs=[1,2,3,4].filter(n=>store('pie-frog-'+n)=='1').length,cat=store('pie-boss-cat'),cn=+store('pie-caught-all')||0,muted=typeof mute!='undefined'&&mute;
+ return[[0,"A glasshouse. Warm, and very quiet. Smells like... incense?"],[8,"Heeey, Bramble. Welcome, man. I've been feeling your vibes since the loading dock."],[0,"Who's there?"],
+  [8,"Psyched Mantis. Peace and love, little fox. And I already know everything about you. Wanna see?"],
+  [8,frogs?`You dig frogs, huh? I can see ${frogs} of them, just hopping around in your memory. Groovy.`:"No frogs? Man, you've gotta slow down and look at the little things."],
+  [8,cat=='spare'?"You spared the cat. Beautiful. Velvet's aura is way calmer now, man.":cat=='bonk'?"Ooh. You bonked poor Velvet while she was down. Heavy karma, fox. Heavy.":"You haven't even met the cat yet. Far out."],
+  [8,cn>0?`And they've walked you to the door ${cn} time${cn==1?'':'s'}. I could smell the biscuits from here, man.`:"Never once been caught? Whoa. Let's change that, yeah?"],
+  ...(muted?[[8,"And you turned the sound off. Afraid of my good vibrations?"]]:[]),
+  [8,"So here's the thing. You can't bonk someone who feels your moves before you make them. Just go with the flow, man."]]};
+const mantis=(first=true)=>{clear();useLevel(MANLV);Object.assign(G,{orcBonks:0,mread:null,mlearn:0,mfresh:0,lastSrc:null,mud:false,miss:0,mhint:0,frog5:store('pie-frog-5')=='1',flourGot:store('pie-lore-1')=='1',bagGot:store('pie-lore-2')=='1',canGot:false,pinGot:true,weq:'pin',scene:0,bonks:0,orcFate:null,nut:null,vel:null});reset();
+ Object.assign(G,{time:0,caught:0,seen:0,told:0,rings:[],zs:[],mode:'play',hint:first?10:0,quick:false,banner:5.2});show(true);
+ $('hint').textContent=matchMedia('(pointer:coarse)').matches?'The mantis dodges what she can feel coming. Creep close and tap the weapon slot to bonk her.':'F swings the rolling pin. The mantis dodges what she can feel coming.';snap();
+ if(first){G.scene=1;G.cutF=[10*T,6*T];say(MAN_IN(),()=>{G.scene=0},true)}};
+const orcDown=()=>{G.scene=1;G.mode='scene';keys.clear();drop();const o=G.orc;G.cutF=[(o.x+P.x)/2,(o.y+P.y)/2];
+ say([[8,"Whoa... bad trip. I felt everything... how did I not feel that?"],[0,"I didn't know I was going to do it either."],[8,"Heavy. Go on then, fox. Do what Meringue would do."]],
+  ()=>card({title:'Psyched Mantis is down',text:'Her eyes have stopped glowing. What will Bramble do?',main:['Spare her',()=>orcFate('spare')],alt:['Bonk her',()=>orcFate('bonk')]}),true)};
+const orcFate=f=>{G.orcFate=f;store('pie-boss-mantis',f);clear();show(true);G.mode='play';G.scene=1;const o=G.orc;G.cutF=[(o.x+P.x)/2,(o.y+P.y)/2];
+ const lines=f=='spare'?[[0,"No. Go and water your plants, Mantis. Peace."],[8,"Peace, man. Didn't see that coming either. ...Stay groovy, Bramble. I'll be feeling your vibes.",'',()=>{G.scene=2;sfx.blink()}],[1,"...You let her go? Well. I suppose that's your way, dear."]]
+  :[[0,"Sorry. Sweet dreams.",'',()=>{sfx.bonk();o.st='stun'}],[8,"Far... out... zzz..."],[1,"Good. All that talk of vibes was giving me a headache, dear."]];
+ say(lines,()=>say([[1,"Level 2 is behind you, Bramble. The crew's getting desperate. Rest your paws."]],finishMantis),true)};
+const finishMantis=()=>{const b=+store('pie-best-mantis')||0,nb=!b||G.time<b;if(nb)store('pie-best-mantis',G.time);checkpoint('2-5');G.mode='end';
+ card({title:'Level 2 complete',rows:[['Time',clock(G.time)],['Best time',clock(nb?G.time:b)],['Times spotted',G.seen],['Caught',G.caught],['Swings she saw coming',G.miss||0],['Psyched Mantis',G.orcFate=='spare'?'Spared':'Bonked'],['Frogs',G.frog5?'1 of 1':'0 of 1']],
+  text:G.miss<=1?'Your codename is Bad Vibes. She never felt you coming.':G.caught==0?'Your codename is Mellow Yellow. Read, but never caught.':'Your codename is Open Book. She read you cover to cover, man.',
+  main:['Next: Level 3',()=>go(nth('3-1'))],alt:['Face the mantis again',()=>mantis(false)]})};
+const buildMantis=L=>{const w=mk(W*T,L.HH*T),g=w.getContext('2d'),R=(c,x,y,ww,h)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(ww),Math.round(h))},A=(x,y)=>L.M[y]?.[x]||'#';seed=77;
+ for(let y=0;y<L.H;y++)for(let x=0;x<W;x++){const c=A(x,y),X=x*T,Y=y*T;
+  if(c=='#'){/* glass walls: frames with panes showing the snowy night */const face=A(x,y+1)!='#'&&y<L.H-1;R('#1c2a26',X,Y,T,T);if(face){R('#27414a',X,Y,T,T);R('#3d6670',X+1,Y+1,6,9);R('#3d6670',X+9,Y+1,6,9);R('#9fc8d0',X+2,Y+2,2,3);R('#e6f0f6',X+(x*7%12)+1,Y+3,1,1);R('#4a5257',X,Y+11,T,5)}continue}
+  R((x+y)%2?'#5a6b5e':'#536457',X,Y,T,T);R('#47584b',X,Y+15,T,1);R('#47584b',X+15,Y,1,T);if(rnd()>.7)blob(g,X+4+rnd()*8,Y+4+rnd()*8,1.5,'#3f7d5a')}
+ for(let y=0;y<L.H;y++)for(let x=0;x<W;x++){const c=A(x,y),X=x*T,Y=y*T;
+  if(c=='B'){R('#161d18',X,Y-6,T,22);R('#6b4a2c',X+1,Y+8,14,7);R('#5a3d24',X+1,Y+13,14,2);for(const[a,b,r,col]of[[4,2,5,'#2f6b4a'],[11,1,5,'#3f7d5a'],[8,-3,5,'#3f7d5a'],[5,-4,3,'#5fae6a'],[12,-5,3,'#5fae6a']])blob(g,X+a,Y+b,r,col);if((x+y)%3==0){blob(g,X+6,Y-5,1.8,'#e79ab0');blob(g,X+11,Y,1.8,'#f3d6e8')}}
+  if(c=='p'){R('#161d18',X+3,Y+5,10,10);R('#b5483c',X+4,Y+6,8,8);for(const[a,b,r]of[[8,0,5],[4,2,3],[12,2,3],[8,-4,3]])blob(g,X+a,Y+b,r,'#3f7d5a');blob(g,X+8,Y-3,2,'#e79ab0')}
+  if(c=='k'&&A(x-1,y)!='k'){R('#161d18',X,Y-6,32,22);R('#8a6238',X+1,Y-5,30,8);R('#a8784a',X+1,Y-5,30,2);R('#0b0f12',X+2,Y+4,28,11);R('#6b4a2c',X+1,Y+4,2,11);R('#6b4a2c',X+29,Y+4,2,11);R('#b5483c',X+5,Y-9,6,5);R('#b5483c',X+20,Y-9,6,5);blob(g,X+8,Y-11,3,'#3f7d5a');blob(g,X+23,Y-11,3,'#3f7d5a')}
+  if(c=='F'&&A(x-1,y)!='F'&&A(x,y-1)!='F'){R('#161d18',X-2,Y-4,36,38);R('#8f9aa1',X-1,Y-3,34,36);R('#2a5a6a',X+2,Y,28,30);R('#4f8f9a',X+4,Y+3,10,4);R('#cfe8ee',X+14,Y+10,4,10);R('#e6f0f6',X+15,Y+6,2,5)}
+  if(c=='D'&&A(x-1,y)!='D'){R('#1c2226',X+1,Y,30,T);R('#56616b',X+3,Y,26,12);R('#3e474f',X+15,Y,2,12)}}
+ L.world=w;
+ L.shade=[0,1,2].map(f=>{const c=mk(W*T,L.HH*T),h=c.getContext('2d');h.fillStyle='#0a081890';h.fillRect(0,0,W*T,L.HH*T);h.globalCompositeOperation='destination-out';
+  for(const[x,y,r]of L.LIGHTS)for(let i=0;i<8;i++){h.globalAlpha=.15;h.beginPath();h.arc(x*T,y*T,Math.max(3,r+4-i*7+(f==2?2:f)),0,7);h.fill()}
+  h.globalCompositeOperation='source-over';for(const[x,y,r,a=1,col='#ffd08a']of L.LIGHTS)for(let i=0;i<4;i++){h.globalAlpha=.07*a;h.fillStyle=col;h.beginPath();h.arc(x*T,y*T,Math.max(4,r-i*13+f),0,7);h.fill()}return c})};
 
 
 /* ---------- the two item slots ---------- */
@@ -1231,6 +1347,6 @@ function tick(dt){G.t+=dt;crackle(dt);wind();tailStep(dt);if(!$('acts').hidden)s
  else if(G.mode=='fade'){G.fade+=dt*1.3;if(G.fade>=1.2){const t=G.caught;reset();snap();G.mode='play';$('state').textContent='All quiet';$('state').className='';if(t==1)say(LV.caughtLine?LV.caughtLine():[[1,"They walked you to the door and gave you a biscuit, didn't they?"],[0,"...It was a good biscuit."],[1,"The pie's back on the table. Try again, dear. "+(G.bump?"Hide beside their path, not on it.":"Watch where they're looking.")]])}}}
 let last=0;const loop=n=>{const dt=Math.min(.05,(n-last)/1000||0);last=n;if(G.mode!='title'){tick(dt);draw(dt)}requestAnimationFrame(loop)};
 addEventListener('resize',size);reset();size();requestAnimationFrame(loop);
-window.pieGame={DOCK,dock,MILL,mill,OFFICE,office,CATLV,cat,get LV(){return LV},useLevel,SAVE,STAGES,checkpoint,go,RUNS,PX,PY,M,TAIL,onRouteAny:()=>dogs.some(onRoute),G,P,J,keys,tick,path,tile,ctr,sight,get dogs(){return dogs}};
+window.pieGame={DOCK,dock,MILL,mill,OFFICE,office,CATLV,cat,MANLV,mantis,get LV(){return LV},useLevel,SAVE,STAGES,checkpoint,go,RUNS,PX,PY,M,TAIL,onRouteAny:()=>dogs.some(onRoute),G,P,J,keys,tick,path,tile,ctr,sight,get dogs(){return dogs}};
 }
 </script></body></html>
