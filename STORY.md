@@ -29,6 +29,7 @@ Each main character fills a role from the classic stealth formula, but their nam
 
 **Bosses** in Meringue’s crew each test one stealth skill. One boss ends each level, the cat first. When a boss is beaten, the player chooses to spare them or bonk them, and the choice is remembered for the ending:
 
+- **Psyched Mantis** (end of Level 2) is a far-out hippie orchid mantis in a rainbow headband and round tinted glasses. Peace, love and psychic powers: she feels your vibes and dodges any move she can predict.
 - **The cat** (Velvet, a sleek grey cat with green eyes and a purple collar) reads your habits and punishes routes you repeat. She introduces herself in the granary at the end of Level 1.
 - **The owl** snipes from above a wide snowfield.
 - **The bear** tracks your scent, not your movement.
@@ -65,8 +66,9 @@ The game runs from a tutorial cabin to the Frostmill and its weapon. Each level 
 | 3. Hostage | Find the head baker. He collapses mid-sentence. Nana’s portrait glitches | A guided rocket shaped like a whipped cream can, which the player steers like a remote-controlled missile | Built |
 | 4. Allies | Meet the otter engineer and the young soldier | A rolling pin, a new weapon that knocks guards out without killing them | Built |
 | 5. The cat (end of Level 1) | Velvet, Meringue's cat, waits in the granary and learns Bramble's habits. Three bonks from behind beat her; the player spares her or bonks her | Habit-reading boss, cookie cutter opens new doorways, bell traps on favourite doorways | Built |
-| Level 2 (to plan) | Ends with the owl | Sniper sightlines across a snowfield | Planned |
-| Level 3 (to plan) | Ends with the bear. The cinnamon stick is found before him | Scent tracking | Planned |
+| Level 2: the glasshouse (stages 2-1 to 2-4 to plan) | Ends at stage 2-5 with Psyched Mantis, a laid-back hippie mantis with psychic powers. She reads the player's save, floats flower pots, fakes a caught screen and a blackout, and reads which hand steers. Switching hands muddles her. Three bonks; spare or bonk | Mind-reading boss, two hypnotised guard dogs | Boss built |
+| Level 3 (to plan) | Ends with the owl | Sniper sightlines across a snowfield | Planned |
+| Level 4 (to plan) | Ends with the bear. The cinnamon stick is found before him | Scent tracking | Planned |
 | 6. The Great Whisk | Find the walking mixer that can launch a pie anywhere in the forest | Combine every mechanic to beat the walking mixer | Planned |
 | 7. Finale | Face Meringue. The siblings reveal and the bandana twist. Choose an ending | Ending choice | Planned |
 
@@ -78,7 +80,7 @@ The game runs from a tutorial cabin to the Frostmill and its weapon. Each level 
 | Piping bag | Pipe a fake trail of icing that sends trackers the wrong way | 3. Hostage, near the head baker |
 | Cookie cutter | Cut fox-sized holes through thin walls to open shortcuts | 4. Allies, Ottercon’s workshop |
 | Egg timer | Show a countdown on the radar for when each patrol turns | 4. Allies, the Frostmill offices |
-| Cinnamon stick | Hide your scent from the bear and from tracking dogs | Level 3, before the bear |
+| Cinnamon stick | Hide your scent from the bear and from tracking dogs | Level 4, before the bear |
 | Oven mitt | Grab hot things and quietly turn metal door handles | 6. The Great Whisk, in the ovens |
 
 **Easter egg:** hidden frog figurines to find, as a nod to the frog collectibles in Metal Gear Solid 3. They use an original frog design rather than copies of the originals.
