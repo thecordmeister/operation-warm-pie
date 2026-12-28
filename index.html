@@ -137,7 +137,7 @@ h1{margin:0;font-size:clamp(42px,12vw,68px);line-height:.98;font-weight:700;max-
 </div></div>
 <div id="end" hidden><h2 id="etitle"></h2><dl id="score"></dl><p id="rank"></p><div class="btns"><button class="go" id="onward"></button><button id="again"></button></div><small id="saved" role="status"></small></div>
 <div id="title"><canvas id="poster"></canvas><div><h1>Operation Warm Pie</h1><p>One fox. Four sleepy dogs.<br>One blueberry pie.</p></div>
-<div class="f"><div class="btns"><button class="go" id="play">Start sneaking</button><button id="stages" hidden>Stages</button></div><small id="best">Best with sound on</small><small id="ver">Version: 27 Dec, 20:57</small></div></div>
+<div class="f"><div class="btns"><button class="go" id="play">Start sneaking</button><button id="stages" hidden>Stages</button></div><small id="best">Best with sound on</small><small id="ver">Version: 27 Dec, 20:58</small></div></div>
 <div id="pick" hidden><h2>Stages</h2><div id="list"></div><button id="unpick">Back</button></div>
 
 <script>
@@ -439,7 +439,7 @@ function update(dt){G.time+=dt;
   const inCone=awake&&P.y<(SN-.1)*T&&q<RANGE*(d.st=='chase'?1.5:1)&&(Math.abs(adiff(Math.atan2(dy,dx),d.ang+d.look))<HALF||q<13)&&sight(d.x,d.y-4,P.x,P.y-3);
   const sees=inCone&&!hid;
   if(awake&&LV.pin&&['patrol','back','search','look','check'].includes(d.st))findNapper(d,dt);
-  if(sees&&d.st!='chase'){d.see+=dt*(q<26?4:q<48?2:1.25)*(P.basket?.5:1)*(d.groggy>0?.16:1)*(P.swim?.3:1)*(LV.dark?LV.dark():1);if(d.see>.25&&d.st=='patrol'){d.mark=.3;d.bub='?'}if(d.see>=1&&d.dump&&!d.wav){d.wav=true;if(Math.random()<.5){d.st='waver';d.wait=1.7;d.path=[];d.look=0;d.act=null;d.mark=1.7;d.bub='~'}}if(d.see>=1&&d.st!='waver'){d.st='chase';d.act=null;d.lost=0;d.re=0;d.mark=1.3;d.bub='!';if(LV.id!='cabin')G.zs.push({x:d.x,y:d.y-33,t:0,s:['Intruder!','Hey, you!','A fox!'][G.seen%3]});d.look=0;G.seen++;G.alert=1;sfx.alert();G.hunt=true;G.calm=0;G.hx=P.x;G.hy=P.y;let n=0;for(const o of dogs)if(o!=d&&!['chase','sleep','drowsy','out'].includes(o.st))o.call=.9+n++*.45+Math.random()*.4}}
+  if(sees&&d.st!='chase'){d.see+=dt*(q<26?4:q<48?2:1.25)*(P.basket?.5:1)*(d.groggy>0?.16:1)*(P.swim?.3:1)*(LV.dark?LV.dark():1)*(G.graceT>0?0:1);if(d.see>.25&&d.st=='patrol'){d.mark=.3;d.bub='?'}if(d.see>=1&&d.dump&&!d.wav){d.wav=true;if(Math.random()<.5){d.st='waver';d.wait=1.7;d.path=[];d.look=0;d.act=null;d.mark=1.7;d.bub='~'}}if(d.see>=1&&d.st!='waver'){d.st='chase';d.act=null;d.lost=0;d.re=0;d.mark=1.3;d.bub='!';if(LV.id!='cabin')G.zs.push({x:d.x,y:d.y-33,t:0,s:['Intruder!','Hey, you!','A fox!'][G.seen%3]});d.look=0;G.seen++;G.alert=1;sfx.alert();G.hunt=true;G.calm=0;G.hx=P.x;G.hy=P.y;let n=0;for(const o of dogs)if(o!=d&&!['chase','sleep','drowsy','out'].includes(o.st))o.call=.9+n++*.45+Math.random()*.4}}
   else if(!sees)d.see=Math.max(0,d.see-dt*.5);
   /* a still basket in view: wander over and check it, unless it is already in the way */
   if(inCone&&hid&&!P.inBox&&d.sniff<=0&&(d.st=='patrol'||d.st=='back'||d.st=='search'||d.st=='look'&&!d.toy)){d.spot+=dt;if(d.spot>.15&&d.mark<=0){d.mark=1.2;d.bub='?'}if(d.spot>.5&&(d.st=='look'||d.st=='search'||!onRoute(d))){d.act=null;d.look=0;d.st='check';d.spot=0;send(d,...near(P.x,P.y));sfx.hm()}}else if(!inCone)d.spot=0;
@@ -1238,7 +1238,7 @@ const L2={"orch": ["EEEEEEEEEDDEEEEEEEEE", "E,,,,,,,,..,,,,,,,,E", "E,,,,,,,,..,
 const APPLE=spr(["....kk....","...kgk....","..kkkkkk..",".krrrrwrk.","krrrrrrwrk","krrrrrrrrk","krrrrrrrrk",".krrrrrrk.","..kkkkkk.."],{r:'#c8463c',w:'#f4b0a0',g:'#3f7d5a'});
 Object.assign(sfx,{buzz(){for(let i=0;i<6;i++)tone(180+Math.random()*40,.08,'sawtooth',.02,i*.05)},thunk(){tone(140,.08,'triangle',.08,0,70);tone(900,.03,'square',.02)},hoot(){tone(380,.35,'sine',.03,0,360);tone(300,.5,'sine',.03,.45,280)},drip(){tone(1400+Math.random()*600,.05,'sine',.02,0,900)}});
 /* shared bits for these stages: flour clouds and garden mist, the rolling pin swing, nap stars, the knock button */
-const l2Tick=dt=>{G.knockCd=Math.max(0,G.knockCd-dt);G.pinCd=Math.max(0,G.pinCd-dt);G.swing=Math.max(0,G.swing-dt);G.beeCd=Math.max(0,(G.beeCd||0)-dt);
+const l2Tick=dt=>{G.graceT=Math.max(0,(G.graceT||0)-dt);G.knockCd=Math.max(0,G.knockCd-dt);G.pinCd=Math.max(0,G.pinCd-dt);G.swing=Math.max(0,G.swing-dt);G.beeCd=Math.max(0,(G.beeCd||0)-dt);
  for(const c of G.clouds){c.t+=dt;if(c.mist){c.r=Math.min(24,c.r+dt*40);continue}if(c.t>=.35&&!c.on){c.on=1;sfx.poof()}if(c.on)c.r=Math.min(26,c.r+dt*90)}G.clouds=G.clouds.filter(c=>c.t<c.life);
  for(const d of dogs)if(d.st!='sleep'&&d.st!='out'){const c=G.clouds.find(c=>!c.mist&&c.on&&c.t<c.life-.6&&Math.hypot(d.x-c.x,d.y-4-c.y)<c.r);if(c){if(!(d.dazed>0)){G.zs.push({x:d.x,y:d.y-17,t:0,s:'ACHOO!'});sfx.sneeze();d.act=null;d.mark=0;if(d.st=='chase'){d.st='search';d.first=true;d.wait=0;hunt(d)}}d.dazed=1.4}}
  for(const a of G.apl||[]){a.t+=dt;if(a.t>=.55&&!a.done){a.done=1;sfx.thunk();G.zs.push({x:a.x,y:a.y-10,t:0,s:'thunk!'});hear(a.x,a.y,90)}}G.apl=(G.apl||[]).filter(a=>a.t<.8)};
@@ -1286,9 +1286,9 @@ const FROG7=[3*T+8,5*T+10],GCRATE=[17*T+8,20*T+12];
 const MISTS=[[[3,6],[3,10],[3,14],[3,18],[3,22]],[[9.5,7],[9.5,12],[9.5,17],[9.5,22]],[[16,6],[16,11],[16,16]]];
 const GLASS={id:'glass',M:L2.glass,SN:31,H:31,HH:31,SOL:'#EqBkODA'.replace('k',''),OPQ:'#EBkOD',bg:'#0f1814',knock:true,tools:true,pin:true,apples:true,soft:'',
  LIGHTS:[[9.5,2,50],[3,8,34,.8,'#9fe8d0'],[3,18,34,.8,'#9fe8d0'],[9.5,10,30,.7,'#9fe8d0'],[9.5,20,30,.7,'#9fe8d0'],[16,9,34,.8,'#9fe8d0'],[16,22,40,1,'#ffb070'],[6.5,14,30,.7],[12.5,14,30,.7],[9.5,28,46]],
- routes:[[[4,2],[15,2]],[[6,26],[6,3]],[[13,3],[13,26]],[[16,5],[16,20]]],speeds:[12,17,17,15],homes:[],sets:[4,5,6,7],start:[10*T,28*T+8],warm:[[16*T,21*T+4]],dump:-1,
+ routes:[[[4,2],[15,2]],[[6,3],[6,26]],[[13,3],[13,26]],[[16,5],[16,20]]],speeds:[12,17,17,15],homes:[],sets:[4,5,6,7],start:[10*T,28*T+8],warm:[[16*T,21*T+4]],dump:-1,
  build:L=>buildL2(L,'glass'),goal:()=>'Reach the great glasshouse at the top',
- reset(){Object.assign(G,{clouds:[],flour:G.flourGot?2:0,icing:G.bagGot?3:0,knockCd:0,swing:0,pinCd:0,apl:[],mistOn:[-1,-1,-1],apples:G.applesGot?Math.max(G.apples,1):0});toolLab()},
+ reset(){Object.assign(G,{graceT:4,clouds:[],flour:G.flourGot?2:0,icing:G.bagGot?3:0,knockCd:0,swing:0,pinCd:0,apl:[],mistOn:[-1,-1,-1],apples:G.applesGot?Math.max(G.apples,1):0});toolLab()},
  caughtLine:()=>[[1,"Glass walls, dear. They can see straight through. So can you, mind."],[0,"I'll wait for the mist."]],
  tick(dt){l2Tick(dt);pickApples(...GCRATE);
   if(!G.frog7&&Math.hypot(P.x-FROG7[0],P.y-FROG7[1])<12){G.frog7=true;store('pie-frog-7','1');sfx.croak();G.zs.push({x:FROG7[0],y:FROG7[1]-8,t:0,s:'ribbit!'})}
