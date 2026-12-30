@@ -94,6 +94,7 @@ h1{margin:0;font-size:clamp(42px,12vw,68px);line-height:.98;font-weight:700;max-
 #end small{font-size:15px;color:var(--soft)}
 .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:stretch}
 #pick{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:16px;background:#101b17;padding:calc(var(--t) + 20px) 20px calc(var(--b) + 20px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+html.scroll,html.scroll body{touch-action:pan-y!important;overflow:auto}#pick *{touch-action:pan-y}
 #pick>*{flex-shrink:0}#pick>:first-child{margin-top:auto}#pick>:last-child{margin-bottom:auto}
 #pick h2{margin:0;font-size:36px}
 #list{display:grid;gap:10px;width:min(420px,100%)}
@@ -138,7 +139,7 @@ h1{margin:0;font-size:clamp(42px,12vw,68px);line-height:.98;font-weight:700;max-
 </div></div>
 <div id="end" hidden><h2 id="etitle"></h2><dl id="score"></dl><p id="rank"></p><div class="btns"><button class="go" id="onward"></button><button id="again"></button></div><small id="saved" role="status"></small></div>
 <div id="title"><canvas id="poster"></canvas><div><h1>Operation Warm Pie</h1><p>One fox. Four sleepy dogs.<br>One blueberry pie.</p></div>
-<div class="f"><div class="btns"><button class="go" id="play">Start sneaking</button><button id="stages" hidden>Stages</button></div><small id="best">Best with sound on</small><small id="ver">Version: 30 Dec, 10:13</small></div></div>
+<div class="f"><div class="btns"><button class="go" id="play">Start sneaking</button><button id="stages" hidden>Stages</button></div><small id="best">Best with sound on</small><small id="ver">Version: 30 Dec, 10:17</small></div></div>
 <div id="pick" hidden><h2>Stages</h2><div id="list"></div><button id="unpick">Back</button></div>
 
 <script>
@@ -521,6 +522,7 @@ const toTitle=()=>{clear();show(false);G.mode='title';$('title').hidden=false;me
 $('play').onclick=()=>{wake();const j=jump;jump=-1;if(j==0&&ask.has('pie'))cabin(true,true);else go(j>=0?j:SAVE.at)};
 $('stages').onclick=()=>{$('list').replaceChildren(...STAGES.map((s,i)=>{const b=document.createElement('button'),l=document.createElement('small'),n=document.createElement('span'),m=document.createElement('i'),shut=i>SAVE.at;l.textContent=shut?s.level.split(':')[0]:s.level;n.textContent=shut?'???':s.name;m.textContent=shut?'Locked':SAVE.done.includes(s.id)?'Done':'Next';b.disabled=shut;b.append(l,n,m);b.onclick=()=>go(i);return b}));clear();$('pick').hidden=false;$('pick').scrollTop=0;$('list').children[SAVE.at]?.scrollIntoView({block:'center'});$('unpick').focus({preventScroll:true})};
 $('unpick').onclick=toTitle;
+new MutationObserver(()=>document.documentElement.classList.toggle('scroll',!$('pick').hidden)).observe($('pick'),{attributes:true,attributeFilter:['hidden']});
 const soon=(name='Loading dock')=>card({title:name,text:"This stage is still being built. When it's ready, you'll start from here.",main:['Back to title',toTitle],alt:['Play the last stage again',()=>go(Math.max(0,nth(STAGES.find(s=>s.name==name)?.id)-1))]});
 
 /* ---------- level 1, stage 1: the briefing ---------- */
