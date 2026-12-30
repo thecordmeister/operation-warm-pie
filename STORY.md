@@ -33,7 +33,7 @@ Each main character fills a role from the classic stealth formula, but their nam
 - **The owl** (Hushwing, end of Level 2) is a silent snowy owl who guards the crew's sugar vault. She hunts by ear and never misses twice; the player bonks her when a dive misses.
 - **The cat** (Velvet, a sleek grey cat with green eyes and a purple collar) reads your habits and punishes routes you repeat. She introduces herself in the granary at the end of Level 1.
 - **The owl** snipes from above a wide snowfield.
-- **The bear** tracks your scent, not your movement.
+- **The bear** (Grumble, end of Level 3) tracks your scent, not your movement. A huge, sleepy brown bear who keeps the crew's honey. He can barely see, but he never loses a scent.
 
 ## Factions
 
@@ -68,7 +68,7 @@ The game runs from a tutorial cabin to the Frostmill and its weapon. Each level 
 | 4. Allies | Meet the otter engineer and the young soldier | A rolling pin, a new weapon that knocks guards out without killing them | Built |
 | 5. The cat (end of Level 1) | Velvet, Meringue's cat, waits in the granary and learns Bramble's habits. Three bonks from behind beat her; the player spares her or bonks her | Habit-reading boss, cookie cutter opens new doorways, bell traps on favourite doorways | Built |
 | Level 2: the gardens and the vaults | 2-1 the orchard (snow keeps prints, beehives buzz if you stomp, a frozen stream, frozen apples to throw); 2-2 the glasshouses (glass walls both sides can see through, misting sprinklers hide you but wet your paws, a boiler to dry off); then Psyched Mantis in the great glasshouse, a laid-back hippie mantis with psychic powers (reads the save, floats flower pots, fakes screens, reads which hand steers); 2-3 the cellars (darkness hides you, tiptoe past candles to snuff them, guards carry lanterns and relight candles, an icy store room); 2-4 Hushwing, a silent snowy owl, in the sugar vault under a broken skylight: her pale gaze wanders the floor and flies to any noise, she dives when it finds you, and a missed dive leaves her on the floor to be bonked. Three bonks; spare or bonk | Built |
-| Level 3: the kitchens | Deep under the Frostmill, the crew track Bramble by scent. 3-1 the spice store (pepper sacks that puff, an herb room that hides your scent); 3-2 the kitchens (stoves that steam in turn, puddles, clanging pan racks, chef dogs); 3-3 the honey larder, where the cinnamon stick is found; 3-4 the bear | Scent trails guards follow by nose | Spice store and kitchens built; larder and bear planned |
+| Level 3: the kitchens | Deep under the Frostmill, the crew track Bramble by scent. 3-1 the spice store (pepper sacks that puff, an herb room that hides your scent); 3-2 the kitchens (stoves that steam in turn, puddles, clanging pan racks, chef dogs); 3-3 the honey larder (spilled honey slows you and keeps prints; the cinnamon stick, lore item 5, in a spice cupboard on the east side); 3-4 Grumble, a huge sleepy bear who can hardly see but follows Bramble's scent trail step for step: lead him through a honey puddle and bonk him while he eats. Three bonks; spare or bonk | Scent trails guards follow by nose | Built |
 | 6. The Great Whisk | Find the walking mixer that can launch a pie anywhere in the forest | Combine every mechanic to beat the walking mixer | Planned |
 | 7. Finale | Face Meringue. The siblings reveal and the bandana twist. Choose an ending | Ending choice | Planned |
 
