@@ -24,6 +24,8 @@ Each main character fills a role from the classic stealth formula, but their nam
 | Dumpling | Sleeping guard | Purple-capped dog who naps by the cabin pie | Works for Meringue; hesitates before raising the alarm on Bramble |
 | Sergeant Thistle | Old instructor on the radio | A weathered old fox with an eyepatch and a scarf, who trained Bramble in basic training and calls him "lad" | Meringue in disguise. The eyepatch switches eyes between calls, a white tip shows on one ear, and the scarf hides a bandana like Bramble's |
 | Head baker | Hostage | The Frostmill’s chief baker, held by Meringue’s crew | Knows how Foxglaze is made; collapses from it mid-conversation |
+| Pip | Mission-log keeper on the radio | A small brown wren with a cream chest. Saves at every checkpoint and offers a baking saying from her gran | None known |
+| Sable (the masked stranger) | Bramble's old partner | A pine marten in a grey coat and a white porcelain mask. Appears in the cellar dark, again after the bear, and holds the Great Whisk's leg mid-fight, where the mask comes off | Went through the ice on the lemon tart job; someone (the Guild, never named by him) fished him out, masked him and gave him chores. He's done with chores |
 | Ottercon | Ally | Jittery otter engineer who loves Japanese culture and knows the Frostmill’s machines | Helped build the Great Whisk |
 | Nutter | Ally | Young squirrel soldier whom Nana trusts more than she should | Grandchild of Bramble’s real old commander, the one Nana is built from |
 
@@ -92,11 +94,15 @@ Every secret is seeded in the cabin, so a replay rewards the player who noticed.
 | Secret | Seed in the cabin | Where it pays off |
 | --- | --- | --- |
 | Siblings | Photo of Meringue in Bramble’s bandana; Bramble says it’s like seeing himself in snow; the second bandana by the fire | Finale |
-| Dumpling works for Meringue | He mumbles “coconut...” in his sleep; he hesitates before raising the alarm; he’s in the photo | Loading dock and later stages |
+| Dumpling works for Meringue | He mumbles “coconut...” in his sleep; he hesitates before raising the alarm; he’s in the photo | End of the cellars (2-3): he poses as a tied-up assistant baker, is found out, then lets Bramble go with a hint about the owl |
 | Nana is a simulation | She pauses before “...Plenty of foxes have ears, dear.” To add: one frame of static on her portrait | Hostage stage: her portrait breaks up and her voice turns synthetic when Bramble asks about the bandana |
 | Sergeant Thistle is Meringue | Thistle calls as Bramble enters the Frostmill (start of the hostage stage) and again near the cold room; the eyepatch swaps eyes, a white ear tip, "keep that bandana on, lad", Nana hears static on the channel | Finale |
 | The bandana carries Foxglaze | The matching bandana; Nana never explains it | Finale |
 | “Coconut” is a password | Dumpling’s sleep talk; the photo’s caption | Loading dock back door |
+
+## Voices on the radio before the reveal
+
+An unknown voice (Meringue) breaks into the radio before some bosses: the cat, the owl, the bear, and the assembly hall. She slips, calling Bramble "brother" or mentioning "Mum", then covers it. Sgt. Thistle calls in more stages (orchard, cellars, spice store, ovens) with gruff tips that hide clues: white fur, "keep that bandana on", and an eyepatch that swaps eyes each call. Each beaten boss explains why they joined Meringue before the player decides to spare or bonk them.
 
 ## Endings
 
