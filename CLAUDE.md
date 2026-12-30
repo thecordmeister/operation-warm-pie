@@ -107,7 +107,7 @@ Already met: the cabin (long way past the photo, or the fox-sized gap past Dumpl
 - No real people or real politics. The Woodland Council is the only government.
 - Getting caught is gentle (escorted to the door, a biscuit). The rolling pin knocks out, never kills.
 - Conversations in person (Nutter, Ottercon, the head baker) are cutscenes, played in the open: the game fills the top half of the screen and the words the bottom half (`say(lines, done, true)`, framed on `G.cutF`). The radio panel with portraits is only for radio calls; Nana's lines inside a cutscene show as "on the radio" with her portrait.
-- Nobody names a new character before Bramble meets them (Ottercon introduces himself).
+- Nobody names a new character before Bramble meets them (Ottercon introduces himself). The one exception, Cord's choice: the opening film's credits name the whole cast.
 - `STORY.md` holds spoilers. Never put its secrets into player-facing text before the stage where they're revealed.
 
 ## Working from a phone or the cloud

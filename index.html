@@ -139,7 +139,7 @@ html.scroll,html.scroll body{touch-action:pan-y!important;overflow:auto}#pick *{
 </div></div>
 <div id="end" hidden><h2 id="etitle"></h2><dl id="score"></dl><p id="rank"></p><div class="btns"><button class="go" id="onward"></button><button id="again"></button></div><small id="saved" role="status"></small></div>
 <div id="title"><canvas id="poster"></canvas><div><h1>Operation Warm Pie</h1><p>One fox. Four sleepy dogs.<br>One blueberry pie.</p></div>
-<div class="f"><div class="btns"><button class="go" id="play">Start sneaking</button><button id="stages" hidden>Stages</button></div><small id="best">Best with sound on</small><small id="ver">Version: 30 Dec, 11:56</small></div></div>
+<div class="f"><div class="btns"><button class="go" id="play">Start sneaking</button><button id="stages" hidden>Stages</button></div><small id="best">Best with sound on</small><small id="ver">Version: 30 Dec, 11:59</small></div></div>
 <div id="pick" hidden><h2>Stages</h2><div id="list"></div><button id="unpick">Back</button></div>
 
 <script>
@@ -2124,8 +2124,8 @@ const ending=id=>{$('end').querySelectorAll('.xtra').forEach(b=>b.remove());$('e
 /* ---------- the opening film: the van to the frozen lake ---------- */
 /* Played after the briefing, before Nana's first call at the dock. A bakery van brings Bramble to the frozen lake below the Frostmill;
    he gets ready in the back (stiff knees, a creaky back), climbs out and hops into a hole in the ice. Credits roll over it. Skippable. */
-const FCRED=[[9.5,'Starring','BRAMBLE'],[12,'','NANA HEDGE'],[14.5,'','MERINGUE'],[17,'','DUMPLING'],[19.5,'and introducing','? ? ?'],
- [22.5,'Programming','CLAUDE'],[25,'Pixel art','CLAUDE'],[27.5,'Music and sound','CLAUDE'],[30,'Level design','CLAUDE']];
+const FCRED=[[9.5,[['Starring','BRAMBLE']]],[11.7,[['','NANA HEDGE'],['','MERINGUE']]],[13.9,[['','DUMPLING'],['','SGT. THISTLE']]],[16.1,[['','NUTTER'],['','OTTERCON']]],
+ [18.3,[['','VELVET'],['','PSYCHED MANTIS']]],[20.5,[['','HUSHWING'],['','GRUMBLE']]],[22.7,[['and','THE HEAD BAKER']]],[25.1,[['Programming','CLAUDE'],['Pixel art','CLAUDE']]],[27.6,[['Music and sound','CLAUDE'],['Level design','CLAUDE']]]];
 const FSUB=[[10.5,14,'*creak*'],[13,17,'Seven years retired. My knees counted every one of them.'],[17.5,20.5,'Right. One more job.'],[23.5,26,'Oof. The step was higher in my day.'],[27.5,30.5,'The Frostmill. Still burning the midnight oil.']];
 const FOXR=FOX.r[0];
 const FILMLV={id:'film',M:L4.hold,SN:14,H:14,HH:14,SOL:'#I',OPQ:'#',bg:'#000',knock:false,tools:false,pin:false,apples:false,soft:'',LIGHTS:[],routes:[],homes:[],sets:[],start:[7*T,7*T+8],warm:[],dump:-1,
@@ -2162,7 +2162,7 @@ const drawFilm=(ox,oy)=>{const t=G.ft,X=Math.round(ox),Y=Math.round(oy),R=(c,x,y
    for(let i=0;i<3;i++){const r=((p*10+i*6)%24);v.globalAlpha=Math.max(0,.6-r/40);v.strokeStyle='#cfe0ff';v.lineWidth=1;v.beginPath();v.ellipse(X+hx,Y+hy,8+r,3+r*.35,0,0,7);v.stroke()}v.globalAlpha=1}}
  snow(shot==1?0:1);
  /* credits */
- v.textAlign='center';for(const[s,a,b]of FCRED){if(t<s||t>s+2.4)continue;const k=Math.min(1,(t-s)/.4,(s+2.4-t)/.4);v.globalAlpha=k;v.font='400 10px "Pixelify Sans",monospace';v.fillStyle='#a9d0b0';if(a)v.fillText(a,X+cx,Y+H0*.12);v.font='700 15px "Pixelify Sans",monospace';v.fillStyle='#fff3cf';v.fillText(b,X+cx,Y+H0*.12+17);v.globalAlpha=1}
+ v.textAlign='center';for(const[s,rows]of FCRED){if(t<s||t>s+2.1)continue;const k=Math.min(1,(t-s)/.35,(s+2.1-t)/.35);v.globalAlpha=k;let y=Y+H0*.1;for(const[a,b]of rows){if(a){v.font='400 10px "Pixelify Sans",monospace';v.fillStyle='#a9d0b0';v.fillText(a,X+cx,y);y+=16}else y+=4;v.font='700 15px "Pixelify Sans",monospace';v.fillStyle='#fff3cf';v.fillText(b,X+cx,y);y+=20}v.globalAlpha=1}
  if(t>34){const k=Math.min(1,(t-34)/1.2,(40.2-t)/.8);v.globalAlpha=Math.max(0,k);R('#000',0,H0*.3,W0,H0*.3);v.font='400 11px "Pixelify Sans",monospace';v.fillStyle='#a9d0b0';v.fillText('Written and Directed by',X+cx,Y+H0*.42);
   v.font='700 30px "Pixelify Sans",monospace';v.fillStyle='#e2654a';v.fillText('CORD',X+cx,Y+H0*.42+34);v.globalAlpha=1}
  for(const[a,b,s]of FSUB){if(t<a||t>b)continue;v.font='400 10px "Pixelify Sans",monospace';const max=W0-24,ls=[''];for(const wd of s.split(' ')){const tr=(ls.at(-1)+' '+wd).trim();if(v.measureText(tr).width>max&&ls.at(-1))ls.push(wd);else ls[ls.length-1]=tr}
