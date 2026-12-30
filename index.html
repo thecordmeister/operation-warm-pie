@@ -137,7 +137,7 @@ h1{margin:0;font-size:clamp(42px,12vw,68px);line-height:.98;font-weight:700;max-
 </div></div>
 <div id="end" hidden><h2 id="etitle"></h2><dl id="score"></dl><p id="rank"></p><div class="btns"><button class="go" id="onward"></button><button id="again"></button></div><small id="saved" role="status"></small></div>
 <div id="title"><canvas id="poster"></canvas><div><h1>Operation Warm Pie</h1><p>One fox. Four sleepy dogs.<br>One blueberry pie.</p></div>
-<div class="f"><div class="btns"><button class="go" id="play">Start sneaking</button><button id="stages" hidden>Stages</button></div><small id="best">Best with sound on</small><small id="ver">Version: 29 Dec, 22:05</small></div></div>
+<div class="f"><div class="btns"><button class="go" id="play">Start sneaking</button><button id="stages" hidden>Stages</button></div><small id="best">Best with sound on</small><small id="ver">Version: 29 Dec, 23:30</small></div></div>
 <div id="pick" hidden><h2>Stages</h2><div id="list"></div><button id="unpick">Back</button></div>
 
 <script>
@@ -293,7 +293,7 @@ const CAUTION={roots:[45,41,43,40],bass:[0,0,12,0,0,12,0,7,0,0,12,0,3,12,0,7],ca
 const hit=(hp,v,d)=>{if(!ac||mute)return;const o=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime;o.buffer=nbuf();f.type='highpass';f.frequency.value=hp;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(f).connect(g).connect(ac.destination);o.start(t,Math.random()*1.5,d+.02)};
 let mstep=0,mwas='';
 const music=(dt,hunting)=>{bt-=dt;if(bt>0)return;const mode=hunting?'chase':G.hunt?'tense':'calm';if(mode!=mwas){mwas=mode;mstep=0}
- if(mode=='calm'&&LV.id!='cabin'){bt=1;if(LV.id=='dock')return;if(LV.id=='larder'){bt=.5;const i=mstep++,B=[45,52,48,52,43,50,47,50];if(i%2==0)tone(mtof(B[(i/2|0)%8]),.45,'triangle',.04);if(i%16==4)tone(mtof(69),1.4,'sine',.012);return}if(LV.id=='bear'){bt=.42;const i=mstep++,B=[36,43,43,40,47,47];tone(mtof(B[i%6]),.3,'triangle',i%3==0?.06:.035);if(i%12==0)tone(mtof(60),2,'sine',.01);return}if(LV.id=='spice'){bt=.36;const i=mstep++,B=[50,50,53,55,57,55,53,48];if(i%2==0)tone(mtof(B[(i/2|0)%8]),.25,'triangle',.04);if(i%16==8)tone(mtof(74+[0,3,5][Math.random()*3|0]),.9,'triangle',.012,0,mtof(74)*1.03);if(i%32==0)tone(mtof(38),9,'sawtooth',.006);return}if(LV.id=='kitchen'){bt=.25;const i=mstep++;if(i%4==0)tone(220,.05,'triangle',.03);if(i%4==2)tone(5000,.02,'square',.004);if(i%8==3)tone(mtof([64,67,69,71][(i/8|0)%4]),.2,'triangle',.02);if(i%32==0)tone(mtof(40),6,'sine',.015);return}if(LV.id=='cellar'){bt=.6;const i=mstep++;if(i%8==0)tone(mtof([38,38,41,36][(i/8|0)%4]),4.6,'sawtooth',.008);if(i%8==4&&Math.random()<.5)tone(mtof(62+[0,3,5,7][Math.random()*4|0]),1.2,'sine',.008);return}if(LV.id=='owl'){bt=.55;const i=mstep++,F=[74,72,69,67,69,72,74,77];if(i%2==0)tone(mtof(F[(i/2|0)%8]),1,'sine',.014,0,mtof(F[(i/2|0)%8])*1.01);if(i%16==0)tone(mtof(43),8,'sine',.014);return}if(LV.id=='orchard'){bt=.5;const i=mstep++,N=[76,79,81,84,86,88];if(Math.random()<.35)tone(mtof(N[Math.random()*6|0]),1.4,'sine',.01);if(i%16==0)tone(mtof(52),5,'sine',.01);return}if(LV.id=='glass'){bt=.3;const i=mstep++,A=[69,72,76,79,76,72,67,71];if(i%2==0)tone(mtof(A[(i/2|0)%8]),.35,'triangle',.022);if(i%16==0)tone(mtof(45),2.4,'sine',.02);return}if(LV.id=='mantis'){bt=.42;const i=mstep++;if(i%16==0)[50,57,62].forEach((n,j)=>tone(mtof(n),6.5,'sine',j?.008:.016));if([0,3,6,10,12].includes(i%16))tone(150-(i%16==0?40:0),.18,'sine',.06,0,70);if(i%4==2)tone(mtof([74,76,79,81,79,76][(i/4|0)%6]),.5,'triangle',.012,0,mtof([74,76,79,81,79,76][(i/4|0)%6])*1.02);return}if(LV.id=='cat'){bt=.32;const i=mstep++,B=[45,48,50,51,52,51,50,47];if(i%2==0)tone(mtof(B[(i/2|0)%8]),.3,'triangle',.06);else tone(7000,.015,'square',.003);if(i%32==20)[57,60,64].forEach((n,j)=>tone(mtof(n),1.6,'sine',.012,j*.09));return}if(LV.id=='office'){bt=.5;const i=mstep++;tone(i%2?1500:1900,.02,'square',.01);if(i%8==0)[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]][(i/8|0)%4].forEach((n,j)=>tone(mtof(n),2.6,'sine',j?.009:.02,j*.04));if(i%16==6)tone(mtof(72+[0,4,7,5][(i/16|0)%4]),1.2,'sine',.012);return}bt=.42;const f=TUNE[beat++%16];if(f)tone(f,.5,'triangle',.05);if(beat%16==9)tone(440,.9,'sine',.018);if(beat%32==13)tone(523,.9,'sine',.018);return}
+ if(mode=='calm'&&LV.id!='cabin'){bt=1;if(LV.id=='dock')return;if(LV.id=='oven'){bt=.48;const i=mstep++;if(i%2==0)tone(mtof([40,40,43,38][(i/8|0)%4]),.5,'sawtooth',.012);if(Math.random()<.3)tone(3000+Math.random()*2000,.03,'square',.003);if(i%16==6)tone(mtof(64),1.2,'sine',.01);return}if(LV.id=='works'){bt=.2;const i=mstep++;if(i%4==0)tone(110,.06,'square',.03);if(i%8==6)tone(880,.03,'square',.012);if(i%16==10)hit(2000,.03,.05);if(i%32==0)tone(mtof(45),3,'triangle',.02);return}if(LV.id=='chamber'||LV.id=='hold'){bt=.7;const i=mstep++;if(i%2==0)tone(mtof([45,48,44,47][(i/2|0)%4]),.6,'triangle',.03);if(i%8==5)tone(mtof(69),.3,'sine',.008);return}if(LV.id=='whisk'){bt=.3;const i=mstep++;if(i%4==0)tone(80,.15,'sine',.09,0,50);if(i%4==2)tone(mtof([38,41,36,40][(i/16|0)%4]),.25,'sawtooth',.02);if(i%16==12)for(const n of[0,7])tone(mtof([50,53,48,52][(i/16|0)%4]+n),.5,'sawtooth',.012);return}if(LV.id=='larder'){bt=.5;const i=mstep++,B=[45,52,48,52,43,50,47,50];if(i%2==0)tone(mtof(B[(i/2|0)%8]),.45,'triangle',.04);if(i%16==4)tone(mtof(69),1.4,'sine',.012);return}if(LV.id=='bear'){bt=.42;const i=mstep++,B=[36,43,43,40,47,47];tone(mtof(B[i%6]),.3,'triangle',i%3==0?.06:.035);if(i%12==0)tone(mtof(60),2,'sine',.01);return}if(LV.id=='spice'){bt=.36;const i=mstep++,B=[50,50,53,55,57,55,53,48];if(i%2==0)tone(mtof(B[(i/2|0)%8]),.25,'triangle',.04);if(i%16==8)tone(mtof(74+[0,3,5][Math.random()*3|0]),.9,'triangle',.012,0,mtof(74)*1.03);if(i%32==0)tone(mtof(38),9,'sawtooth',.006);return}if(LV.id=='kitchen'){bt=.25;const i=mstep++;if(i%4==0)tone(220,.05,'triangle',.03);if(i%4==2)tone(5000,.02,'square',.004);if(i%8==3)tone(mtof([64,67,69,71][(i/8|0)%4]),.2,'triangle',.02);if(i%32==0)tone(mtof(40),6,'sine',.015);return}if(LV.id=='cellar'){bt=.6;const i=mstep++;if(i%8==0)tone(mtof([38,38,41,36][(i/8|0)%4]),4.6,'sawtooth',.008);if(i%8==4&&Math.random()<.5)tone(mtof(62+[0,3,5,7][Math.random()*4|0]),1.2,'sine',.008);return}if(LV.id=='owl'){bt=.55;const i=mstep++,F=[74,72,69,67,69,72,74,77];if(i%2==0)tone(mtof(F[(i/2|0)%8]),1,'sine',.014,0,mtof(F[(i/2|0)%8])*1.01);if(i%16==0)tone(mtof(43),8,'sine',.014);return}if(LV.id=='orchard'){bt=.5;const i=mstep++,N=[76,79,81,84,86,88];if(Math.random()<.35)tone(mtof(N[Math.random()*6|0]),1.4,'sine',.01);if(i%16==0)tone(mtof(52),5,'sine',.01);return}if(LV.id=='glass'){bt=.3;const i=mstep++,A=[69,72,76,79,76,72,67,71];if(i%2==0)tone(mtof(A[(i/2|0)%8]),.35,'triangle',.022);if(i%16==0)tone(mtof(45),2.4,'sine',.02);return}if(LV.id=='mantis'){bt=.42;const i=mstep++;if(i%16==0)[50,57,62].forEach((n,j)=>tone(mtof(n),6.5,'sine',j?.008:.016));if([0,3,6,10,12].includes(i%16))tone(150-(i%16==0?40:0),.18,'sine',.06,0,70);if(i%4==2)tone(mtof([74,76,79,81,79,76][(i/4|0)%6]),.5,'triangle',.012,0,mtof([74,76,79,81,79,76][(i/4|0)%6])*1.02);return}if(LV.id=='cat'){bt=.32;const i=mstep++,B=[45,48,50,51,52,51,50,47];if(i%2==0)tone(mtof(B[(i/2|0)%8]),.3,'triangle',.06);else tone(7000,.015,'square',.003);if(i%32==20)[57,60,64].forEach((n,j)=>tone(mtof(n),1.6,'sine',.012,j*.09));return}if(LV.id=='office'){bt=.5;const i=mstep++;tone(i%2?1500:1900,.02,'square',.01);if(i%8==0)[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]][(i/8|0)%4].forEach((n,j)=>tone(mtof(n),2.6,'sine',j?.009:.02,j*.04));if(i%16==6)tone(mtof(72+[0,4,7,5][(i/16|0)%4]),1.2,'sine',.012);return}bt=.42;const f=TUNE[beat++%16];if(f)tone(f,.5,'triangle',.05);if(beat%16==9)tone(440,.9,'sine',.018);if(beat%32==13)tone(523,.9,'sine',.018);return}
  if(mode!='calm'){const chase=mode=='chase',i=mstep++,pos=i%16,bar=(i/16|0)%4,rt=CAUTION.roots[bar];bt=chase?.088:.11;
   tone(mtof(rt+CAUTION.bass[pos]),.09,'square',chase?.03:.024);if(pos%4==0)tone(130,.12,'sine',.11,0,45);if(pos==4||pos==12)hit(1400,.09,.12);if(pos%2==0)hit(7000,.025,.03);
   if((pos==0&&(bar%2==0||chase))||(chase&&pos==8))for(const n of[0,3,7])tone(mtof(rt+24+n),.22,'sawtooth',.016);
@@ -440,7 +440,7 @@ function update(dt){G.time+=dt;
   const inCone=awake&&P.y<(SN-.1)*T&&q<RANGE*(d.st=='chase'?1.5:1)&&(Math.abs(adiff(Math.atan2(dy,dx),d.ang+d.look))<HALF||q<13)&&sight(d.x,d.y-4,P.x,P.y-3);
   const sees=inCone&&!hid;
   if(awake&&LV.pin&&['patrol','back','search','look','check'].includes(d.st))findNapper(d,dt);
-  if(sees&&d.st!='chase'){d.see+=dt*(q<26?4:q<48?2:1.25)*(P.basket?.5:1)*(d.groggy>0?.16:1)*(P.swim?.3:1)*(LV.dark?LV.dark():1)*(G.graceT>0?0:1);if(d.see>.25&&d.st=='patrol'){d.mark=.3;d.bub='?'}if(d.see>=1&&d.dump&&!d.wav){d.wav=true;if(Math.random()<.5){d.st='waver';d.wait=1.7;d.path=[];d.look=0;d.act=null;d.mark=1.7;d.bub='~'}}if(d.see>=1&&d.st!='waver'){d.st='chase';d.act=null;d.lost=0;d.re=0;d.mark=1.3;d.bub='!';if(LV.id!='cabin')G.zs.push({x:d.x,y:d.y-33,t:0,s:['Intruder!','Hey, you!','A fox!'][G.seen%3]});d.look=0;G.seen++;G.alert=1;sfx.alert();G.hunt=true;G.calm=0;G.hx=P.x;G.hy=P.y;let n=0;for(const o of dogs)if(o!=d&&!['chase','sleep','drowsy','out'].includes(o.st))o.call=.9+n++*.45+Math.random()*.4}}
+  if(sees&&d.st!='chase'){d.see+=dt*(q<26?4:q<48?2:1.25)*(P.basket?.5:1)*(d.groggy>0?.16:1)*(P.swim?.3:1)*(LV.dark?LV.dark():1)*(G.graceT>0?0:1)*(G.cloak>0?0:1);if(d.see>.25&&d.st=='patrol'){d.mark=.3;d.bub='?'}if(d.see>=1&&d.dump&&!d.wav){d.wav=true;if(Math.random()<.5){d.st='waver';d.wait=1.7;d.path=[];d.look=0;d.act=null;d.mark=1.7;d.bub='~'}}if(d.see>=1&&d.st!='waver'){d.st='chase';d.act=null;d.lost=0;d.re=0;d.mark=1.3;d.bub='!';if(LV.id!='cabin')G.zs.push({x:d.x,y:d.y-33,t:0,s:['Intruder!','Hey, you!','A fox!'][G.seen%3]});d.look=0;G.seen++;G.alert=1;sfx.alert();G.hunt=true;G.calm=0;G.hx=P.x;G.hy=P.y;let n=0;for(const o of dogs)if(o!=d&&!['chase','sleep','drowsy','out'].includes(o.st))o.call=.9+n++*.45+Math.random()*.4}}
   else if(!sees)d.see=Math.max(0,d.see-dt*.5);
   /* a still basket in view: wander over and check it, unless it is already in the way */
   if(inCone&&hid&&!P.inBox&&d.sniff<=0&&(d.st=='patrol'||d.st=='back'||d.st=='search'||d.st=='look'&&!d.toy)){d.spot+=dt;if(d.spot>.15&&d.mark<=0){d.mark=1.2;d.bub='?'}if(d.spot>.5&&(d.st=='look'||d.st=='search'||!onRoute(d))){d.act=null;d.look=0;d.st='check';d.spot=0;send(d,...near(P.x,P.y));sfx.hm()}}else if(!inCone)d.spot=0;
@@ -505,7 +505,8 @@ const LEVELS=[{name:'The snowy cabin',stages:[{id:'0-1',name:'Steal the pie',go:
  {name:'The Frostmill',stages:[{id:'1-1',name:'Briefing',go:()=>briefing()},{id:'1-2',name:'Loading dock',go:()=>dock()},{id:'1-3',name:'The hostage',go:()=>mill()},{id:'1-4',name:'Allies',go:()=>office()},{id:'1-5',name:'The cat',go:()=>cat()}]},
  {name:'The gardens and the vaults',stages:[{id:'2-1',name:'The orchard',go:()=>orchard()},{id:'2-2',name:'The glasshouses',go:()=>glass()},{id:'2-M',name:'Psyched Mantis',go:()=>mantis()},{id:'2-3',name:'The cellars',go:()=>cellar()},{id:'2-4',name:'The owl',go:()=>owl()}]},
  {name:'The kitchens',stages:[{id:'3-1',name:'The spice store',go:()=>spice()},{id:'3-2',name:'The kitchens',go:()=>kitchen()},{id:'3-3',name:'The honey larder',go:()=>larder()},{id:'3-4',name:'The bear',go:()=>bear()}]},
- {name:'Coming next',stages:[{id:'4-1',name:'The Great Whisk',go:()=>soon('The Great Whisk')}]}];
+ {name:'The Great Whisk',stages:[{id:'4-1',name:'The ovens',go:()=>oven()},{id:'4-2',name:'The assembly hall',go:()=>works()},{id:'4-3',name:'Captured',go:()=>chamber()},{id:'4-4',name:'The Great Whisk',go:()=>whiskStage()}]},
+ {name:'Coming next',stages:[{id:'5-1',name:'The finale',go:()=>soon('The finale')}]}];
 const STAGES=LEVELS.flatMap((l,i)=>l.stages.map(s=>({...s,level:`Level ${i}: ${l.name}`}))),nth=id=>STAGES.findIndex(s=>s.id===id);
 /* SAVE.at is the furthest stage reached. It lives in memory too, so the game still works when storage is blocked. */
 const SAVE=(()=>{let d=null;try{d=JSON.parse(store('pie-save'))}catch(e){}/* the mantis used to be stage 2-5 */const mv=i=>i=='2-5'?'2-M':i;if(d){d.at=mv(d.at);if(Array.isArray(d.done))d.done=d.done.map(mv)}return{at:Math.max(0,nth(d?.at)),done:Array.isArray(d?.done)?d.done.filter(i=>nth(i)>=0):[]}})();let kept=true;
@@ -913,7 +914,7 @@ const OFFICE={id:'office',M:OFF_M,SN:34,H:34,HH:34,SOL:'#CpAPTqOWD',OPQ:'#CpAPWD
  radarMark(ra,p,q){if((G.t*3|0)%2){ra.fillStyle='#a9b4ff';ra.fillRect(p(9*T)|0,q(6*T)|0,6,6)}
   for(const C of G.cams||[]){ra.fillStyle=C.hot||C.hold>0?'#e2654acc':'#f0b66088';ra.beginPath();ra.moveTo(p(C.x),q(C.y));for(let i=0;i<=8;i++){const b=C.a-.38+.76*i/8;let l=3;while(l<90&&!op(C.x+Math.cos(b)*l,C.y+Math.sin(b)*l))l+=3;ra.lineTo(p(C.x+Math.cos(b)*l),q(C.y+Math.sin(b)*l))}ra.fill()}}};
 /* the rolling pin: from behind, or at a guard who can't see you, it's a bonk and a nap. Face to face, it's just a swish. */
-const swingPin=()=>{if(G.mode!='play'||P.basket||P.swim||G.pinCd>0||!G.pinGot)return;G.pinCd=.7;G.swing=.3;sfx.whoosh();if(LV.id=='cat'){bonkVel();return}if(LV.id=='mantis'){bonkOrc();return}if(LV.id=='owl'){bonkOwl();return}if(LV.id=='bear'){bonkBear();return}
+const swingPin=()=>{if(G.mode!='play'||P.basket||P.swim||G.pinCd>0||!G.pinGot)return;G.pinCd=.7;G.swing=.3;sfx.whoosh();if(LV.id=='cat'){bonkVel();return}if(LV.id=='mantis'){bonkOrc();return}if(LV.id=='owl'){bonkOwl();return}if(LV.id=='bear'){bonkBear();return}if(LV.id=='whisk'){bonkWhisk();return}
  let best=null,bd=1e9;for(const d of dogs){if(d.st=='out')continue;const dx=d.x-P.x,dy=d.y-P.y,l=Math.hypot(dx,dy);if(l>19||l>bd)continue;if(l>7&&Math.abs(adiff(Math.atan2(dy,dx),P.ang))>1.2)continue;best=d;bd=l}
  if(!best)return;const d=best,behind=Math.abs(adiff(d.ang+d.look,Math.atan2(P.y-d.y,P.x-d.x)))>1.25;
  if(d.dazed>0||(behind||blind(d))&&d.st!='chase')bonk(d);else if(d.st!='chase'){d.see=Math.max(d.see,.9);d.act=null;d.ang=Math.atan2(P.y-d.y,P.x-d.x);G.zs.push({x:d.x,y:d.y-31,t:0,s:'Whoa!'})}};
@@ -1615,7 +1616,7 @@ const bearFate=f=>{G.bearFate=f;store('pie-boss-bear',f);clear();show(true);G.mo
   :[[0,"Sorry, big fellow. Sweet dreams.",'',()=>{sfx.bonk();b.st='stun'}],[10,"Zzz... honey... zzz..."],[1,"Good. He'll sleep till spring."]];
  say(lines,()=>say([[1,"That's the kitchens done, Bramble. Ottercon says the Great Whisk is close. Very close. Rest a moment, dear."]],finishBear),true)};
 const finishBear=()=>l2Card('3-4','Level 3 complete','pie-best-bear',[['Grumble',G.bearFate=='spare'?'Spared':'Bonked']],
- G.caught==0?'Your codename is Honey Badger. He never got close.':G.caught<3?'Your codename is Teddy. A hug or two, nothing serious.':'Your codename is Bear Snack. Delicious, apparently.',['Next: The Great Whisk',()=>go(nth('4-1'))],['Face Grumble again',()=>bear(false)]);
+ G.caught==0?'Your codename is Honey Badger. He never got close.':G.caught<3?'Your codename is Teddy. A hug or two, nothing serious.':'Your codename is Bear Snack. Delicious, apparently.',['Next: The ovens',()=>go(nth('4-1'))],['Face Grumble again',()=>bear(false)]);
 /* drawing the larder and the great larder */
 const buildL3B=(L,kind)=>{const w=mk(W*T,L.HH*T),g=w.getContext('2d'),R=(c,x,y,ww,h)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(ww),Math.round(h))},A=(x,y)=>L.M[y]?.[x]||'#';seed=kind=='bear'?151:161;
  for(let y=0;y<L.H;y++)for(let x=0;x<W;x++){const c=A(x,y),X=x*T,Y=y*T;
@@ -1634,18 +1635,275 @@ const buildL3B=(L,kind)=>{const w=mk(W*T,L.HH*T),g=w.getContext('2d'),R=(c,x,y,w
   h.globalCompositeOperation='source-over';for(const[x,y,r,a=1,col='#ffd08a']of L.LIGHTS)for(let i=0;i<4;i++){h.globalAlpha=.07*a;h.fillStyle=col;h.beginPath();h.arc(x*T,y*T,Math.max(4,r-i*13+f),0,7);h.fill()}return c})};
 
 
+/* ---------- level 4, stages 1 and 2: the ovens and the assembly hall ---------- */
+/* Level 4 climbs out of the kitchens towards the Great Whisk. 4-1 the ovens: iron grates in the floor heat up in turn, and the metal doors on the east side
+   clank unless Bramble wears the oven mitt (lore item 6). 4-2 the assembly hall: conveyor belts carry Bramble along, and dough presses slam down on them.
+   At the hangar door Velvet is waiting with a net: 4-3 is the questioning, and 4-4 is the Great Whisk itself. */
+const L4={"oven": ["#########DD#########", "#..................#", "#..................#", "#..................#", "###.#####..#####.###", "#O...O#......#.....#", "#rrrrr#......#.....#", "#O...O#.O..O.#.....#", "#.....#rrrrrr#.....#", "#OrrrO#......#.....#", "#.....#......#.....#", "#O...O.......#.....#", "#rrrrr#.O..O.###H###", "#O...O#rrrrrr#.....#", "#.....#......#.....#", "#OrrrO#......#.....#", "#.....#......#.....#", "#O...O#.O..O.#.....#", "#rrrrr#rrrrrr#.....#", "#O...O#......###H###", "#.....#......#.....#", "#OrrrO#.O..O.#....T#", "#.....#rrrrrr#.....#", "#O...O#......#.....#", "#rrrrr#......#....L#", "###.#####..#####.###", "#..................#", "#..................#", "#..................#", "#########UU#########"],
+ "works": ["#########DD#########", "#..................#", "#..................#", "#..................#", "###.#####..#####.###", "#.....#..^^..#.....#", "#>>>>>#M.^^.M#k.v..#", "#.....#..^^..#..v.k#", "#.....#..^^..#..v..#", "#.....#M.^^..#k.v..#", "#<<<<<#..^^..#..v..#", "#.....#..^^.M#..v.k#", "#.....#..^^..#..v..#", "#.....#M.^^..#k.v..#", "#>>>>>#..^^..#..v..#", "#.....#..^^.M#..v.k#", "#.....#..^^..#..v..#", "#.....#M.^^..#k.v..#", "#<<<<<#..^^..#..v..#", "#.....#..^^.M#..v.k#", "#.....#..^^..#..v..#", "#.....#M.^^..#k.v..#", "#>>>>>#..^^..#..v..#", "#.....#..^^.M#..v.k#", "#.....#..^^..#..v..#", "###.#####..#####.###", "#..................#", "#..................#", "#..................#", "#########UU#########"],
+ "chamber": ["####################", "#####..........#####", "#####..........#####", "#####...R..R...#####", "#####..........#####", "#####..........#####", "#####..........#####", "#####..........#####", "#####..........#####", "#####..........#####", "#####..........#####", "#####..........#####", "#####..........#####", "####################"],
+ "hold": ["####################", "####################", "#####....I......####", "#####....I......####", "#####....I......####", "#####....I......####", "#####....I......####", "#####....I......####", "#####....I......####", "#####....I......####", "#####....I......####", "#####....I......####", "####################", "####################"],
+ "whisk": ["####################", "#..................#", "#.k..............k.#", "#..................#", "#....B........B....#", "#..................#", "#..................#", "#.k..............k.#", "#..................#", "#........kk........#", "#..................#", "#..................#", "#.B..............B.#", "#..................#", "#..................#", "#........kk........#", "#..................#", "#.k..............k.#", "#..................#", "#....B........B....#", "#..................#", "#.k..............k.#", "#..................#", "#########UU#########"]};
+const MITT=spr(["..kkk...",".krrrk..","krrrrrkk","krwrrrrk","krrrrrrk","krrrrrk.",".kwwwk..",".kwwwk..",".kkkkk.."],{r:'#c8463c',w:'#f3ead2'});
+const KASUMI=spr(["..kkkk..",".kssssk.","kssbbssk","ksbssbsk","kssssssk",".kssssk.","..kssk..","...kk..."],{s:'#9fd8e8',b:'#e6f6fb'});
+Object.assign(sfx,{thump(){tone(70,.25,'sine',.12,0,40);tone(220,.06,'square',.03)},stomp(){tone(60,.3,'sine',.1,0,35);tone(140,.1,'triangle',.03,0,60)},steam(){for(let i=0;i<5;i++)tone(2600+Math.random()*1800,.12,'sawtooth',.006,i*.05)},
+ tickle(){tone(900+Math.random()*500,.05,'sine',.02,0,1300)},ha(){tone(420+Math.random()*120,.08,'square',.025,0,300)},shimmer(){for(let i=0;i<6;i++)tone(1400+i*260,.18,'sine',.012,i*.04,1600+i*260)},launch(){tone(200,.8,'sawtooth',.03,0,1400)}});
+/* shared ticking for level 4: everything level 2 had, plus the pot-style stun and the Kasumi cloak */
+const l4Tick=dt=>{l2Tick(dt);G.pdaze=Math.max(0,(G.pdaze||0)-dt);if(G.cloak>0){G.cloak-=dt;if(G.cloak<=0){G.cloak=0;G.cloakCd=12;sfx.shimmer();G.zs.push({x:P.x,y:P.y-20,t:0,s:'Visible!'})}}else G.cloakCd=Math.max(0,(G.cloakCd||0)-dt)};
+/* the Kasumi cloak: six seconds unseen, then twelve to charge. Guards can still hear Bramble, and smell him. */
+const useCloak=()=>{if(G.mode!='play')return;if(G.cloak>0){G.cloak=0;G.cloakCd=8;sfx.shimmer();return}if(G.cloakCd>0)return;G.cloak=6;sfx.shimmer();G.zs.push({x:P.x,y:P.y-20,t:0,s:'Shimmer...'})};
+const frogAt=(k,n,pos)=>{if(!G[k]&&Math.hypot(P.x-pos[0],P.y-pos[1])<12){G[k]=true;store('pie-frog-'+n,'1');sfx.croak();G.zs.push({x:pos[0],y:pos[1]-8,t:0,s:'ribbit!'})}};
+const drawFrog=(k,pos)=>{if(!G[k])v.drawImage(FROG,pos[0]-5,pos[1]-9-(!still&&Math.sin(G.t*2.3)>.92?2:0))};
+const lore6=done=>{G.zs.push({x:P.x,y:P.y-18,t:0,s:'Oven mitt!'});const tell=()=>say([[0,"Nana, an oven mitt in the locker. There's a recipe card tucked in the thumb."],[1,"Put it on, dear. With that, you can turn the metal door handles without a sound. And grab hot things, if it comes to that."]],done);
+ if(store('pie-lore-6')=='1'){tell();return}store('pie-lore-6','1');loreCard(6,'<i>Lore item 6: a recipe card, tucked in the thumb of an oven mitt</i>Hot cross buns. Always wear the mitt, never your bare paws, however brave you feel. One of you always forgets. The other always reminds. Love, Mum.',
+  (g,R)=>{g.drawImage(MITT,48,64,24,27);for(const[x,y]of[[84,70],[100,78]]){R('#3a2a20',x,y,12,10);R('#c98a4b',x+1,y+1,10,8);R('#f3ead2',x+5,y+2,2,6);R('#f3ead2',x+3,y+4,6,2)}},tell)};
+/* ---- 4-1 the ovens ---- */
+const FROG13=[1*T+8,14*T+10],MITTPOS=[17*T+8,23*T+8];
+/* each band of grates heats in turn; the west lane's grates cycle faster */
+const heatAt=(x,y)=>{const w=x<6,cyc=w?4.5:6,on=w?2:2.2,p=(G.time+y*(w?.55:.8))%cyc;return p<on?2:p>cyc-.9?1:0};
+const OVEN={id:'oven',M:L4.oven,SN:30,H:30,HH:30,SOL:'#OTLDU',OPQ:'#OLDU',bg:'#140a08',knock:true,tools:true,pin:true,apples:false,soft:'',
+ LIGHTS:[[9.5,2,50],[1.5,7,30,1,'#ff9a50'],[5.5,13,30,1,'#ff9a50'],[1.5,19,30,1,'#ff9a50'],[5.5,23,30,1,'#ff9a50'],[8.5,7,34,1,'#ff9a50'],[11.5,12,34,1,'#ff9a50'],[8.5,17,34,1,'#ff9a50'],[11.5,21,34,1,'#ff9a50'],[16,8,34,.8],[16,16,34,.8],[16,22,34,.8],[9.5,27,46]],
+ routes:[[[3,7],[3,22]],[[7,10],[12,10]],[[12,16],[7,16]],[[14,16],[18,16]],[[14,8],[18,8]],[[4,2],[15,2]]],speeds:[15,16,16,13,13,13],homes:[],sets:[4,5,6,7,4,5],start:[10*T,28*T+8],warm:[],dump:-1,
+ build:L=>buildL4(L,'oven'),goal:()=>'Find the door to the assembly hall at the top',
+ reset(){Object.assign(G,{graceT:4,clouds:[],flour:G.flourGot?2:0,icing:0,knockCd:0,swing:0,pinCd:0,apl:[],burnCd:0,lastT:''});toolLab()},
+ status:()=>{const[x,y]=tile(P);return at(x,y)=='r'?(heatAt(x,y)==2?'Hot grate!':heatAt(x,y)==1?'Grate warming up':null):null},
+ caughtLine:()=>[[1,"They sat you by the ovens to warm up, didn't they?"],[0,"With a hot cross bun. I didn't eat it."],[1,"Watch the grates, dear. They glow before they burn."]],
+ tick(dt){l4Tick(dt);G.burnCd=Math.max(0,G.burnCd-dt);frogAt('frog13',13,FROG13);
+  if(!G.mittGot&&Math.hypot(P.x-MITTPOS[0],P.y-MITTPOS[1])<16){G.mittGot=1;sfx.pie();lore6(()=>{});return}
+  const[x,y]=tile(P),c=at(x,y);
+  /* a glowing grate stings: Bramble yelps, and the guards hear it */
+  if(c=='r'&&heatAt(x,y)==2&&G.burnCd<=0){G.burnCd=1.2;sfx.yelp();G.zs.push({x:P.x,y:P.y-20,t:0,s:'OW! HOT!'});hear(P.x,P.y,110)}
+  /* metal doors: the handle clanks, unless Bramble wears the oven mitt */
+  if(c=='H'&&G.lastT!='H'){if(G.mittGot)G.zs.push({x:P.x,y:P.y-20,t:0,s:'click',m:1});else{sfx.clang();G.zs.push({x:P.x,y:P.y-20,t:0,s:'CLANK!'});hear(P.x,P.y,100)}}G.lastT=c;
+  if(P.y<2*T&&P.x>9*T&&P.x<11*T&&!G.alert)finishOven()},
+ under(){for(let y=5;y<25;y++)for(let x=1;x<19;x++)if(at(x,y)=='r'){const h=heatAt(x,y);if(!h)continue;v.globalAlpha=h==2?.55+(still?0:Math.sin(G.t*9)*.1):.25;v.fillStyle=h==2?'#ff5a20':'#c83a20';v.fillRect(x*T+1,y*T+2,14,12);v.globalAlpha=1}
+  drawFrog('frog13',FROG13);if(!G.mittGot)v.drawImage(MITT,MITTPOS[0]-4,MITTPOS[1]-10)},
+ over(ox,oy){l2Over(ox,oy,'THE OVENS','The Frostmill, 05:31')},
+ radarMark(ra,p,q){if((G.t*3|0)%2){ra.fillStyle='#a9b4ff';ra.fillRect(p(9*T)|0,q(0)|0,12,6)}}};
+const OVEN_IN=[[1,"You're out of the kitchens, dear. These are the big bread ovens. They never go cold."],[6,"Bramble! The grates in the floor heat up one band at a time. They glow dull red first. Don't be standing on one when it goes bright."],
+ [6,"And the east side has metal doors. Their handles clank like anything."],[0,"Hot floors, loud doors. Got it."]];
+const oven=(first=true)=>{Object.assign(G,{mittGot:0});l2Start(OVEN,first,'frog13',OVEN_IN,'Grates glow red before they burn. Metal doors clank unless you find a way to turn them quietly.')};
+const finishOven=()=>l2Card('4-1','The ovens','pie-best-oven',[['Oven mitt',G.mittGot?'Found':'Not found'],['Frogs',G.frog13?'1 of 1':'0 of 1']],
+ G.seen==0?'Your codename is Cool Customer. Not even warm.':G.caught==0?'Your codename is Toasty. A little singed, never caught.':'Your codename is Well Done. Crispy round the edges.',['Next: The assembly hall',()=>go(nth('4-2'))],['Sneak in again',()=>oven(false)]);
+/* ---- 4-2 the assembly hall ---- */
+const FROG14=[1*T+8,20*T+10],BELT={'^':[0,-1],'v':[0,1],'>':[1,0],'<':[-1,0]};
+/* dough presses: [first tile, last tile, row, phase]. Each slams for 0.6 s every 3.6 s, with a shadow 0.7 s before */
+const PRESS=[[9,10,8,0],[9,10,15,1.2],[9,10,21,2.4],[1,5,10,.6],[1,5,14,1.4],[1,5,18,2],[1,5,22,2.8]],pressAt=p=>{const k=(G.time+p[3])%3.6;return k>=3?2:k>=2.3?1:0};
+const WORKS={id:'works',M:L4.works,SN:30,H:30,HH:30,SOL:'#MDU',OPQ:'#MDU',bg:'#0e1012',knock:true,tools:true,pin:true,apples:false,soft:'',
+ LIGHTS:[[9.5,2,50],[3,8,36,.8],[3,16,36,.8],[3,22,36,.8],[9.5,9,40],[9.5,15,40],[9.5,21,40],[16,9,36,.8],[16,18,36,.8],[9.5,27,46]],
+ routes:[[[1,13],[5,13]],[[7,12],[12,12]],[[12,18],[7,18]],[[14,12],[18,12]],[[14,20],[18,20]],[[5,2],[14,2]],[[7,5],[12,5]],[[3,6],[3,21]],[[5,20],[1,20]]],speeds:[14,16,16,13,13,13,11,12,15],homes:[],sets:[4,5,6,7,4,5,6,7,4],start:[10*T,28*T+8],warm:[],dump:-1,
+ build:L=>buildL4(L,'works'),goal:()=>'Find the hangar door at the top',
+ reset(){Object.assign(G,{graceT:4,clouds:[],flour:G.flourGot?2:0,icing:0,knockCd:0,swing:0,pinCd:0,apl:[],pdaze:0,pst:PRESS.map(()=>0),velAt:null,net:0});toolLab()},
+ status:()=>G.pdaze>0?'Squashed flat!':BELT[at(...tile(P))]?'On the belt':null,
+ caughtLine:()=>[[1,"They put you on the belt and sent you back to the start, didn't they?"],[0,"Gift-wrapped. With a bow."],[1,"Ride the belts, dear, but mind the presses."]],
+ tick(dt){l4Tick(dt);frogAt('frog14',14,FROG14);if(G.scene)return;
+  /* belts carry Bramble along */
+  const b=BELT[at(...tile(P))];if(b&&!G.rocket){const s=(b[1]?20:22)*dt,a=b[0]*s,c=b[1]*s;if(a&&free(P.x+a,P.y))P.x+=a;if(c&&free(P.x,P.y+c))P.y+=c}
+  /* presses: under one when it slams and Bramble is squashed for a moment, with a thump the guards hear */
+  PRESS.forEach((p,i)=>{const s=pressAt(p);if(s==2&&G.pst[i]!=2){if(Math.hypot(P.x-(p[0]+p[1]+1)*T/2,P.y-(p[2]+.5)*T)<60&&!still)sfx.thump();const[x,y]=tile(P);if(x>=p[0]&&x<=p[1]&&y==p[2]){G.pdaze=1.4;G.zs.push({x:P.x,y:P.y-20,t:0,s:'THUMP!'});hear(P.x,P.y,90)}}G.pst[i]=s});
+  if(P.y<2*T&&P.x>9*T&&P.x<11*T&&!G.alert)netDrop()},
+ under(){const o=still?0:G.t*20%4;for(let y=5;y<25;y++)for(let x=1;x<19;x++){const d=BELT[at(x,y)];if(!d)continue;v.fillStyle='#5a6068';for(let i=0;i<4;i++){const k=(i*4+o*(d[0]+d[1]))%16,kk=(k+16)%16;if(d[1])v.fillRect(x*T+2,y*T+kk|0,12,1);else v.fillRect(x*T+kk|0,y*T+2,1,12)}}
+  drawFrog('frog14',FROG14)},
+ over(ox,oy){for(const p of PRESS){const s=pressAt(p),X=p[0]*T,Y=p[2]*T,w=(p[1]-p[0]+1)*T,lift=s==2?0:s==1?6:12;
+   if(s){v.globalAlpha=s==2?.5:.3;v.fillStyle='#000';v.fillRect(X+1,Y+2,w-2,13);v.globalAlpha=1}
+   v.fillStyle='#18211f';v.fillRect(X,Y-10-lift,w,14);v.fillStyle='#8f9aa1';v.fillRect(X+1,Y-9-lift,w-2,12);v.fillStyle='#c9d3d8';v.fillRect(X+1,Y-9-lift,w-2,2);v.fillStyle='#e0b040';for(let i=2;i<w-2;i+=6)v.fillRect(X+i,Y-1-lift,3,2);v.fillStyle='#3a4148';v.fillRect(X+w/2-1,Y-24-lift,2,14)}
+  if(G.velAt)drawCat(G.velAt[0],G.velAt[1],Math.PI/2);
+  if(G.net){v.strokeStyle='#c9b48f';v.lineWidth=1;for(let i=-3;i<=3;i++){v.beginPath();v.moveTo(P.x+i*4,P.y-22);v.lineTo(P.x+i*3,P.y+2);v.stroke();v.beginPath();v.moveTo(P.x-12,P.y-18+i*3+9);v.lineTo(P.x+12,P.y-18+i*3+9);v.stroke()}}
+  l2Over(ox,oy,'THE ASSEMBLY HALL','The Frostmill, 05:54')},
+ radarMark(ra,p,q){if((G.t*3|0)%2){ra.fillStyle='#a9b4ff';ra.fillRect(p(9*T)|0,q(0)|0,12,6)}}};
+const WORKS_IN=[[6,"The assembly hall. This is where they built the... um. Where they build things. Ovens. Normal, regular ovens."],[6,"The belts carry you if you stand on them. The middle one runs up, the east one runs down, the west ones run sideways."],
+ [6,"Watch the dough presses. Their shadow shows a moment before they slam. You'll be fine. Probably. Just flat."],[0,"Flat is not fine, Ottercon."]];
+const works=(first=true)=>l2Start(WORKS,first,'frog14',WORKS_IN,'Belts carry you. A press\'s shadow shows just before it slams.');
+/* at the hangar door, Velvet is waiting: she knew he'd come this way */
+const netDrop=()=>{G.scene=1;G.mode='scene';keys.clear();drop();const fate=store('pie-boss-cat');G.cutF=[10*T,P.y];
+ say([[0,"The hangar door. Almost there..."],[7,"Almost.",'',()=>{G.velAt=[10*T,1*T+10];sfx.meow()}],[0,"Velvet?!"],
+  [7,fate=='spare'?"Hello, Bramble. You let me go, so I owed you a warning. Here it is: I remember every doorway you like. I knew you'd come through this one.":"Hello, Bramble. I still have a lump from the granary. And I remember every doorway you like. I knew you'd come through this one."],
+  [7,"Nets, boys.",'',()=>{G.net=1;sfx.thump()}],[0,"Oh, crumbs."]],()=>finishWorks(),true)};
+const finishWorks=()=>l2Card('4-2','The assembly hall','pie-best-works',[['Frogs',G.frog14?'1 of 1':'0 of 1']],
+ G.seen==0?'Your codename is Smooth Operator. Right up until the net.':G.caught==0?'Your codename is Flatbread. Squashed once or twice.':'Your codename is Production Line. Round and round you went.',['Next: Captured',()=>go(nth('4-3'))],['Sneak in again',()=>works(false)]);
+/* Velvet, drawn as in the granary */
+const drawCat=(x,y,ang)=>{const X=Math.round(x),Y=Math.round(y),back=Math.sin(ang)<-.3,side=Math.abs(Math.cos(ang))>.75,tw=still?0:Math.sin(G.t*3)*3;
+ v.strokeStyle='#18211f';v.lineWidth=3;v.beginPath();v.moveTo(X,Y-3);v.quadraticCurveTo(X+(Math.cos(ang)>0?-10:10),Y-6,X+(Math.cos(ang)>0?-9:9)+tw,Y-16);v.stroke();v.strokeStyle='#7d8790';v.lineWidth=1.6;v.stroke();
+ v.fillStyle='#00000040';v.fillRect(X-6,Y-1,12,3);const im=back?CATB:CATS;if(side&&Math.cos(ang)<0){v.save();v.translate(X,0);v.scale(-1,1);v.drawImage(im,-6,Y-16);v.restore()}else v.drawImage(im,X-6,Y-16);v.fillStyle='#6b4ab0';v.fillRect(X-4,Y-8,8,1)};
+/* ---------- level 4, stage 3: captured ---------- */
+/* Velvet questions Bramble with a feather duster. Tap fast to hold out through three rounds; if the laughter fills up, he talks (pie-talked).
+   Then the crew lock him in a holding cell, and Ottercon walks in wearing an invisibility cloak, with a second one for Bramble. */
+const CHAMBER={id:'chamber',M:L4.chamber,SN:14,H:14,HH:14,SOL:'#R',OPQ:'#R',bg:'#0c0a0e',knock:false,tools:false,pin:false,apples:false,soft:'',
+ LIGHTS:[[10,7,56,1,'#ffe0a0'],[8.5,3,20,.6],[11.5,3,20,.6]],routes:[],homes:[],sets:[],start:[10*T,7*T+8],warm:[],dump:-1,
+ build:L=>buildL4(L,'chamber'),goal:()=>'Hold out',reset(){Object.assign(G,{clouds:[],apl:[],swing:0,pinCd:0,knockCd:0})},status:()=>G.tkl?.on?'Being tickled!':null,caughtLine:()=>[],
+ tick(dt){l4Tick(dt);P.x=10*T;P.y=7*T+8;P.ang=Math.PI/2;P.dir='d';P.mv=0;const k=G.tkl;if(!k||!k.on)return;
+  k.t+=dt;k.laugh+=k.rate*dt*(1+.35*Math.sin(k.t*5));if(!still&&Math.random()<dt*6)sfx.tickle();
+  if(k.laugh>.45&&Math.random()<dt*k.laugh*6){sfx.ha();G.zs.push({x:P.x+(Math.random()*16-8),y:P.y-22,t:0,s:k.laugh>.8?'HA HA HA!':'ha!'})}
+  if(k.laugh>=1){k.on=0;tkEnd(true);return}if(k.t>=k.dur){k.on=0;tkEnd(false)}},
+ under(){v.fillStyle='#18211f';v.fillRect(P.x-7,P.y-12,14,14);v.fillStyle='#6a4a30';v.fillRect(P.x-6,P.y-11,12,12);v.fillStyle='#4a3020';v.fillRect(P.x-6,P.y-4,12,2)},
+ over(ox,oy){const X=Math.round(P.x),Y=Math.round(P.y);v.fillStyle='#c9a46a';v.fillRect(X-6,Y-9,12,1);v.fillRect(X-6,Y-5,12,1);
+  if(G.velIn)drawCat(13*T,7*T+8,Math.PI);const k=G.tkl;
+  if(k&&k.on){/* the feather duster */const a=still?0:Math.sin(G.t*22)*3;v.fillStyle='#5a3d24';v.fillRect(X+8,Y-8+a|0,8,1);for(let i=0;i<4;i++)blob(v,X+7-i,Y-9+a+(i%2?2:-2),2.2,i%2?'#e2654a':'#f0b660');
+   v.font='700 10px "Pixelify Sans",monospace';const W0=120,L=Math.round(ox+vw/2-W0/2),Tt=Math.round(oy+34);v.fillStyle='#101b17e0';v.fillRect(L-6,Tt-16,W0+12,40);
+   v.fillStyle='#dfeadb';v.fillText(`Round ${k.r+1} of 3: TAP FAST!`,L,Tt-4);v.fillStyle='#18211f';v.fillRect(L,Tt,W0,8);v.fillStyle=k.laugh>.75?'#e2654a':'#f0b660';v.fillRect(L+1,Tt+1,Math.round((W0-2)*Math.min(1,k.laugh)),6);
+   v.fillStyle='#a9d0b0';v.fillRect(L,Tt+11,Math.round(W0*(1-k.t/k.dur)),3)}
+  banner(ox,oy,'THE QUESTION ROOM','The Frostmill, 06:12')},radarMark(){}};
+const HOLD={id:'hold',M:L4.hold,SN:14,H:14,HH:14,SOL:'#I',OPQ:'#',bg:'#0c0a0e',knock:false,tools:false,pin:false,apples:false,soft:'',
+ LIGHTS:[[7,7,40,1,'#c8d0ff'],[12,5,30,.6]],routes:[],homes:[],sets:[],start:[7*T,7*T+8],warm:[],dump:-1,
+ build:L=>buildL4(L,'hold'),goal:()=>'Wait',reset(){Object.assign(G,{clouds:[],apl:[],swing:0,pinCd:0,knockCd:0})},status:()=>null,caughtLine:()=>[],
+ tick(dt){l4Tick(dt);P.mv=0},under(){},
+ over(ox,oy,dt){const o=G.ott;if(o){o.a+=Math.max(-dt*1.2,Math.min(dt*.9,o.to-o.a));const a=Math.max(.06,o.a);v.globalAlpha=a;v.drawImage(OTTER,Math.round(o.x-6),Math.round(o.y-16));v.globalAlpha=1;if(a<.9&&!still){v.fillStyle='#e6f6fb';for(let i=0;i<4;i++)v.fillRect(o.x-6+Math.random()*12|0,o.y-16+Math.random()*16|0,1,2)}}
+  if(G.cloakShow&&!still){v.globalAlpha=.25+Math.sin(G.t*6)*.1;blob(v,P.x,P.y-8,10,'#9fd8e8');v.globalAlpha=1}banner(ox,oy,'HOLDING CELL','The Frostmill, 06:40')},radarMark(){}};
+const TK_Q=[["Question one. Who sent you?","Hah... ha... the Woodland Council. Everyone knows that.","The Council. Twelve old animals who haven't missed a banquet in forty years. And who bakes for those banquets, fox? Have you ever asked?"],
+ ["Question two. Who's on the other end of that radio?","Nobody! A... a kind old lady. She knits.","Funny. We knew you were coming days before you set paw in the snow. Somebody sent us a very polite note. Never mind who."],
+ ["Last one. Why are you really here, Bramble?","To stop the glaze. To keep the forest safe.","Safe. That's what they all say. The Council says it, the mill says it, it's printed on every pie box. Nobody ever says safe for whom."]];
+const tkTap=()=>{const k=G.tkl;if(!k||!k.on)return;k.laugh=Math.max(0,k.laugh-.07);P.x+=Math.random()*2-1;if(!still&&Math.random()<.5)sfx.blip()};
+V.addEventListener('pointerdown',()=>{if(G.tkl?.on){tkTap();drop()}});
+addEventListener('keydown',e=>{if(G.tkl?.on&&G.mode=='play'){if(!e.repeat)tkTap();e.preventDefault();e.stopImmediatePropagation()}},true);
+const tkRound=i=>{say([[7,TK_Q[i][0]]],()=>{show(false);$('hint').hidden=true;G.tkl={on:1,r:i,t:0,dur:8,laugh:0,rate:[.32,.4,.46][i]}},true)};
+const tkEnd=talked=>{const i=G.tkl.r;G.tkl=null;if(talked){G.talked=1;store('pie-talked','1');
+  say([[0,"HA HA HA! Okay! Okay! Nana Hedge! She's on the radio! She tells me where to go!"],[7,"Nana Hedge. A sweet old hedgehog on the radio, sending a retired spy up a mountain in the snow. That's a very generous grandmother, Bramble."]],tkAfter,true);return}
+ say([[0,TK_Q[i][1]],[7,TK_Q[i][2]]],()=>{if(i<2)tkRound(i+1);else{G.talked=0;store('pie-talked','0');tkAfter()}},true)};
+const tkAfter=()=>say([[7,G.talked?"Meringue says we're the ones pulling the strings now. That this time we're holding the rolling pin. I just wonder sometimes whose kitchen we're standing in...":"You're tougher than you look, old fox. Meringue says we're the ones pulling the strings now. That this time we're holding the rolling pin. I just wonder sometimes whose kitchen we're standing in..."],
+ [7,"Forget it. Cats talk too much when they're tired."],[7,"That bandana. I've seen one just like it."],[0,"Where?"],[7,"Somewhere I shouldn't have. Boys! Take him to the holding cell."]],holdCell,true);
+const chamber=(first=true)=>{clear();useLevel(CHAMBER);Object.assign(G,{scene:0,bonks:0,nut:null,vel:null,orc:null,owl:null,bear:null,tkl:null,velIn:1,talked:0,pinGot:false});reset();
+ Object.assign(G,{time:0,caught:0,seen:0,told:0,rings:[],zs:[],mode:'play',hint:0,quick:false,banner:4});show(false);snap();const fate=store('pie-boss-cat');G.cutF=[11*T,7*T+8];
+ say([[0,"Ugh... my head. Where...?"],[7,fate=='spare'?"Morning, fox. You let me go in the granary, so I asked to be the one who talks to you. I remember everything, remember?":fate=='bonk'?"Morning, fox. I still have a lump from your rolling pin. I thought we'd talk about that.":"Morning, fox. We never did finish our game."],
+  [7,"This is a feather duster. I'm going to ask you three questions. And while you think about your answers..."],[0,"You wouldn't."],[7,"Whiskers to tail, Bramble."],
+  [1,"Bramble, dear, tap as fast as you can to hold it in. Don't let her make you laugh!"]],()=>tkRound(0),true)};
+const holdCell=()=>{useLevel(HOLD);reset();G.velIn=0;show(false);G.mode='play';G.ott={x:8.5*T,y:7*T+8,a:0,to:0};G.cutF=[7.5*T,7*T+8];
+ const B=store('pie-boss-cat');say([[0,"A holding cell. No rolling pin. No flour. Not even my basket."],[0,"Well, Bramble. You've been in worse. Probably."],
+  [6,"Psst. Bramble. Don't scream.",'',()=>{sfx.shimmer();G.ott.to=.25}],[0,"Ottercon? Where are you?"],[6,"Right next to you!",'',()=>{G.ott.to=1;sfx.shimmer()}],
+  [6,"It's a Kasumi cloak. Kasumi means mist. It bends the light around you, so nobody can see you. I made two!",'',()=>{G.cloakShow=1}],
+  [6,"Tap it in your item slot. It only lasts a few seconds, then it has to charge. And they can still hear you. And smell you, probably."],[0,"Ottercon, you're a marvel."],
+  [6,"I got your things back from the guard room, too. And the cell door... well, it wasn't locked. Somebody left it open."],[0,"...Somebody."],
+  [6,"The Great Whisk is through the hangar. I'll talk you through it on the radio. I know it... well. You'll see why.",'',()=>{G.ott.to=0;sfx.shimmer()}]],()=>{G.cloakShow=0;store('pie-cloak','1');finishCap()},true)};
+const finishCap=()=>l2Card('4-3','Captured','pie-best-cap',[['Under the feather',G.talked?'You talked':'You held out']],
+ G.talked?'Your codename is Giggles. Everybody cracks eventually.':'Your codename is Stone Face. Not a single giggle.',['Next: The Great Whisk',()=>go(nth('4-4'))],['Face Velvet again',()=>chamber(false)]);
+/* ---------- level 4, stage 4: the Great Whisk ---------- */
+/* The walking mixer patrols the hangar. Its lamp sees Bramble (unless he's under a crate, tucked in the basket, or cloaked) and it lobs a pie where he stands.
+   Ottercon talks Bramble through three weak spots: 1. bonk its knees while it kneels to vent steam (twice); 2. flour its lamp, then bonk it while blind;
+   3. when it stops in the middle to launch, the bowl on top opens: steer a cream can into it. Getting caught keeps the progress. */
+const WWP=[[5,6],[14,6],[14,17],[5,17]].map(([x,y])=>[x*T+8,y*T+8]),FBOX=[1*T+8,10*T+8],CBOX=[18*T+8,10*T+8],WMID=[10*T,12*T+8];
+const WHISKLV={id:'whisk',M:L4.whisk,SN:24,H:24,HH:24,SOL:'#BU',OPQ:'#BU',bg:'#0c1012',knock:false,tools:true,pin:true,apples:false,soft:'',cloak:true,
+ LIGHTS:[[5,4,40,.8],[14,4,40,.8],[5,19,40,.8],[14,19,40,.8],[10,12,56],[1.5,10,24,.8,'#ffe0a0'],[18.5,10,24,.8,'#ffe0a0']],routes:[],homes:[],sets:[],start:[10*T,22*T+8],warm:[],dump:-1,
+ build:L=>buildL4(L,'whisk'),
+ goal:()=>G.whPh==1?`Bonk its knees while it vents steam: ${G.whHits} of 2`:G.whPh==2?'Throw flour on its lamp, then bonk it':'Steer a cream can into its bowl when it stops to launch',
+ reset(){Object.assign(G,{graceT:4,clouds:[],flour:G.flourGot?3:0,cream:G.canGot?3:0,icing:0,knockCd:0,swing:0,pinCd:0,apl:[],rocket:null,splats:[],pies:[],cloak:0,cloakCd:0,pdaze:0,boxCd:0,
+   wh:{x:WWP[0][0],y:WWP[0][1],ang:0,st:'walk',wp:1,see:0,t:0,vent:9,chg:8,fire:1,step:0,fs:0}});toolLab()},
+ status:()=>{const w=G.wh;return G.rocket?'Steering the cream':G.cloak>0?'Cloaked '+Math.ceil(G.cloak):!w?null:w.st=='vent'?'It\'s venting! Bonk its knees!':w.st=='blind'?'It\'s blind! Bonk it!':w.st=='charge'?'The bowl is open!':w.see>.3?'The lamp sees you!':G.cloakCd>0?'Cloak charging':null},
+ caughtLine:()=>[[6,"Splat! Bramble, keep moving when its lamp is on you. It aims where you're standing."],[0,"Cream in my ears. Wonderful."]],
+ tick(dt){l4Tick(dt);whisk(dt)},
+ under(){for(const q of G.splats)if(!q.trail){v.globalAlpha=Math.min(1,(30-q.t)/4);blob(v,q.x,q.y,6,'#e6dfcc');blob(v,q.x-2,q.y-1,3,'#fffaf0');v.globalAlpha=1}
+  for(const q of G.splats)if(q.trail){v.globalAlpha=1-q.t/1.2;v.fillStyle='#fffaf0';v.fillRect(q.x|0,q.y|0,2,2);v.globalAlpha=1}
+  for(const o of G.pies){const k=o.t/o.T;v.globalAlpha=.25+k*.4;v.fillStyle='#000';v.beginPath();v.ellipse(o.x,o.y,4+k*6,2+k*3,0,0,7);v.fill();v.globalAlpha=1}
+  if(G.boxCd<=0||G.flour<3){v.fillStyle='#18211f';v.fillRect(FBOX[0]-7,FBOX[1]-9,14,12);v.fillStyle='#8a6238';v.fillRect(FBOX[0]-6,FBOX[1]-8,12,10);v.drawImage(SACK,FBOX[0]-6,FBOX[1]-14,12,10)}
+  v.fillStyle='#18211f';v.fillRect(CBOX[0]-7,CBOX[1]-14,14,18);v.fillStyle='#5a3d24';v.fillRect(CBOX[0]-6,CBOX[1]-13,12,16);for(let i=0;i<3;i++)v.drawImage(CAN,CBOX[0]-5+i*4,CBOX[1]-12)},
+ over(ox,oy){const w=G.wh;if(w&&G.scene!=2)drawWhisk(w);
+  for(const o of G.pies){const k=o.t/o.T,x=o.x0+(o.x-o.x0)*k,y=o.y0+(o.y-o.y0)*k-Math.sin(k*Math.PI)*40;v.drawImage(PIE,Math.round(x-6),Math.round(y-4),12,8)}
+  const R=G.rocket;if(R){v.save();v.translate(R.x,R.y);v.rotate(R.a+Math.PI/2);v.drawImage(CAN,-2,-4);v.restore()}
+  l2Over(ox,oy,'THE HANGAR','The Frostmill, 07:05')},
+ radarMark(ra,p,q){const w=G.wh;if(!w)return;if(eyeOn(w)){ra.fillStyle=w.see>.3?'#e2654acc':'#f0b66088';const e=eyeAng(w);ra.beginPath();ra.moveTo(p(w.x),q(w.y));for(let i=0;i<=8;i++){const b=e-.45+.9*i/8;ra.lineTo(p(w.x+Math.cos(b)*115),q(w.y+Math.sin(b)*115))}ra.fill()}
+  ra.fillStyle='#e2654a';ra.fillRect(p(w.x)-4|0,q(w.y)-4|0,8,8)}};
+const eyeOn=w=>['walk','go','charge','stun'].includes(w.st),eyeAng=w=>w.st=='charge'?G.t*1.3:w.ang+Math.sin(G.t*1.3)*.5;
+const whSay=s=>{const w=G.wh;if((w.say||0)>0)return;w.say=2.5;G.zs.push({x:w.x,y:w.y-52,t:0,s})};
+const whisk=dt=>{const w=G.wh;if(!w||G.mode!='play'||G.scene)return;w.fire=Math.max(0,w.fire-dt);w.say=Math.max(0,(w.say||0)-dt);G.boxCd=Math.max(0,G.boxCd-dt);
+ /* the flour crate and the cream shelf */
+ if(G.boxCd<=0&&G.flour<3&&Math.hypot(P.x-FBOX[0],P.y-FBOX[1])<18){G.boxCd=4;G.flourGot=true;G.flour=3;G.weq='flour';sfx.pie();toolLab();G.zs.push({x:P.x,y:P.y-18,t:0,s:'Flour!'})}
+ if(G.cream<3&&!G.rocket&&Math.hypot(P.x-CBOX[0],P.y-CBOX[1])<18){G.canGot=true;G.cream=3;G.weq='cream';sfx.pie();toolLab();G.zs.push({x:P.x,y:P.y-18,t:0,s:'Whipped cream!'})}
+ const mv=(tx,ty,s)=>{const dx=tx-w.x,dy=ty-w.y,l=Math.hypot(dx,dy),m=s*dt;w.ang+=adiff(Math.atan2(dy,dx),w.ang)*Math.min(1,dt*3);if(l<=m){w.x=tx;w.y=ty;return true}w.x+=dx/l*m;w.y+=dy/l*m;w.step+=m;const f=w.step/22|0;if(f!=w.fs){w.fs=f;if(Math.hypot(P.x-w.x,P.y-w.y)<170&&!still||Math.hypot(P.x-w.x,P.y-w.y)<170)sfx.stomp()}return false};
+ /* flour on the lamp blinds it */
+ if(w.st!='blind'&&w.st!='down'&&G.clouds.some(c=>c.on&&!c.mist&&c.t<c.life-.6&&Math.hypot(c.x-w.x,c.y-(w.y-6))<c.r+12)){w.st='blind';w.t=G.whPh==2?6:3;G.zs.push({x:w.x,y:w.y-52,t:0,s:'LENS FLOURED!'});sfx.thunk();w.see=0}
+ if(w.st=='walk'){if(mv(...WWP[w.wp],22+G.whPh*3))w.wp=(w.wp+1)%4;
+  if(G.whPh==1){w.vent-=dt;if(w.vent<=0){w.st='vent';w.t=3.6;sfx.steam();whSay('*HISSSS*')}}
+  if(G.whPh==3){w.chg-=dt;if(w.chg<=0){w.st='go';whSay('LAUNCH SEQUENCE')}}}
+ else if(w.st=='vent'){w.t-=dt;if(!still&&Math.random()<dt*8)G.clouds.push({mist:1,on:1,x:w.x+(Math.random()*20-10),y:w.y-30,r:6,t:0,life:1.2});if(w.t<=0){w.st='walk';w.vent=12}}
+ else if(w.st=='blind'){w.t-=dt;w.ang+=dt*2.4;if(w.t<=0){w.st='walk';whSay('LENS CLEAR.')}}
+ else if(w.st=='stun'){w.t-=dt;if(w.t<=0)w.st='walk'}
+ else if(w.st=='go'){if(mv(...WMID,30)){w.st='charge';w.t=5.5;sfx.launch()}}
+ else if(w.st=='charge'){w.t-=dt;if(w.t<=0){w.st='walk';w.chg=11;sfx.launch();G.zs.push({x:w.x,y:w.y-60,t:0,s:'WHOOSH!'});if(!G.launchTold){G.launchTold=1;say([[6,"It launched one! Into the snowfield, I think. Phew. Next time it opens, Bramble, get a cream can into that bowl!"]])}}}
+ /* the lamp */
+ if(eyeOn(w)){const dx=P.x-w.x,dy=P.y-w.y,q=Math.hypot(dx,dy),hid=P.inBox||P.basket&&P.tuck>=1||G.cloak>0||G.graceT>0;
+  const sees=!hid&&q<115&&Math.abs(adiff(Math.atan2(dy,dx),eyeAng(w)))<.45&&sight(w.x,w.y-4,P.x,P.y-3);
+  if(sees){w.see+=dt*(q<50?3:1.8);G.hunt=true;G.calm=0}else w.see=Math.max(0,w.see-dt);
+  if(w.see>=1&&w.fire<=0){w.fire=1.7;w.see=.4;G.pies.push({x0:w.x,y0:w.y-34,x:P.x,y:P.y,t:0,T:1.15});sfx.whoosh();whSay(['TARGET.','PIE.','SERVING.'][Math.random()*3|0])}
+  if(q<12&&w.st=='walk'&&!P.inBox&&!(G.cloak>0)){whSay('SCOOPED.');caught(null);return}}
+ /* pies land where Bramble was standing */
+ for(const o of G.pies){o.t+=dt;if(o.t>=o.T&&!o.done){o.done=1;sfx.splat();G.splats.push({x:o.x,y:o.y,t:0});if(Math.hypot(P.x-o.x,P.y-o.y)<13&&!P.inBox){caught(null);G.pies=[];return}}}G.pies=G.pies.filter(o=>!o.done);
+ for(const q of G.splats)q.t+=dt;G.splats=G.splats.filter(q=>q.trail?q.t<1.2:q.t<30);
+ /* the cream can, steered as in the mill */
+ const R=G.rocket;if(R){R.t+=dt;const[sx,sy]=G.steer||[0,0];if(Math.hypot(sx,sy)>.25)R.a+=Math.max(-3.4*dt,Math.min(3.4*dt,adiff(Math.atan2(sy,sx),R.a)));
+  R.x+=Math.cos(R.a)*64*dt;R.y+=Math.sin(R.a)*64*dt;if(Math.random()<.7)G.splats.push({x:R.x-Math.cos(R.a)*5,y:R.y-Math.sin(R.a)*5,t:0,trail:1});
+  const pop=()=>{G.rocket=null;sfx.splat();G.splats.push({x:R.x,y:R.y,t:0});toolLab()};
+  if(w.st=='charge'&&Math.hypot(R.x-w.x,R.y-(w.y-30))<14){pop();whiskDown();return}
+  if(Math.hypot(R.x-w.x,R.y-(w.y-14))<15){pop();G.zs.push({x:w.x,y:w.y-52,t:0,s:w.st=='charge'?'Higher! The bowl!':'Splat. No effect.'})}
+  else if(op(R.x,R.y)||R.x<2||R.x>W*T-2||R.y<2||R.y>H*T-2||R.t>7)pop()}};
+const bonkWhisk=()=>{const w=G.wh;if(!w||Math.hypot(w.x-P.x,w.y-P.y)>28)return;
+ if(G.whPh==1&&w.st=='vent'){G.whHits++;goal();sfx.clang();sfx.bonk();G.zs.push({x:w.x,y:w.y-30,t:0,s:'CLANG!'});w.st='stun';w.t=1.2;w.vent=12;
+  if(G.whHits>=2){G.whPh=2;G.whHits=0;goal();say([[6,"Its knees are bent! It can't kneel to vent any more. Now the lamp, Bramble. Throw flour right on it. There's a flour crate on the west wall."],[6,"While it's blind, bonk it!"]])}else whSay('KNEE DAMAGE.');return}
+ if(G.whPh==2&&w.st=='blind'){G.whPh=3;goal();sfx.clang();sfx.bonk();G.zs.push({x:w.x,y:w.y-30,t:0,s:'CLANG!'});w.st='stun';w.t=1.5;w.chg=6;
+  say([[6,"The lamp's cracked! One more thing. When it stops in the middle to launch, the bowl on top opens. Cream cans on the east shelf. Steer one right into the bowl!"]]);return}
+ sfx.thunk();G.zs.push({x:w.x,y:w.y-30,t:0,s:'clonk'});if(eyeOn(w)){w.ang=Math.atan2(P.y-w.y,P.x-w.x);w.see=Math.max(w.see,.7)}};
+const drawWhisk=w=>{const X=Math.round(w.x),Y=Math.round(w.y),kn=w.st=='vent'||w.st=='down'?8:0,ph=Math.sin(w.step*.25),bob=w.st=='walk'?Math.abs(ph)*1.5:0,R=(c,x,y,ww,h)=>{v.fillStyle=c;v.fillRect(Math.round(x),Math.round(y),ww,h)};
+ v.fillStyle='#00000050';v.beginPath();v.ellipse(X,Y+1,18,4,0,0,7);v.fill();
+ for(const s of[-1,1]){const lift=w.st=='walk'?Math.max(0,ph*s)*3:0,fx=X+s*10,top=Y-16+kn-bob,kx=X+s*(14-kn/2),ky=Y-9+kn/2-bob;
+  v.strokeStyle='#18211f';v.lineWidth=5;v.beginPath();v.moveTo(X+s*6,top);v.lineTo(kx,ky);v.lineTo(fx,Y-lift);v.stroke();v.strokeStyle='#8f9aa1';v.lineWidth=3;v.stroke();
+  blob(v,kx,ky,3.2,'#18211f');blob(v,kx,ky,2.2,G.whPh==1&&w.st=='vent'?(G.t*6|0)%2?'#ff6a3a':'#ffb070':G.whPh>1?'#5a5248':'#c9d3d8');R('#18211f',fx-4,Y-lift-2,8,3);R('#56616b',fx-3,Y-lift-2,6,2)}
+ const by=Y-26+kn-bob;blob(v,X,by,14,'#18211f');blob(v,X,by,13,'#b8c2c8');blob(v,X,by+4,10,'#8f9aa1');R('#6f7a81',X-13,by-4,26,2);
+ if(w.st=='charge'){blob(v,X,by-6,9,'#18211f');blob(v,X,by-6,8,'#ffe08a');v.drawImage(PIE,X-6,by-10,12,8);R('#56616b',X+8,by-18,10,3)}else{blob(v,X,by-6,9,'#18211f');blob(v,X,by-6,8,'#6f7a81');R('#c9d3d8',X-1,by-15,2,4)}
+ /* the whisk arm, spinning */const sp2=still?0:Math.sin(G.t*24);v.strokeStyle='#18211f';v.lineWidth=1;for(let i=0;i<3;i++){v.beginPath();v.ellipse(X+18,by+6,1.5+Math.abs(sp2)*(2+i),6,0,0,7);v.strokeStyle=i?'#c9d3d8':'#18211f';v.stroke()}R('#56616b',X+12,by-2,6,2);
+ const e=eyeAng(w),ex=X+Math.cos(e)*9,ey=by+2+Math.sin(e)*4;blob(v,ex,ey,3.5,'#18211f');blob(v,ex,ey,2.6,w.st=='blind'?'#e6dfcc':!eyeOn(w)?'#3a4148':w.see>.3?'#ff8a6a':'#fff2c4');
+ if(G.whPh>2){v.fillStyle='#18211f';v.fillRect(ex-1|0,ey-2|0,1,4)}
+ if(w.st=='stun'&&!still)for(let i=0;i<3;i++){const a=G.t*4+i*2.1;R(i%2?'#ffe27a':'#fff8e4',X+Math.cos(a)*14-1,by-18+Math.sin(a)*3,2,2)}
+ if(w.st=='down'&&!still)for(let i=0;i<3;i++){const p=(G.t*.6+i/3)%1;v.globalAlpha=.5*(1-p);blob(v,X-4+i*4,by-12-p*20,3+p*4,'#8a9096');v.globalAlpha=1}};
+const whiskStage=(first=true)=>{clear();useLevel(WHISKLV);Object.assign(G,{whPh:G.whKeep?G.whPh:1,whHits:G.whKeep?G.whHits:0,flourGot:store('pie-lore-1')=='1',bagGot:false,canGot:false,cream:0,pinGot:true,weq:'pin',ieq:'cloak',scene:0,bonks:0,nut:null,vel:null,orc:null,owl:null,bear:null,launchTold:0});
+ if(!first&&!G.whKeep){G.whPh=1;G.whHits=0}G.whKeep=0;reset();
+ Object.assign(G,{time:0,caught:0,seen:0,told:0,rings:[],zs:[],mode:'play',hint:first?10:0,quick:false,banner:5.2});show(true);
+ $('hint').textContent='Bonk its knees while it vents steam. Keep moving when its lamp is on you. Your Kasumi cloak is in the item slot.';snap();
+ if(first){G.scene=1;G.cutF=[10*T,8*T];say([[0,"The hangar. And that... is a very big whisk. With legs."],[0,"It can throw a pie anywhere in the forest. Anywhere at all."]],()=>{G.scene=0;
+  say([[6,"Bramble, it's me. That's the Great Whisk. It walks, it sees with the lamp on its front, and it lobs a pie wherever it sees you standing."],[0,"How do you know so much about it?"],
+   [6,"Because... because I helped build it. They told me it was for the Council. A warm pie at every den in the forest, by morning, even in a blizzard. Disaster relief!"],
+   [6,"Nobody said anything about what might be in the pies."],[0,"Nobody ever does, Ottercon."],
+   [6,"Right. Okay. Listen. When it overheats, it kneels down to vent steam. Get close and bonk its knees with the rolling pin!"],[6,"And your Kasumi cloak works on its lamp too. Tap it in your item slot."],[1,"Go carefully, dear."]])},true)}};
+const whiskDown=()=>{G.scene=1;G.mode='scene';keys.clear();drop();const w=G.wh;w.st='down';sfx.down();G.cutF=[(w.x+P.x)/2,(w.y+P.y)/2];
+ say([[0,"It's full of cream. Every gear in it.",'',()=>sfx.splat()],[0,"...It's gone quiet."]],()=>say([[6,"You did it! The Great Whisk is down!"],[6,"I built a pie cannon, Bramble. I thought it was a delivery van. Some engineer I am."],[0,"You also built the cloak that got me out of a cell. Call it even."],
+  [1,"Well done, dear. Now, the control room above the hangar. Whoever was running that machine is still up there."]],finishWhisk),true)};
+const finishWhisk=()=>l2Card('4-4','Level 4 complete','pie-best-whisk',[['Splatted',G.caught]],
+ G.caught==0?'Your codename is Clean Plate. Not a drop of cream on you.':G.caught<3?'Your codename is Cream Puff. Lightly frosted.':'Your codename is Trifle. Layers and layers of cream.',['Next: The finale',()=>go(nth('5-1'))],['Face the Whisk again',()=>whiskStage(false)]);
+/* drawing level 4 */
+const buildL4=(L,kind)=>{const w=mk(W*T,L.HH*T),g=w.getContext('2d'),R=(c,x,y,ww,h)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(ww),Math.round(h))},A=(x,y)=>L.M[y]?.[x]||'#';seed={oven:171,works:181,chamber:191,hold:193,whisk:197}[kind];
+ const wall={oven:'#8a3a2a',works:'#6a7076',chamber:'#4a4450',hold:'#4a4450',whisk:'#5a646a'}[kind];
+ for(let y=0;y<L.H;y++)for(let x=0;x<W;x++){const c=A(x,y),X=x*T,Y=y*T;
+  if(c=='#'){const face=A(x,y+1)!='#'&&y<L.H-1;R('#1a1614',X,Y,T,T);if(face){R(wall,X,Y,T,T);if(kind=='oven')for(let j=0;j<3;j++)for(let i=0;i<2;i++)R('#6a2a1c',X+i*8+(j%2)*4,Y+j*4,1,4);else for(let i=0;i<T;i+=4)R('#00000022',X,Y+i,T,1);R('#2a2220',X,Y+11,T,5)}continue}
+  if(BELT[c]){R('#2e3236',X,Y,T,T);R('#1e2226',X,Y,1,T);R('#1e2226',X+15,Y,1,T);continue}
+  if(c=='r'){R('#2a2222',X,Y,T,T);for(let i=1;i<T;i+=3)R('#5a4a44',X+i,Y+1,1,14);R('#3a3030',X,Y,T,1);continue}
+  if(kind=='oven'){R((x+y)%2?'#7a4a34':'#704430',X,Y,T,T);R('#5a3424',X,Y+15,T,1);R('#5a3424',X+15,Y,1,T)}
+  else if(kind=='works'){R('#5a5e5a',X,Y,T,T);if(rnd()>.7)R('#4e524e',X+(rnd()*12|0),Y+(rnd()*12|0),3,2);R('#4a4e4a',X,Y+15,T,1)}
+  else if(kind=='whisk'){R('#4e565c',X,Y,T,T);R('#3e464c',X,Y+15,T,1);R('#3e464c',X+15,Y,1,T);R('#6f7a81',X+2,Y+2,1,1);R('#6f7a81',X+13,Y+13,1,1)}
+  else{R((x+y)%2?'#4a4a52':'#44444c',X,Y,T,T);if(rnd()>.8)R('#3a3a42',X+(rnd()*12|0),Y+(rnd()*12|0),3,2)}}
+ for(let y=0;y<L.H;y++)for(let x=0;x<W;x++){const c=A(x,y),X=x*T,Y=y*T;
+  if(c=='O'){R('#161d18',X,Y-8,T,24);R('#8a3a2a',X+1,Y-7,14,22);for(let j=0;j<5;j++)R('#6a2a1c',X+1,Y-6+j*4,14,1);R('#18211f',X+3,Y+3,10,8);R('#ff8a3a',X+4,Y+5,8,6);R('#ffd070',X+5,Y+8,6,2)}
+  if(c=='H'){R('#161d18',X,Y-2,T,18);R('#6f7a81',X+1,Y-1,14,16);R('#8f9aa1',X+1,Y-1,14,2);R('#3a4148',X+7,Y,1,14);R('#e0b040',X+10,Y+6,3,2)}
+  if(c=='L'){R('#161d18',X,Y-10,T,26);R('#6f7a81',X+1,Y-9,14,24);for(let i=0;i<3;i++)R('#3a4148',X+3,Y-6+i*2,10,1);R('#c9d3d8',X+11,Y+2,2,3)}
+  if(c=='T'){R('#161d18',X,Y-4,T,18);R('#b98b52',X+1,Y-3,14,9);R('#8c6337',X+1,Y+6,14,6)}
+  if(c=='M'){R('#161d18',X,Y-8,T,24);R('#56616b',X+1,Y-7,14,22);R('#8f9aa1',X+1,Y-7,14,3);blob(g,X+5,Y+2,2.5,'#18211f');blob(g,X+5,Y+2,1.5,'#e0b040');R('#9fe8aa',X+10,Y,2,2);R('#e2654a',X+10,Y+4,2,2)}
+  if(c=='k'){R('#161d18',X,Y-6,T,13);R('#8a6238',X+1,Y-5,14,9);R('#6a4628',X+1,Y+1,14,2);R('#0b0f12',X+1,Y+4,14,4);R('#3a2819',X+1,Y+4,2,6);R('#3a2819',X+13,Y+4,2,6)}
+  if(c=='B'){R('#161d18',X+2,Y-14,12,30);R('#6f7a81',X+3,Y-13,10,28);R('#8f9aa1',X+3,Y-13,3,28);R('#e0b040',X+3,Y+8,10,2)}
+  if(c=='R'){R('#3a2819',X+2,Y-12,2,22);R('#3a2819',X+12,Y-12,2,22);R('#3a2819',X+2,Y-12,12,2);for(let i=0;i<3;i++){R('#e2654a',X+4+i*3,Y-10,2,6);R('#f0b660',X+4+i*3,Y-11,2,2)}}
+  if(c=='I'){R('#161d18',X+6,Y-8,4,24);R('#8f9aa1',X+7,Y-8,2,24)}
+  if((c=='U'||c=='D')&&A(x-1,y)!=c){R('#18211f',X,Y,32,T);R('#56616b',X+2,Y+2,28,14);for(let i=0;i<4;i++)R('#3a4148',X+2,Y+3+i*3,28,1)}}
+ L.world=w;
+ L.shade=[0,1,2].map(f=>{const c=mk(W*T,L.HH*T),h=c.getContext('2d');h.fillStyle='#0a060690';h.fillRect(0,0,W*T,L.HH*T);h.globalCompositeOperation='destination-out';
+  for(const[x,y,r]of L.LIGHTS)for(let i=0;i<8;i++){h.globalAlpha=.15;h.beginPath();h.arc(x*T,y*T,Math.max(3,r+4-i*7+(f==2?2:f)),0,7);h.fill()}
+  h.globalCompositeOperation='source-over';for(const[x,y,r,a=1,col='#ffd08a']of L.LIGHTS)for(let i=0;i<4;i++){h.globalAlpha=.07*a;h.fillStyle=col;h.beginPath();h.arc(x*T,y*T,Math.max(4,r-i*13+f),0,7);h.fill()}return c})};
 /* ---------- the two item slots ---------- */
 /* Weapon slot: the thing you throw or fire. Item slot: the basket to wear, or medicine to take. Tap to use; press and hold to pick. */
 const WEAP=[{id:'bone',name:'Squeaky bone',short:'Bone',icon:()=>TOY,has:()=>true,n:()=>null,ok:()=>G.toyCd<=0,use:()=>doToy()},
  {id:'flour',name:'Flour',short:'Flour',icon:()=>SACK,has:()=>LV.tools&&G.flourGot,n:()=>G.flour||0,ok:()=>G.flour>0,use:()=>throwFlour()},
- {id:'cream',name:'Cream can',short:'Cream',icon:()=>CAN,has:()=>LV.id=='mill'&&G.canGot,n:()=>G.cream||0,ok:()=>G.cream>0&&!G.rocket,use:()=>fireCream()},
+ {id:'cream',name:'Cream can',short:'Cream',icon:()=>CAN,has:()=>(LV.id=='mill'||LV.id=='whisk')&&G.canGot,n:()=>G.cream||0,ok:()=>G.cream>0&&!G.rocket,use:()=>fireCream()},
  {id:'icing',name:'Piping bag',short:'Icing',icon:()=>PIPING,has:()=>LV.id=='mill'&&G.bagGot,n:()=>G.icing||0,ok:()=>G.icing>0,use:()=>pipeIcing()},
  {id:'pin',name:'Rolling pin',short:'Pin',icon:()=>PIN,has:()=>!!LV.pin&&!!G.pinGot,n:()=>null,ok:()=>!(G.pinCd>0)&&!P.basket,use:()=>swingPin()},
  {id:'cutter',name:'Cookie cutter',short:'Cutter',icon:()=>CUTTER,has:()=>!!LV.cut,n:()=>null,ok:()=>!(G.cutCd>0),use:()=>cutWall()},
  {id:'apple',name:'Frozen apple',short:'Apple',icon:()=>APPLE,has:()=>!!LV.apples&&G.apples>0,n:()=>G.apples,ok:()=>!P.basket,use:()=>throwApple()}];
 const ITEMS=[{id:'basket',name:'Basket',short:'Basket',icon:()=>BAS,has:()=>true,n:()=>null,ok:()=>!P.swim,on:()=>P.basket,use:()=>doBasket()},
  {id:'meds',name:'Medicine',short:'Medicine',icon:()=>AID,has:()=>(G.meds||0)>0,n:()=>G.meds,ok:()=>G.meds>0,use:()=>takeMeds()},
- {id:'cin',name:'Cinnamon stick',short:'Cinnamon',icon:()=>CINNA,has:()=>!!LV.scent&&(G.cin||0)>0,n:()=>G.cin,ok:()=>G.cin>0,use:()=>rubCinnamon()}];
+ {id:'cin',name:'Cinnamon stick',short:'Cinnamon',icon:()=>CINNA,has:()=>!!LV.scent&&(G.cin||0)>0,n:()=>G.cin,ok:()=>G.cin>0,use:()=>rubCinnamon()},
+ {id:'cloak',name:'Kasumi cloak',short:'Cloak',icon:()=>KASUMI,has:()=>!!LV.cloak,n:()=>null,ok:()=>!(G.cloakCd>0),on:()=>G.cloak>0,use:()=>useCloak()}];
 const takeMeds=()=>{if(G.mode!='play'||!(G.meds>0))return;if(!G.cold){G.zs.push({x:P.x,y:P.y-20,t:0,s:'I feel fine.',m:1});return}G.meds--;G.cold=false;G.chill=0;sfx.warm();G.zs.push({x:P.x,y:P.y-20,t:0,s:'Sniffles gone!'})};
 const SLOT={w:{list:WEAP,key:'weq',el:'wslot',title:'Choose a weapon'},i:{list:ITEMS,key:'ieq',el:'islot',title:'Choose an item'}};
 const equipped=k=>{const S=SLOT[k],av=S.list.filter(o=>o.has());let o=av.find(o=>o.id==G[S.key]);if(!o){o=av[0];G[S.key]=o.id}return o};
@@ -1685,6 +1943,7 @@ function draw(dt){if(!$('brief').hidden){slide();return}const[wx,wy]=want(),k=1-
  const ent=[...dogs.map(d=>({y:d.y,f(){sh(d.x,d.y);if(d.st=='out'){v.save();v.translate(Math.round(d.x),Math.round(d.y-5));v.rotate(Math.PI/2);v.drawImage(DOGS[d.k].d[0],-7,-8);v.restore()}else if(d.st=='sleep'){const h=d.giggle>0,X=Math.round(d.x-8+(h?Math.sin(G.t*42)*2.2:0)),Y=Math.round(d.y-10+(h?-Math.abs(Math.sin(G.t*15))*3:Math.sin(G.t*2)>0?1:0));v.drawImage(ZZS[d.k],X,Y);if(h){const k=(G.t*14|0)%2*3;v.fillStyle='#18211f';v.fillRect(X+12,Y-3+k,5,6);v.fillRect(X+1,Y-1+3-k,4,5);v.fillStyle='#fff3cf';v.fillRect(X+13,Y-2+k,3,4);v.fillRect(X+2,Y+3-k,2,3);v.fillStyle='#e2654a';v.fillRect(X+5,Y+8,2,1);v.fillRect(X+11,Y+8,2,1)}}else if(d.st=='drowsy'&&d.wait>3.3)v.drawImage(DOGS[d.k].yawn[0],Math.round(d.x-7),Math.round(d.y-13));else if(d.act&&d.act.k!='glance'){const a=DOGS[d.k][d.act.k];v.drawImage(a[(d.act.t*8|0)%a.length],Math.round(d.x-7),Math.round(d.y-13))}else v.drawImage(DOGS[d.k][dirOf(d.ang+(d.mv?0:d.look))][d.mv?1+(d.step/6|0)%2:0],Math.round(d.x-7),Math.round(d.y-13))}})),
   {me:1,y:P.y,f(){const X=Math.round(P.x),Y=Math.round(P.y);if(P.inBox){const b=(G.t*.4)%1<.06;v.fillStyle='#0b0f12';v.fillRect(X-5,Y-1,10,3);if(!b){v.fillStyle='#fff3cf';v.fillRect(X-3,Y,2,1);v.fillRect(X+2,Y,2,1)}return}sh(P.x,P.y);if(P.basket){const b=P.mv?(P.step/5|0)%2:0;if(P.tuck<1)drawTail(v,TAIL);v.drawImage(BAS,X-8,Y-12-b);if(P.mv){v.fillStyle='#fff8e4';v.fillRect(X-3,Y-5-b,2,2);v.fillRect(X+2,Y-5-b,2,2)}}else if(P.swim){const f=FOX[P.dir][0],s=still?0:Math.sin(G.t*4)*1.5|0;v.fillStyle='#0b2530';v.fillRect(X-7,Y-3,14,4);v.fillStyle='#9fd6e0';v.fillRect(X-9+s,Y-2,5,1);v.fillRect(X+4-s,Y-2,5,1);v.fillRect(X-5,Y+1,10,1);v.drawImage(f,0,0,f.width,9,X-(P.dir=='l'?f.width-7:7),Y-10,f.width,9)}else{const f=FOX[P.dir][P.mv?1+(P.step/6|0)%2:0],put=()=>v.drawImage(f,X-(P.dir=='l'?f.width-7:7),Y+1-f.height);if(P.dir=='u'){put();drawTail(v,TAIL)}else{drawTail(v,TAIL);put()}if(G.pie)v.drawImage(PIE,X-7,Y-22)}}}];
  if(G.toy){const o=G.toy,p=Math.min(1,o.t/.4);ent.push({y:o.y-4,f(){v.drawImage(TOY,Math.round(o.x0+(o.x-o.x0)*p-7),Math.round(o.y0+(o.y-o.y0)*p-5-Math.sin(p*Math.PI)*14))}})}
+ {const me=ent.find(e=>e.me);if(me&&G.cloak>0){const f=me.f;me.f=()=>{const ca=v.globalAlpha;v.globalAlpha=ca*.18;f.call(me);v.globalAlpha=ca}}}
  ent.sort((a,b)=>a.y-b.y).forEach(e=>e.f());
  v.drawImage(shade[still?0:(G.t*5|0)%3],0,0);paws(.4);v.globalAlpha=.6;ent.forEach(e=>e.f());v.globalAlpha=1;
  for(const o of G.rings){o.t+=dt;v.globalAlpha=Math.max(0,.6-o.t);v.strokeStyle='#f3ead2';v.lineWidth=1;v.beginPath();v.arc(o.x,o.y-3,o.r*Math.min(1,o.t*1.8),0,7);v.stroke()}v.globalAlpha=1;G.rings=G.rings.filter(o=>o.t<.6);
@@ -1752,6 +2011,6 @@ function tick(dt){G.t+=dt;crackle(dt);wind();tailStep(dt);if(!$('acts').hidden)s
  else if(G.mode=='fade'){G.fade+=dt*1.3;if(G.fade>=1.2){const t=G.caught;reset();snap();G.mode='play';$('state').textContent='All quiet';$('state').className='';if(t==1)say(LV.caughtLine?LV.caughtLine():[[1,"They walked you to the door and gave you a biscuit, didn't they?"],[0,"...It was a good biscuit."],[1,"The pie's back on the table. Try again, dear. "+(G.bump?"Hide beside their path, not on it.":"Watch where they're looking.")]])}}}
 let last=0;const loop=n=>{const dt=Math.min(.05,(n-last)/1000||0);last=n;if(G.mode!='title'){tick(dt);draw(dt)}requestAnimationFrame(loop)};
 addEventListener('resize',size);reset();size();requestAnimationFrame(loop);
-window.pieGame={DOCK,dock,MILL,mill,OFFICE,office,CATLV,cat,MANLV,mantis,ORCH,orchard,GLASS,glass,CELLAR,cellar,OWLLV,owl,SPICE,spice,KITCH,kitchen,LARD,larder,BEARLV,bear,get LV(){return LV},useLevel,SAVE,STAGES,checkpoint,go,RUNS,PX,PY,M,TAIL,onRouteAny:()=>dogs.some(onRoute),G,P,J,keys,tick,path,tile,ctr,sight,get dogs(){return dogs}};
+window.pieGame={DOCK,dock,MILL,mill,OFFICE,office,CATLV,cat,MANLV,mantis,ORCH,orchard,GLASS,glass,CELLAR,cellar,OWLLV,owl,SPICE,spice,KITCH,kitchen,LARD,larder,BEARLV,bear,OVEN,oven,WORKS,works,CHAMBER,chamber,HOLD,WHISKLV,whiskStage,tkTap,bonkWhisk,get LV(){return LV},useLevel,SAVE,STAGES,checkpoint,go,RUNS,PX,PY,M,TAIL,onRouteAny:()=>dogs.some(onRoute),G,P,J,keys,tick,path,tile,ctr,sight,get dogs(){return dogs}};
 }
 </script></body></html>
