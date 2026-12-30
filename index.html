@@ -137,7 +137,7 @@ h1{margin:0;font-size:clamp(42px,12vw,68px);line-height:.98;font-weight:700;max-
 </div></div>
 <div id="end" hidden><h2 id="etitle"></h2><dl id="score"></dl><p id="rank"></p><div class="btns"><button class="go" id="onward"></button><button id="again"></button></div><small id="saved" role="status"></small></div>
 <div id="title"><canvas id="poster"></canvas><div><h1>Operation Warm Pie</h1><p>One fox. Four sleepy dogs.<br>One blueberry pie.</p></div>
-<div class="f"><div class="btns"><button class="go" id="play">Start sneaking</button><button id="stages" hidden>Stages</button></div><small id="best">Best with sound on</small><small id="ver">Version: 27 Dec, 20:58</small></div></div>
+<div class="f"><div class="btns"><button class="go" id="play">Start sneaking</button><button id="stages" hidden>Stages</button></div><small id="best">Best with sound on</small><small id="ver">Version: 29 Dec, 20:27</small></div></div>
 <div id="pick" hidden><h2>Stages</h2><div id="list"></div><button id="unpick">Back</button></div>
 
 <script>
@@ -293,7 +293,7 @@ const CAUTION={roots:[45,41,43,40],bass:[0,0,12,0,0,12,0,7,0,0,12,0,3,12,0,7],ca
 const hit=(hp,v,d)=>{if(!ac||mute)return;const o=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime;o.buffer=nbuf();f.type='highpass';f.frequency.value=hp;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(f).connect(g).connect(ac.destination);o.start(t,Math.random()*1.5,d+.02)};
 let mstep=0,mwas='';
 const music=(dt,hunting)=>{bt-=dt;if(bt>0)return;const mode=hunting?'chase':G.hunt?'tense':'calm';if(mode!=mwas){mwas=mode;mstep=0}
- if(mode=='calm'&&LV.id!='cabin'){bt=1;if(LV.id=='dock')return;if(LV.id=='cellar'){bt=.6;const i=mstep++;if(i%8==0)tone(mtof([38,38,41,36][(i/8|0)%4]),4.6,'sawtooth',.008);if(i%8==4&&Math.random()<.5)tone(mtof(62+[0,3,5,7][Math.random()*4|0]),1.2,'sine',.008);return}if(LV.id=='owl'){bt=.55;const i=mstep++,F=[74,72,69,67,69,72,74,77];if(i%2==0)tone(mtof(F[(i/2|0)%8]),1,'sine',.014,0,mtof(F[(i/2|0)%8])*1.01);if(i%16==0)tone(mtof(43),8,'sine',.014);return}if(LV.id=='orchard'){bt=.5;const i=mstep++,N=[76,79,81,84,86,88];if(Math.random()<.35)tone(mtof(N[Math.random()*6|0]),1.4,'sine',.01);if(i%16==0)tone(mtof(52),5,'sine',.01);return}if(LV.id=='glass'){bt=.3;const i=mstep++,A=[69,72,76,79,76,72,67,71];if(i%2==0)tone(mtof(A[(i/2|0)%8]),.35,'triangle',.022);if(i%16==0)tone(mtof(45),2.4,'sine',.02);return}if(LV.id=='mantis'){bt=.42;const i=mstep++;if(i%16==0)[50,57,62].forEach((n,j)=>tone(mtof(n),6.5,'sine',j?.008:.016));if([0,3,6,10,12].includes(i%16))tone(150-(i%16==0?40:0),.18,'sine',.06,0,70);if(i%4==2)tone(mtof([74,76,79,81,79,76][(i/4|0)%6]),.5,'triangle',.012,0,mtof([74,76,79,81,79,76][(i/4|0)%6])*1.02);return}if(LV.id=='cat'){bt=.32;const i=mstep++,B=[45,48,50,51,52,51,50,47];if(i%2==0)tone(mtof(B[(i/2|0)%8]),.3,'triangle',.06);else tone(7000,.015,'square',.003);if(i%32==20)[57,60,64].forEach((n,j)=>tone(mtof(n),1.6,'sine',.012,j*.09));return}if(LV.id=='office'){bt=.5;const i=mstep++;tone(i%2?1500:1900,.02,'square',.01);if(i%8==0)[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]][(i/8|0)%4].forEach((n,j)=>tone(mtof(n),2.6,'sine',j?.009:.02,j*.04));if(i%16==6)tone(mtof(72+[0,4,7,5][(i/16|0)%4]),1.2,'sine',.012);return}bt=.42;const f=TUNE[beat++%16];if(f)tone(f,.5,'triangle',.05);if(beat%16==9)tone(440,.9,'sine',.018);if(beat%32==13)tone(523,.9,'sine',.018);return}
+ if(mode=='calm'&&LV.id!='cabin'){bt=1;if(LV.id=='dock')return;if(LV.id=='spice'){bt=.36;const i=mstep++,B=[50,50,53,55,57,55,53,48];if(i%2==0)tone(mtof(B[(i/2|0)%8]),.25,'triangle',.04);if(i%16==8)tone(mtof(74+[0,3,5][Math.random()*3|0]),.9,'triangle',.012,0,mtof(74)*1.03);if(i%32==0)tone(mtof(38),9,'sawtooth',.006);return}if(LV.id=='kitchen'){bt=.25;const i=mstep++;if(i%4==0)tone(220,.05,'triangle',.03);if(i%4==2)tone(5000,.02,'square',.004);if(i%8==3)tone(mtof([64,67,69,71][(i/8|0)%4]),.2,'triangle',.02);if(i%32==0)tone(mtof(40),6,'sine',.015);return}if(LV.id=='cellar'){bt=.6;const i=mstep++;if(i%8==0)tone(mtof([38,38,41,36][(i/8|0)%4]),4.6,'sawtooth',.008);if(i%8==4&&Math.random()<.5)tone(mtof(62+[0,3,5,7][Math.random()*4|0]),1.2,'sine',.008);return}if(LV.id=='owl'){bt=.55;const i=mstep++,F=[74,72,69,67,69,72,74,77];if(i%2==0)tone(mtof(F[(i/2|0)%8]),1,'sine',.014,0,mtof(F[(i/2|0)%8])*1.01);if(i%16==0)tone(mtof(43),8,'sine',.014);return}if(LV.id=='orchard'){bt=.5;const i=mstep++,N=[76,79,81,84,86,88];if(Math.random()<.35)tone(mtof(N[Math.random()*6|0]),1.4,'sine',.01);if(i%16==0)tone(mtof(52),5,'sine',.01);return}if(LV.id=='glass'){bt=.3;const i=mstep++,A=[69,72,76,79,76,72,67,71];if(i%2==0)tone(mtof(A[(i/2|0)%8]),.35,'triangle',.022);if(i%16==0)tone(mtof(45),2.4,'sine',.02);return}if(LV.id=='mantis'){bt=.42;const i=mstep++;if(i%16==0)[50,57,62].forEach((n,j)=>tone(mtof(n),6.5,'sine',j?.008:.016));if([0,3,6,10,12].includes(i%16))tone(150-(i%16==0?40:0),.18,'sine',.06,0,70);if(i%4==2)tone(mtof([74,76,79,81,79,76][(i/4|0)%6]),.5,'triangle',.012,0,mtof([74,76,79,81,79,76][(i/4|0)%6])*1.02);return}if(LV.id=='cat'){bt=.32;const i=mstep++,B=[45,48,50,51,52,51,50,47];if(i%2==0)tone(mtof(B[(i/2|0)%8]),.3,'triangle',.06);else tone(7000,.015,'square',.003);if(i%32==20)[57,60,64].forEach((n,j)=>tone(mtof(n),1.6,'sine',.012,j*.09));return}if(LV.id=='office'){bt=.5;const i=mstep++;tone(i%2?1500:1900,.02,'square',.01);if(i%8==0)[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]][(i/8|0)%4].forEach((n,j)=>tone(mtof(n),2.6,'sine',j?.009:.02,j*.04));if(i%16==6)tone(mtof(72+[0,4,7,5][(i/16|0)%4]),1.2,'sine',.012);return}bt=.42;const f=TUNE[beat++%16];if(f)tone(f,.5,'triangle',.05);if(beat%16==9)tone(440,.9,'sine',.018);if(beat%32==13)tone(523,.9,'sine',.018);return}
  if(mode!='calm'){const chase=mode=='chase',i=mstep++,pos=i%16,bar=(i/16|0)%4,rt=CAUTION.roots[bar];bt=chase?.088:.11;
   tone(mtof(rt+CAUTION.bass[pos]),.09,'square',chase?.03:.024);if(pos%4==0)tone(130,.12,'sine',.11,0,45);if(pos==4||pos==12)hit(1400,.09,.12);if(pos%2==0)hit(7000,.025,.03);
   if((pos==0&&(bar%2==0||chase))||(chase&&pos==8))for(const n of[0,3,7])tone(mtof(rt+24+n),.22,'sawtooth',.016);
@@ -424,8 +424,9 @@ function update(dt){G.time+=dt;
   if(LV.id=='cabin'&&!G.scent&&G.wet<WETRUN-1.2){const d=dogs[0],o=G.prints.find(q=>!q.sw&&DRY-q.t>3&&q.y>17*T);if(o&&(d.st=='patrol'||d.st=='back')&&send(d,...near(o.x,o.y))){G.scent=true;d.st='trail';d.tr=o.id-1;d.act=null;d.look=0;d.spot=0;d.mark=1.4;d.bub='?';sfx.sniff()}}if(G.wet<=0){G.wet=0;G.dry=2.5;sfx.warm()}}G.dry=Math.max(0,(G.dry||0)-dt);
  {const c=$('paws'),t=LV.coldLabel?.()||(outside||G.wet>0?(cosy?'Warming paws':'Wet paws'):G.dry>0?'Paws are dry':'');if(c.dataset.t!=t){c.dataset.t=t;c.textContent=t;c.hidden=!t}c.style.setProperty('--p',100*(1-G.wet/WETRUN)+'%')}
  if(LV.id=='cabin')mice(dt);
- {const snow=(LV.soft||',').includes(at(...tile(P)));if(!outside&&(G.wet>0||snow)&&P.step-G.stepAt>=8){G.stepAt=P.step;const n=G.pid++,o=n%2?2.5:-2.5;G.prints.push({id:n,x:P.x,y:P.y,ox:-Math.sin(P.ang)*o,oy:Math.cos(P.ang)*o,t:0,a:snow?1:.5+.5*Math.max(0,G.wet)/WETRUN,snow,life:snow?16:DRY});if(snow&&(LV.id=='dock'||LV.crunch))crunch()}}
- let sweeping=false;for(const q of G.prints){q.t+=dt;if(q.sw)q.sw+=dt;else if(P.slow&&TAIL.some((n,i)=>i>2&&Math.hypot(n.x-q.x-q.ox,n.y-q.y-q.oy)<8))q.sw=.01;if(q.sw)sweeping=P.slow}G.prints=G.prints.filter(q=>q.t<(q.life||DRY)&&!(q.sw>.5));
+ {const snow=(LV.soft||',').includes(at(...tile(P)));if(!outside&&(G.wet>0||snow)&&P.step-G.stepAt>=8){G.stepAt=P.step;const n=G.pid++,o=n%2?2.5:-2.5;G.prints.push({id:n,x:P.x,y:P.y,ox:-Math.sin(P.ang)*o,oy:Math.cos(P.ang)*o,t:0,a:snow?1:.5+.5*Math.max(0,G.wet)/WETRUN,snow,life:snow?16:DRY});if(snow&&(LV.id=='dock'||LV.crunch))crunch()}
+   if(LV.scent&&!outside&&!(G.mask>0)&&P.step-(G.scentAt||0)>=10){G.scentAt=P.step;G.prints.push({id:G.pid++,x:P.x,y:P.y,ox:0,oy:0,t:0,a:0,scent:1,life:14})}}
+ let sweeping=false;for(const q of G.prints){q.t+=dt;if(q.sw)q.sw+=dt;else if(!q.scent&&P.slow&&TAIL.some((n,i)=>i>2&&Math.hypot(n.x-q.x-q.ox,n.y-q.y-q.oy)<8))q.sw=.01;if(q.sw)sweeping=P.slow}G.prints=G.prints.filter(q=>q.t<(q.life||DRY)&&!(q.sw>.5));
  if(G.toyCd>0)G.toyCd-=dt;$('toy').disabled=G.toyCd>0||P.basket;
  if(G.toy){const o=G.toy,was=o.t;o.t+=dt;if(was<.4&&o.t>=.4){sfx.squeak();hear(o.x,o.y,100,1)}if(o.t>o.life)G.toy=null}
  LV.tick?.(dt);if(G.mode!='play')return;
@@ -444,7 +445,7 @@ function update(dt){G.time+=dt;
   /* a still basket in view: wander over and check it, unless it is already in the way */
   if(inCone&&hid&&!P.inBox&&d.sniff<=0&&(d.st=='patrol'||d.st=='back'||d.st=='search'||d.st=='look'&&!d.toy)){d.spot+=dt;if(d.spot>.15&&d.mark<=0){d.mark=1.2;d.bub='?'}if(d.spot>.5&&(d.st=='look'||d.st=='search'||!onRoute(d))){d.act=null;d.look=0;d.st='check';d.spot=0;send(d,...near(P.x,P.y));sfx.hm()}}else if(!inCone)d.spot=0;
   /* fresh wet prints in view: put nose to floor and follow them toward the newest */
-  if(awake&&d.nose<=0&&(d.st=='patrol'||d.st=='back'||d.st=='search')){const s0=G.prints.find(o=>!o.sw&&o.t>.4&&Math.hypot(o.x-d.x,o.y-d.y)<58&&Math.abs(adiff(Math.atan2(o.y-d.y,o.x-d.x),d.ang+d.look))<HALF&&sight(d.x,d.y-4,o.x,o.y-3));
+  if(awake&&d.nose<=0&&(d.st=='patrol'||d.st=='back'||d.st=='search')){const s0=G.prints.find(o=>!o.sw&&!o.scent&&o.t>.4&&Math.hypot(o.x-d.x,o.y-d.y)<58&&Math.abs(adiff(Math.atan2(o.y-d.y,o.x-d.x),d.ang+d.look))<HALF&&sight(d.x,d.y-4,o.x,o.y-3))||(LV.scent?G.prints.find(o=>o.scent&&o.t>.6&&Math.hypot(o.x-d.x,o.y-d.y)<20):null);
    if(s0&&send(d,...near(s0.x,s0.y))){d.st='trail';d.tr=s0.id-1;d.act=null;d.look=0;d.mark=1.4;d.bub='?';sfx.sniff()}}
   if(d.st=='trail'){uneasy=trail=true;if(P.inBox&&q<24){if(G.hunt){G.zs.push({x:d.x,y:d.y-31,t:0,s:'Found you!'});caught(d);return}G.zs.push({x:d.x,y:d.y-31,t:0,s:"Huh... that's weird."});d.st='back';d.nose=16;d.mark=1.2;d.bub='?';home(d)}
    else if(hid&&q<19&&sight(d.x,d.y-4,P.x,P.y-3)){d.st='sniffing';d.wait=2.4;d.nose=16;d.mark=2.2;d.bub='~';sfx.sniff()}
@@ -503,7 +504,8 @@ const cabin=(first=true,pie=false)=>{clear();useLevel(LV0);reset();for(const i o
 const LEVELS=[{name:'The snowy cabin',stages:[{id:'0-1',name:'Steal the pie',go:()=>cabin()}]},
  {name:'The Frostmill',stages:[{id:'1-1',name:'Briefing',go:()=>briefing()},{id:'1-2',name:'Loading dock',go:()=>dock()},{id:'1-3',name:'The hostage',go:()=>mill()},{id:'1-4',name:'Allies',go:()=>office()},{id:'1-5',name:'The cat',go:()=>cat()}]},
  {name:'The gardens and the vaults',stages:[{id:'2-1',name:'The orchard',go:()=>orchard()},{id:'2-2',name:'The glasshouses',go:()=>glass()},{id:'2-M',name:'Psyched Mantis',go:()=>mantis()},{id:'2-3',name:'The cellars',go:()=>cellar()},{id:'2-4',name:'The owl',go:()=>owl()}]},
- {name:'Coming next',stages:[{id:'3-1',name:'Level 3',go:()=>soon('Level 3')}]}];
+ {name:'The kitchens',stages:[{id:'3-1',name:'The spice store',go:()=>spice()},{id:'3-2',name:'The kitchens',go:()=>kitchen()},{id:'3-3',name:'The honey larder',go:()=>soon('The honey larder')},{id:'3-4',name:'The bear',go:()=>soon('The bear')}]},
+ {name:'Coming next',stages:[{id:'4-1',name:'The Great Whisk',go:()=>soon('The Great Whisk')}]}];
 const STAGES=LEVELS.flatMap((l,i)=>l.stages.map(s=>({...s,level:`Level ${i}: ${l.name}`}))),nth=id=>STAGES.findIndex(s=>s.id===id);
 /* SAVE.at is the furthest stage reached. It lives in memory too, so the game still works when storage is blocked. */
 const SAVE=(()=>{let d=null;try{d=JSON.parse(store('pie-save'))}catch(e){}/* the mantis used to be stage 2-5 */const mv=i=>i=='2-5'?'2-M':i;if(d){d.at=mv(d.at);if(Array.isArray(d.done))d.done=d.done.map(mv)}return{at:Math.max(0,nth(d?.at)),done:Array.isArray(d?.done)?d.done.filter(i=>nth(i)>=0):[]}})();let kept=true;
@@ -1244,7 +1246,7 @@ const l2Tick=dt=>{G.graceT=Math.max(0,(G.graceT||0)-dt);G.knockCd=Math.max(0,G.k
  for(const a of G.apl||[]){a.t+=dt;if(a.t>=.55&&!a.done){a.done=1;sfx.thunk();G.zs.push({x:a.x,y:a.y-10,t:0,s:'thunk!'});hear(a.x,a.y,90)}}G.apl=(G.apl||[]).filter(a=>a.t<.8)};
 const l2Over=(ox,oy,t1,t2)=>{for(const c of G.clouds){if(c.mist){const f=Math.min(1,c.t*2,(c.life-c.t)*1.5);for(let i=0;i<5;i++){const a=i*1.3+c.t*.5;v.globalAlpha=.32*f;blob(v,c.x+Math.cos(a)*c.r*.4,c.y+Math.sin(a)*c.r*.3,c.r*.6,'#e6f0f6')}if(!still){v.globalAlpha=.6*f;v.fillStyle='#cfe8ee';for(let i=0;i<6;i++)v.fillRect(c.x-c.r+Math.random()*c.r*2|0,c.y-c.r+Math.random()*c.r*2|0,1,3)}v.globalAlpha=1;continue}
   if(!c.on){const p=c.t/.35;v.drawImage(SACK,Math.round(c.x0+(c.x-c.x0)*p-6),Math.round(c.y0+(c.y-c.y0)*p-6-Math.sin(p*Math.PI)*14),12,10);continue}
-  const f=Math.min(1,(c.life-c.t)/1.2);for(let i=0;i<6;i++){const a=i*1.05+c.t*.6,q=c.r*.45;v.globalAlpha=.55*f;blob(v,c.x+Math.cos(a)*q,c.y+Math.sin(a)*q*.7,c.r*.55,i%2?'#f6f2e6':'#e6dfcc')}v.globalAlpha=1}
+  const f=Math.min(1,(c.life-c.t)/1.2);for(let i=0;i<6;i++){const a=i*1.05+c.t*.6,q=c.r*.45;v.globalAlpha=.55*f;blob(v,c.x+Math.cos(a)*q,c.y+Math.sin(a)*q*.7,c.r*.55,c.pepper?(i%2?'#b07050':'#8a5a3a'):i%2?'#f6f2e6':'#e6dfcc')}v.globalAlpha=1}
  for(const a of G.apl||[])if(!a.done){const k=a.t/.55;v.drawImage(APPLE,Math.round(a.x0+(a.x-a.x0)*k-4),Math.round(a.y0+(a.y-a.y0)*k-6-Math.sin(k*Math.PI)*16),8,8)}
  if(G.swing>0){const k=1-G.swing/.3,a=P.ang-1.1+k*2.2;v.save();v.translate(P.x,P.y-7);v.rotate(a);v.drawImage(PIN,3,-3);v.restore()}
  for(const d of dogs)if(d.st=='out'&&!still)for(let i=0;i<3;i++){const a=G.t*4+i*2.1;v.fillStyle=i%2?'#ffe27a':'#fff8e4';v.fillRect(d.x+Math.cos(a)*7-1|0,d.y-13+Math.sin(a)*2.5|0,2,2)}
@@ -1444,6 +1446,90 @@ const buildL2B=(L,kind)=>{const w=mk(W*T,L.HH*T),g=w.getContext('2d'),R=(c,x,y,w
  L.world=w};
 
 
+/* ---------- level 3, stages 1 and 2: the spice store and the kitchens ---------- */
+/* Level 3 is the Frostmill's kitchens, deep under the mill. Down here the crew track Bramble by scent: every step leaves an invisible trail
+   that a guard who crosses it will follow by nose. Strong smells (herbs, steam) hide it. The cinnamon stick, found before the bear, hides it on demand. */
+const L3={"spice": ["#########DD#########", "#..................#", "#..................#", "#..................#", "###.#####..#####.###", "#Q....#......#zzzzz#", "#....Q#......#zzzzz#", "#Q....#.A..A.#zzzzz#", "#.....#......#zRzRz#", "#Q.......S...#zzzzz#", "#.....#......#zzzzz#", "#Q....#.A..A.#zzzzz#", "#....Q#......#zRzzz#", "#Q....#......#zzzzz#", "#.....#.......zzzzz#", "#Q...Q#.A..A.#zzzzz#", "#.....#......#zzzRz#", "#Q....#..S...#zzzzz#", "#....Q#......#zzzzz#", "#Q....#.A..A.#zzzzz#", "#............#zRzzz#", "#Q...Q#......#zzzzz#", "#.....#......#zzzRz#", "#Q....#.A..A.#zzzzz#", "#....Q#......#zzzzz#", "###.#####..#####.###", "#..................#", "#..................#", "#..................#", "#########UU#########"], "kitch": ["#########DD#########", "#..................#", "#..................#", "#..................#", "###.#####..#####.###", "#.....#......#.....#", "#K....#......#P....#", "#K....#.OOOO.#....P#", "#.~~..#......#.....#", "#.....#......#P....#", "#.....#......#..T..#", "#...~.#......#....P#", "#..................#", "#.~...#.OOOO.#.....#", "#K....#......#.....#", "#K....#......#P...P#", "#.....#......#.....#", "#..~..#......#.....#", "#...~.#......#P.T..#", "#.....#.OOOO.#....P#", "#.....#......#.....#", "#.~...#......#P....#", "#K....#......#.....#", "#K....#......#....P#", "#...~.#......#P....#", "###.#####..#####.###", "#..................#", "#..................#", "#..................#", "#########UU#########"]};
+const scentTick=dt=>{G.mask=Math.max(0,(G.mask||0)-dt);if(LV.smelly&&LV.smelly.includes(at(...tile(P))))G.mask=Math.max(G.mask,2.5);if(G.clouds.some(c=>c.mist&&Math.hypot(P.x-c.x,P.y-c.y)<c.r))G.mask=Math.max(G.mask,2.5)};
+/* Bramble's own scent, drawn faintly so the player can see what the guards can smell */
+const drawScent=()=>{if(still)return;for(const q of G.prints)if(q.scent){const k=1-q.t/q.life;v.globalAlpha=.22*k;v.fillStyle='#b6f06a';v.fillRect(q.x-1+Math.sin(G.t*3+q.id)*1.5|0,q.y-4-Math.sin(G.t*2+q.id)*2|0,2,2)}v.globalAlpha=1};
+Object.assign(sfx,{achoo(){tone(900,.05,'square',.04);tone(300,.25,'sawtooth',.05,.06,120)},clang(){tone(1300,.5,'triangle',.05,0,1250);tone(1900,.35,'sine',.03,0,1850)},sizzle(){for(let i=0;i<4;i++)tone(3000+Math.random()*2000,.08,'square',.004,i*.04)}});
+/* ---- 3-1 the spice store ---- */
+const FROG10=[2*T+8,22*T+10],FREFILL=[17*T+8,24*T+8];
+const SPICE={id:'spice',M:L3.spice,SN:30,H:30,HH:30,SOL:'#QASRDU',OPQ:'#ASRDU',bg:'#120c0a',knock:true,tools:true,pin:true,apples:true,soft:'',scent:true,smelly:'z',
+ LIGHTS:[[9.5,2,50],[3,8,34,.8],[3,18,34,.8],[9.5,9,44],[9.5,17,44],[9.5,23,40],[16,10,36,.8,'#c8ffb0'],[16,20,36,.8,'#c8ffb0'],[9.5,27,46]],
+ routes:[[[7,10],[12,10]],[[12,18],[7,18]],[[3,5],[3,24]],[[14,13],[18,13]],[[4,2],[15,2]]],speeds:[16,16,15,13,13],homes:[],sets:[4,5,6,7,4],start:[10*T,28*T+8],warm:[],dump:-1,
+ build:L=>buildL3(L,'spice'),goal:()=>'Find the kitchen door at the top',
+ reset(){Object.assign(G,{graceT:4,clouds:[],flour:G.flourGot?2:0,icing:G.bagGot?3:0,knockCd:0,swing:0,pinCd:0,apl:[],mask:0,pepCd:0,achooCd:0,apples:G.applesGot?Math.max(G.apples,1):0});toolLab()},
+ status:()=>G.mask>0?'Scent hidden':null,
+ caughtLine:()=>[[1,"Their noses found you, dear. Walk through the herbs: nothing smells of fox in there."],[0,"I'll smell like a salad."]],
+ tick(dt){l2Tick(dt);scentTick(dt);G.pepCd=Math.max(0,G.pepCd-dt);G.achooCd=Math.max(0,G.achooCd-dt);
+  if(!G.frog10&&Math.hypot(P.x-FROG10[0],P.y-FROG10[1])<12){G.frog10=true;store('pie-frog-10','1');sfx.croak();G.zs.push({x:FROG10[0],y:FROG10[1]-8,t:0,s:'ribbit!'})}
+  if(!G.refill&&Math.hypot(P.x-FREFILL[0],P.y-FREFILL[1])<16){G.refill=1;G.flourGot=true;G.flour=(G.flour||0)+3;G.weq='flour';sfx.pie();toolLab();G.zs.push({x:P.x,y:P.y-18,t:0,s:'A sack of flour!'})}
+  /* brush past a pepper sack without tiptoeing and it puffs: guards inside sneeze and can't see, and so will you */
+  if(P.mv&&!P.slow&&G.pepCd<=0){const[tx,ty]=tile(P);for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])if(at(tx+a,ty+b)=='Q'){G.pepCd=3;G.clouds.push({pepper:1,on:1,x:(tx+a)*T+8,y:(ty+b)*T+8,x0:0,y0:0,r:8,t:.35,life:4});sfx.poof();break}}
+  if(G.achooCd<=0&&G.clouds.some(c=>c.pepper&&c.t>.5&&Math.hypot(P.x-c.x,P.y-4-c.y)<c.r)){G.achooCd=2.5;sfx.achoo();G.zs.push({x:P.x,y:P.y-18,t:0,s:'ACHOO!'});hear(P.x,P.y,80)}
+  if(P.y<2*T&&P.x>9*T&&P.x<11*T&&!G.alert)finishSpice()},
+ under(){drawScent();if(!G.frog10)v.drawImage(FROG,FROG10[0]-5,FROG10[1]-9-(!still&&Math.sin(G.t*2.3)>.92?2:0));if(!G.refill)v.drawImage(SACK,FREFILL[0]-6,FREFILL[1]-8,12,10)},
+ over(ox,oy){l2Over(ox,oy,'THE SPICE STORE','Under the Frostmill, 03:51')},
+ radarMark(ra,p,q){if((G.t*3|0)%2){ra.fillStyle='#a9b4ff';ra.fillRect(p(9*T)|0,q(0)|0,12,6)}}};
+const SPICE_IN=[[1,"Well done with the owl, dear. You're under the Frostmill now. The kitchens are close."],[6,"Bramble! Bad news. The crew down here sniff. They follow your scent, not your footprints. Every step you take, they can smell."],
+ [0,"Lovely. Any good news?"],[6,"Strong smells hide you! Walk through the herb room and nobody can smell a fox. And don't brush the pepper sacks unless you want everyone sneezing. You included."],[0,"Herbs. Pepper. Noted."]];
+const spice=(first=true)=>{Object.assign(G,{refill:0});l2Start(SPICE,first,'frog10',SPICE_IN,'Guards follow your scent trail (the faint green specks). Herbs and steam hide it.')};
+const finishSpice=()=>l2Card('3-1','The spice store','pie-best-spice',[['Frogs',G.frog10?'1 of 1':'0 of 1']],
+ G.seen==0?'Your codename is Thyme Lord. Not a whiff.':G.caught==0?'Your codename is Peppercorn. A bit of a stir, never caught.':'Your codename is Mixed Spice. A little of everything, including getting caught.',['Next: The kitchens',()=>go(nth('3-2'))],['Sneak in again',()=>spice(false)]);
+/* ---- 3-2 the kitchens ---- */
+const FROG11=[18*T+8,5*T+10],KCRATE=[1*T+8,19*T+12],STOVES=[[9.5,7],[9.5,13],[9.5,19]];
+const KITCH={id:'kitchen',M:L3.kitch,SN:30,H:30,HH:30,SOL:'#OKPTDU',OPQ:'#OPDU',bg:'#100c0a',knock:true,tools:true,pin:true,apples:true,soft:'',scent:true,smelly:'',
+ LIGHTS:[[9.5,2,50],[3,10,38,.8],[3,20,38,.8],[9.5,7,40,1,'#ffb070'],[9.5,13,40,1,'#ffb070'],[9.5,19,40,1,'#ffb070'],[16,9,36,.8],[16,20,36,.8],[9.5,27,46]],
+ routes:[[[7,10],[12,10]],[[12,16],[7,16]],[[3,5],[3,24]],[[14,14],[18,14]],[[5,2],[14,2]]],speeds:[16,16,14,15,13],homes:[],sets:[4,5,6,7,4],start:[10*T,28*T+8],warm:[],dump:-1,
+ build:L=>buildL3(L,'kitchen'),goal:()=>'Find the larder door at the top',
+ reset(){Object.assign(G,{graceT:4,clouds:[],flour:G.flourGot?2:0,icing:G.bagGot?3:0,knockCd:0,swing:0,pinCd:0,apl:[],mask:0,steamOn:[-1,-1,-1],clangCd:0,apples:G.applesGot?Math.max(G.apples,1):0});toolLab()},
+ status:()=>G.wet>0?'Wet paws: leaving prints':G.mask>0?'Scent hidden':null,
+ caughtLine:()=>[[1,"Chefs have the best noses of all, dear. Use the steam."],[0,"And don't run past the pans."]],
+ tick(dt){l2Tick(dt);scentTick(dt);G.clangCd=Math.max(0,G.clangCd-dt);pickApples(...KCRATE);
+  if(!G.frog11&&Math.hypot(P.x-FROG11[0],P.y-FROG11[1])<12){G.frog11=true;store('pie-frog-11','1');sfx.croak();G.zs.push({x:FROG11[0],y:FROG11[1]-8,t:0,s:'ribbit!'})}
+  /* each stove steams in turn: steam hides you and your scent */
+  const ph=G.time%12;STOVES.forEach(([x,y],i)=>{const on=ph>=i*4&&ph<i*4+3.4;if(on&&G.steamOn[i]<0){G.steamOn[i]=1;for(const dx of[-1.5,0,1.5])G.clouds.push({mist:1,on:1,x:(x+dx)*T+8,y:(y-.6)*T,r:6,t:0,life:3.4});sfx.sizzle()}if(!on)G.steamOn[i]=-1});
+  /* puddles soak your paws (prints), and running past a pan rack sets the pans clanging */
+  if(at(...tile(P))=='~')G.wet=WETRUN;else if(G.wet>0)G.wet=Math.max(0,G.wet-dt*.3);
+  if(P.mv&&!P.slow&&G.clangCd<=0){const[tx,ty]=tile(P);for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])if(at(tx+a,ty+b)=='P'){G.clangCd=2;sfx.clang();G.zs.push({x:(tx+a)*T+8,y:(ty+b)*T-6,t:0,s:'CLANG!'});hear((tx+a)*T+8,(ty+b)*T+8,90);break}}
+  if(!still&&Math.random()<dt*.4)sfx.sizzle();
+  if(P.y<2*T&&P.x>9*T&&P.x<11*T&&!G.alert)finishKitch()},
+ under(){drawScent();if(!G.frog11)v.drawImage(FROG,FROG11[0]-5,FROG11[1]-9-(!still&&Math.sin(G.t*2.3)>.92?2:0));
+  if(!G.applesGot){v.fillStyle='#18211f';v.fillRect(KCRATE[0]-7,KCRATE[1]-8,14,10);v.fillStyle='#8a6238';v.fillRect(KCRATE[0]-6,KCRATE[1]-7,12,8);for(let i=0;i<3;i++)v.drawImage(APPLE,KCRATE[0]-6+i*4,KCRATE[1]-11,6,6)}},
+ over(ox,oy){/* chefs' hats */for(const d of dogs)if(d.st!='out'){v.fillStyle='#18211f';v.fillRect(d.x-4|0,d.y-22|0,8,6);v.fillStyle='#f3f3ee';v.fillRect(d.x-3|0,d.y-21|0,6,4);v.fillRect(d.x-4|0,d.y-24|0,8,3)}
+  l2Over(ox,oy,'THE KITCHENS','Under the Frostmill, 04:16')},
+ radarMark(ra,p,q){if((G.t*3|0)%2){ra.fillStyle='#a9b4ff';ra.fillRect(p(9*T)|0,q(0)|0,12,6)}}};
+const KITCH_IN=[[6,"The kitchens! The night crew are chefs, and chefs have the best noses in the forest."],[6,"The stoves steam one after another. Steam hides you, and your scent."],
+ [6,"The scullery on the west has puddles: wet paws leave prints. The pantry on the east has pan racks: run past them and they clang."],[0,"So: walk, don't splash, and breathe through my mouth."]];
+const kitchen=(first=true)=>l2Start(KITCH,first,'frog11',KITCH_IN,'Stove steam hides you and your scent. Puddles wet your paws; running past pans makes them clang.');
+const finishKitch=()=>l2Card('3-2','The kitchens','pie-best-kitchen',[['Frogs',G.frog11?'1 of 1':'0 of 1']],
+ G.seen==0?'Your codename is Sous Chef. In and out without a sound.':G.caught==0?'Your codename is Simmer. Things heated up, but never boiled over.':'Your codename is Burnt Toast. Still edible.',['Next: The honey larder',()=>go(nth('3-3'))],['Sneak in again',()=>kitchen(false)]);
+/* drawing the spice store and kitchens */
+const buildL3=(L,kind)=>{const w=mk(W*T,L.HH*T),g=w.getContext('2d'),R=(c,x,y,ww,h)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(ww),Math.round(h))},A=(x,y)=>L.M[y]?.[x]||'#';seed=kind=='spice'?131:141;
+ for(let y=0;y<L.H;y++)for(let x=0;x<W;x++){const c=A(x,y),X=x*T,Y=y*T;
+  if(c=='#'){const face=A(x,y+1)!='#'&&y<L.H-1;R('#1e1814',X,Y,T,T);if(face){R(kind=='kitchen'?'#d9d2c4':'#8a6a4a',X,Y,T,T);if(kind=='kitchen')for(let i=0;i<T;i+=4){R('#c4bcac',X+i,Y,1,11);R('#c4bcac',X,Y+i,T,1)}else for(let i=2;i<T;i+=5)R('#7a5a3c',X+i,Y,1,10);R('#3a2a22',X,Y+11,T,5)}continue}
+  if(c=='z'){R('#5a5030',X,Y,T,T);for(let i=0;i<6;i++)R(['#7a9a40','#a8b060','#5a7a30','#c8a040'][(rnd()*4)|0],X+(rnd()*14|0),Y+(rnd()*14|0),2,1);continue}
+  if(c=='~'){R(kind=='kitchen'?'#b8b0a0':'#6a5a4a',X,Y,T,T);blob(g,X+8,Y+8,6,'#5d8a9a');blob(g,X+6,Y+7,2,'#9fc8d0');continue}
+  if(kind=='kitchen'){R((x+y)%2?'#b8b0a0':'#a8a090',X,Y,T,T);R('#8a8274',X,Y+15,T,1);R('#8a8274',X+15,Y,1,T)}
+  else{R('#6a5040',X,Y,T,T);for(let i=0;i<4;i++)R(i%2?'#5e4636':'#664c3c',X,Y+i*4,T,3);if(rnd()>.8)R(['#c8463c','#e0b040','#7a9a40'][(rnd()*3)|0],X+(rnd()*13|0),Y+(rnd()*13|0),2,1)}}
+ for(let y=0;y<L.H;y++)for(let x=0;x<W;x++){const c=A(x,y),X=x*T,Y=y*T;
+  if(c=='A'){R('#161d18',X-1,Y-9,T+2,25);R('#5a3d24',X,Y-8,T,23);for(const b of[-6,1,8]){R('#3a2819',X,Y+b+5,T,1);for(let i=0;i<3;i++){R('#18211f',X+1+i*5,Y+b-1,4,6);R(['#c8463c','#e0b040','#7a9a40','#a0603a','#f3ead2'][(x+y+b+i+9)%5],X+2+i*5,Y+b,2,4)}}}
+  if(c=='S'){R('#161d18',X,Y-5,T,21);R('#c9b48f',X+1,Y-4,14,18);R('#a8946f',X+1,Y+8,14,6);R('#5a3d24',X+5,Y-2,6,3)}
+  if(c=='Q'){R('#161d18',X+1,Y-3,14,18);R('#8a5a3a',X+2,Y-2,12,16);R('#6a4028',X+2,Y+9,12,5);R('#2a1d14',X+5,Y+2,6,4);R('#d0d0c8',X+6,Y+3,1,1);R('#d0d0c8',X+8,Y+4,1,1)}
+  if(c=='R'){R('#3a2819',X+2,Y-6,2,20);R('#3a2819',X+12,Y-6,2,20);R('#3a2819',X+2,Y-6,12,2);for(let i=0;i<4;i++){R(['#7a9a40','#a8b060','#e8dcc0'][i%3],X+3+i*3,Y-4,2,8+i%2*3)}}
+  if(c=='O'&&A(x-1,y)!='O'){R('#161d18',X,Y-6,64,22);R('#3a4148',X+1,Y-5,62,20);R('#56616b',X+1,Y-5,62,3);for(let i=0;i<4;i++){blob(g,X+8+i*16,Y+2,5,'#18211f');blob(g,X+8+i*16,Y+2,3.5,i%2?'#ff7a3a':'#d0582a')}R('#8f9aa1',X+20,Y-12,8,7);R('#6f7a81',X+44,Y-11,10,6)}
+  if(c=='K'){R('#161d18',X,Y-4,T,20);R('#8f9aa1',X+1,Y-3,14,18);R('#4f6f7a',X+3,Y-1,10,9);R('#c9d3d8',X+7,Y-6,2,4)}
+  if(c=='P'){R('#3a2819',X+1,Y-8,14,2);for(let i=0;i<3;i++){blob(g,X+3+i*5,Y-2+i%2*2,3.2,'#18211f');blob(g,X+3+i*5,Y-2+i%2*2,2.4,'#c87a4a');R('#3a2819',X+2+i*5,Y-8,1,5)}}
+  if(c=='T'){R('#161d18',X,Y-4,T,18);R('#b98b52',X+1,Y-3,14,9);R('#8c6337',X+1,Y+6,14,6);R('#f3ead2',X+3,Y-2,6,4)}
+  if((c=='U'||c=='D')&&A(x-1,y)!=c){R('#18211f',X,Y,32,T);R('#5a3d24',X+2,Y+2,28,14);for(let i=0;i<4;i++)R('#3a2819',X+2,Y+3+i*3,28,1)}}
+ L.world=w;
+ L.shade=[0,1,2].map(f=>{const c=mk(W*T,L.HH*T),h=c.getContext('2d');h.fillStyle='#0a060690';h.fillRect(0,0,W*T,L.HH*T);h.globalCompositeOperation='destination-out';
+  for(const[x,y,r]of L.LIGHTS)for(let i=0;i<8;i++){h.globalAlpha=.15;h.beginPath();h.arc(x*T,y*T,Math.max(3,r+4-i*7+(f==2?2:f)),0,7);h.fill()}
+  h.globalCompositeOperation='source-over';for(const[x,y,r,a=1,col='#ffd08a']of L.LIGHTS)for(let i=0;i<4;i++){h.globalAlpha=.07*a;h.fillStyle=col;h.beginPath();h.arc(x*T,y*T,Math.max(4,r-i*13+f),0,7);h.fill()}return c})};
+
+
 /* ---------- the two item slots ---------- */
 /* Weapon slot: the thing you throw or fire. Item slot: the basket to wear, or medicine to take. Tap to use; press and hold to pick. */
 const WEAP=[{id:'bone',name:'Squeaky bone',short:'Bone',icon:()=>TOY,has:()=>true,n:()=>null,ok:()=>G.toyCd<=0,use:()=>doToy()},
@@ -1489,7 +1575,7 @@ function draw(dt){if(!$('brief').hidden){slide();return}const[wx,wy]=want(),k=1-
  v.drawImage(world,0,0);LV.under?.(ox,oy);
  if(LV.id=='cabin'){const ff=still?0:(G.t*7|0)%3;v.fillStyle='#f0903c';for(let i=0;i<6;i++){const h=[5,8,6,9,7,4][(i+ff*2)%6];v.fillRect(170+i*2.4|0,17*T+12-h,2,h)}v.fillStyle='#ffd98a';for(let i=0;i<3;i++)v.fillRect(173+i*3,17*T+8+(ff+i)%3,2,4);
  if(!G.pie){v.drawImage(PIE,249,74);if(!still){v.fillStyle='#fff8e477';for(let i=0;i<3;i++){const p=(G.t*.5+i/3)%1;v.fillRect(252+i*4+Math.sin(p*6+i)*1.5|0,72-p*11|0,1,2)}}}}
- const paws=m=>{for(const q of G.prints){v.globalAlpha=m*q.a*Math.min(1,((q.life||DRY)-q.t)/5)*(q.sw?Math.max(0,1-q.sw*2):1);const x=Math.round(q.x+q.ox),y=Math.round(q.y+q.oy)-1;v.fillStyle=q.icing?'#f2a9a0':q.snow?(LV.id=='mill'?'#fff6e2':'#7f99a8'):'#bfe3e2';v.fillRect(x-1,y,3,2);v.fillRect(x-1,y-2,1,1);v.fillRect(x+1,y-2,1,1);if(q.snow&&!q.icing&&LV.id!='mill'){v.fillStyle='#f1f6f8';v.fillRect(x-1,y+2,3,1)}}v.globalAlpha=1};paws(.9);
+ const paws=m=>{for(const q of G.prints){if(q.scent)continue;v.globalAlpha=m*q.a*Math.min(1,((q.life||DRY)-q.t)/5)*(q.sw?Math.max(0,1-q.sw*2):1);const x=Math.round(q.x+q.ox),y=Math.round(q.y+q.oy)-1;v.fillStyle=q.icing?'#f2a9a0':q.snow?(LV.id=='mill'?'#fff6e2':'#7f99a8'):'#bfe3e2';v.fillRect(x-1,y,3,2);v.fillRect(x-1,y-2,1,1);v.fillRect(x+1,y-2,1,1);if(q.snow&&!q.icing&&LV.id!='mill'){v.fillStyle='#f1f6f8';v.fillRect(x-1,y+2,3,1)}}v.globalAlpha=1};paws(.9);
  if(LV.id=='cabin'){cloth();critter()}
  const ent=[...dogs.map(d=>({y:d.y,f(){sh(d.x,d.y);if(d.st=='out'){v.save();v.translate(Math.round(d.x),Math.round(d.y-5));v.rotate(Math.PI/2);v.drawImage(DOGS[d.k].d[0],-7,-8);v.restore()}else if(d.st=='sleep'){const h=d.giggle>0,X=Math.round(d.x-8+(h?Math.sin(G.t*42)*2.2:0)),Y=Math.round(d.y-10+(h?-Math.abs(Math.sin(G.t*15))*3:Math.sin(G.t*2)>0?1:0));v.drawImage(ZZS[d.k],X,Y);if(h){const k=(G.t*14|0)%2*3;v.fillStyle='#18211f';v.fillRect(X+12,Y-3+k,5,6);v.fillRect(X+1,Y-1+3-k,4,5);v.fillStyle='#fff3cf';v.fillRect(X+13,Y-2+k,3,4);v.fillRect(X+2,Y+3-k,2,3);v.fillStyle='#e2654a';v.fillRect(X+5,Y+8,2,1);v.fillRect(X+11,Y+8,2,1)}}else if(d.st=='drowsy'&&d.wait>3.3)v.drawImage(DOGS[d.k].yawn[0],Math.round(d.x-7),Math.round(d.y-13));else if(d.act&&d.act.k!='glance'){const a=DOGS[d.k][d.act.k];v.drawImage(a[(d.act.t*8|0)%a.length],Math.round(d.x-7),Math.round(d.y-13))}else v.drawImage(DOGS[d.k][dirOf(d.ang+(d.mv?0:d.look))][d.mv?1+(d.step/6|0)%2:0],Math.round(d.x-7),Math.round(d.y-13))}})),
   {me:1,y:P.y,f(){const X=Math.round(P.x),Y=Math.round(P.y);if(P.inBox){const b=(G.t*.4)%1<.06;v.fillStyle='#0b0f12';v.fillRect(X-5,Y-1,10,3);if(!b){v.fillStyle='#fff3cf';v.fillRect(X-3,Y,2,1);v.fillRect(X+2,Y,2,1)}return}sh(P.x,P.y);if(P.basket){const b=P.mv?(P.step/5|0)%2:0;if(P.tuck<1)drawTail(v,TAIL);v.drawImage(BAS,X-8,Y-12-b);if(P.mv){v.fillStyle='#fff8e4';v.fillRect(X-3,Y-5-b,2,2);v.fillRect(X+2,Y-5-b,2,2)}}else if(P.swim){const f=FOX[P.dir][0],s=still?0:Math.sin(G.t*4)*1.5|0;v.fillStyle='#0b2530';v.fillRect(X-7,Y-3,14,4);v.fillStyle='#9fd6e0';v.fillRect(X-9+s,Y-2,5,1);v.fillRect(X+4-s,Y-2,5,1);v.fillRect(X-5,Y+1,10,1);v.drawImage(f,0,0,f.width,9,X-(P.dir=='l'?f.width-7:7),Y-10,f.width,9)}else{const f=FOX[P.dir][P.mv?1+(P.step/6|0)%2:0],put=()=>v.drawImage(f,X-(P.dir=='l'?f.width-7:7),Y+1-f.height);if(P.dir=='u'){put();drawTail(v,TAIL)}else{drawTail(v,TAIL);put()}if(G.pie)v.drawImage(PIE,X-7,Y-22)}}}];
@@ -1561,6 +1647,6 @@ function tick(dt){G.t+=dt;crackle(dt);wind();tailStep(dt);if(!$('acts').hidden)s
  else if(G.mode=='fade'){G.fade+=dt*1.3;if(G.fade>=1.2){const t=G.caught;reset();snap();G.mode='play';$('state').textContent='All quiet';$('state').className='';if(t==1)say(LV.caughtLine?LV.caughtLine():[[1,"They walked you to the door and gave you a biscuit, didn't they?"],[0,"...It was a good biscuit."],[1,"The pie's back on the table. Try again, dear. "+(G.bump?"Hide beside their path, not on it.":"Watch where they're looking.")]])}}}
 let last=0;const loop=n=>{const dt=Math.min(.05,(n-last)/1000||0);last=n;if(G.mode!='title'){tick(dt);draw(dt)}requestAnimationFrame(loop)};
 addEventListener('resize',size);reset();size();requestAnimationFrame(loop);
-window.pieGame={DOCK,dock,MILL,mill,OFFICE,office,CATLV,cat,MANLV,mantis,ORCH,orchard,GLASS,glass,CELLAR,cellar,OWLLV,owl,get LV(){return LV},useLevel,SAVE,STAGES,checkpoint,go,RUNS,PX,PY,M,TAIL,onRouteAny:()=>dogs.some(onRoute),G,P,J,keys,tick,path,tile,ctr,sight,get dogs(){return dogs}};
+window.pieGame={DOCK,dock,MILL,mill,OFFICE,office,CATLV,cat,MANLV,mantis,ORCH,orchard,GLASS,glass,CELLAR,cellar,OWLLV,owl,SPICE,spice,KITCH,kitchen,get LV(){return LV},useLevel,SAVE,STAGES,checkpoint,go,RUNS,PX,PY,M,TAIL,onRouteAny:()=>dogs.some(onRoute),G,P,J,keys,tick,path,tile,ctr,sight,get dogs(){return dogs}};
 }
 </script></body></html>
