@@ -27,6 +27,7 @@ button.go{background:var(--warm);border-color:var(--warm);color:#23160a;font-wei
 #nsboon div,#nstin div{display:grid;gap:10px;width:min(360px,90vw)}
 #nsboon div button,#nstin div button{display:grid;gap:3px;text-align:left;padding:10px 14px;border-color:var(--c,var(--line));border-left-width:6px;width:auto;height:auto;min-height:0}
 #nsboon div button b,#nstin div button b{font-size:19px;color:var(--ink)}#nsboon div button i,#nstin div button i{font-style:normal;color:var(--warm);font-size:15px}#nsboon div button small{font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+#nstin div button.go{border-left-width:2px;text-align:center;justify-items:center}
 #nsboon div button span,#nstin div button span{font-size:15px;color:var(--soft);line-height:1.25}#nstin div button small{color:var(--warm);font-size:15px}#nstin div button:disabled{opacity:.5}
 
 #hud{position:fixed;top:calc(var(--t) + 10px);left:calc(var(--l) + 12px);right:calc(var(--r) + 12px);display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
@@ -164,7 +165,7 @@ html.scroll,html.scroll body{touch-action:pan-y!important;overflow:auto}#pick *{
 </div></div>
 <div id="end" hidden><h2 id="etitle"></h2><dl id="score"></dl><p id="rank"></p><div class="btns"><button class="go" id="onward"></button><button id="again"></button></div><small id="saved" role="status"></small></div>
 <div id="title"><canvas id="poster"></canvas><div><h1>Operation Warm Pie</h1><p>One retired fox. One mountain bakery.<br>One very suspicious pie.</p></div>
-<div class="f"><div class="btns"><button class="go" id="play">Start sneaking</button><button id="stages" hidden>Stages</button><button id="nsplay">Night Shift</button></div><small id="best">Best with sound on</small><small id="ver">Version: 30 Dec, 20:33</small></div></div>
+<div class="f"><div class="btns"><button class="go" id="play">Start sneaking</button><button id="stages" hidden>Stages</button><button id="nsplay">Night Shift</button></div><small id="best">Best with sound on</small><small id="ver">Version: 30 Dec, 20:38</small></div></div>
 <div id="nsboon" hidden role="dialog" aria-label="Choose a gift"><h2></h2><p></p><div></div><button id="nsreroll" hidden>Re-roll</button></div><div id="nstin" hidden role="dialog" aria-label="The biscuit tin"><h2>The biscuit tin</h2><p></p><div></div><button id="nstinx">Close the tin</button></div>
 <div id="callpick" hidden role="dialog" aria-label="Call someone"><h2>Call</h2><div></div><button id="uncall">Never mind</button></div><div id="pick" hidden><h2>Stages</h2><div id="list"></div><button id="unpick">Back</button></div>
 
@@ -2378,7 +2379,7 @@ const ring=who=>{$('callpick').hidden=true;const c=CALLS[LV.id]?.[who];let q=who
  if(!q){q={nana:[[1,"Nothing new, dear. Keep your head down."]],otter:[[6,"Um. I don't have anything for this bit. Good luck!"]],thistle:[[4,"You know what to do, lad. You always did."]]}[who]}
  if(who=='thistle'){const f=q[0];q=[[f[0],f[1],'',()=>{G.thistle=(G.thistle||0)+1}],...q.slice(1)]}
  G.calls=(G.calls||0)+1;say(q)};
-const openCalls=()=>{if(G.mode!='play'||G.scene)return;const w=callWho();if(!w.length)return;keys.clear();drop();const box=$('callpick');box.querySelector('div').replaceChildren(...w.map(k=>{const b=document.createElement('button');b.textContent=CNAMES[k];b.onclick=()=>{wake();ring(k)};return b}));box.hidden=false;G.mode='callpick'};
+const openCalls=()=>{if(RUN.on||RUN.hub)return;if(G.mode!='play'||G.scene)return;const w=callWho();if(!w.length)return;keys.clear();drop();const box=$('callpick');box.querySelector('div').replaceChildren(...w.map(k=>{const b=document.createElement('button');b.textContent=CNAMES[k];b.onclick=()=>{wake();ring(k)};return b}));box.hidden=false;G.mode='callpick'};
 /* ---------- the two item slots ---------- */
 /* Weapon slot: the thing you throw or fire. Item slot: the basket to wear, or medicine to take. Tap to use; press and hold to pick. */
 const WEAP=[{id:'bone',name:'Squeaky bone',short:'Bone',icon:()=>TOY,has:()=>true,n:()=>null,ok:()=>G.toyCd<=0,use:()=>doToy()},
@@ -2471,6 +2472,12 @@ const UPG=[
  {id:'gift',name:'Welcome gift',d:'Start every night with a gift from a friend.',cost:[120]},
  {id:'insure',name:'Biscuit insurance',d:'The first catch in every area costs nothing.',cost:[180]}];
 const up=k=>META.up[k]||0;
+const KEEP={nana:{who:'radio',name:"Nana's tea cosy",d:'One more slice of pie.',line:[1,"Take my tea cosy, dear. It's in the drawer under the radio. Keeps things warm. Including foxes."]},
+ otter:{who:'otter',name:'Spare battery',d:'Start the night with the Kasumi cloak.',line:[6,"Here! A spare battery for the cloak. If you wear it, I'll have the cloak ready for you before you go down."]},
+ nutter:{who:'nutter',name:'Lucky acorn',d:'Start the night with four frozen apples.',line:[5,"Sir! My lucky acorn. Frozen solid. Throws lovely. I've got a few more like it."]},
+ pip:{who:'pip',name:'Log feather',d:'One more re-roll, and 15% more crumbs.',line:[12,"Have one of my feathers! I've got plenty. It's logged as a gift, so it's official."]},
+ dump:{who:'dump',name:'Coconut',d:'Guards take 10% longer to notice you.',line:[15,"Mmf... have my coconut, sir. It's a lucky coconut. Shh. Coconut."]}};
+const keepOf=who=>Object.keys(KEEP).find(k=>KEEP[k].who==who);
 const HEAT=['Mild','Warm','Peppery','Hot','Fiery','Volcanic'];
 const SCRAPS=["THE REHEARSAL. Serves one fox. Prep time: one night, repeated as needed.",
  "Step 1. Take one retired fox. Warm gently by a hearth until trusting.",
@@ -2481,6 +2488,7 @@ const SCRAPS=["THE REHEARSAL. Serves one fox. Prep time: one night, repeated as 
 let nsR=Math.random;/* tests can seed the room maker */const nsSeed=n=>{if(n==null){nsR=Math.random;return}let a=n>>>0;nsR=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};const rI=(a,b)=>a+Math.floor(nsR()*(b-a+1)),pickOf=a=>a[Math.floor(nsR()*a.length)];
 const startRun=()=>{META.runs++;metaSave();Object.assign(RUN,{on:true,hub:false,area:0,room:0,maxW:3+up('slice'),boons:{},crumbs:0,shield:0,rerolls:up('reroll'),crumbMul:1+.25*up('crumb'),grace:3+2*up('head'),
  flourGot:up('pockets')>0,flour:up('pockets')?2:0,flourPer:0,apples:0,icing:0,bagGot:false,cloak:false,timer:false,ghostHeal:false,scrapGot:false,caughtAll:0,spotted:0,ghosts:0,rooms:0,insured:{},fates:{},m:{see:1,range:1,tip:1,ko:1,front:0,hear:1,bonkN:1,dmg:1,decay:1}});
+ const kw=META.wear;if(kw=='nana')RUN.maxW++;if(kw=='otter'){RUN.cloak=true;RUN.boons.cloak=1}if(kw=='nutter')RUN.apples+=4;if(kw=='pip'){RUN.rerolls++;RUN.crumbMul+=.15}if(kw=='dump')RUN.m.see*=.9;
  if(META.spiceOn>=4)RUN.maxW=Math.max(1,RUN.maxW-1);RUN.crumbMul+=.25*(META.spiceOn||0);RUN.warmth=RUN.maxW;RUN.shopIn={};
  if(up('gift'))enterRoom({type:'boon',ally:pickOf(Object.keys(ALLY))});else enterRoom({type:'boon',ally:pickOf(['nana','otter','nutter','pip'])})};
 const applyRM=()=>Object.assign(RM,RUN.m);
@@ -2536,7 +2544,8 @@ const genGuards=(L,n,depth)=>{const routes=[],speeds=[],sets=[];let tries=0;
   else{const w=rI(3,7),h=rI(3,6);r=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];if(!r.every(([a,b])=>a<19&&b<RH-2&&ok(a,b)))continue}
   if(!r.every((p,i)=>{const q=r[(i+1)%r.length];return path(p[0],p[1],q[0],q[1])}))continue;
   routes.push(r);speeds.push(13+Math.min(5,depth*.45)+nsR()*2|0);sets.push(4+routes.length%4)}
- Object.assign(L,{routes,speeds,sets,homes:[]})};
+ const homes=routes.map(()=>null);if(L.nap)for(let i=0;i<routes.length&&i<2;i++){homes[i]=routes[i][0];routes[i]=null}
+ Object.assign(L,{routes,speeds,sets,homes})};
 const nsLights=L=>[...(L.LIGHTS||[]),...(L.cands||[]).map(([x,y],i)=>G.nsLit?.[i]===false?null:[x+.5,y+.5,40,.9]).filter(Boolean)];
 const enterRoom=reward=>{saveTools();const a=RUN.area,A=AREAS[a],depth=a*ROOMS+RUN.room;RUN.rooms++;
  const gen=genRoom(a,depth,false),pal=PAL_AREA[A.key];
@@ -2555,12 +2564,12 @@ const enterRoom=reward=>{saveTools();const a=RUN.area,A=AREAS[a],depth=a*ROOMS+R
  L.rw=gen.rw;L.reward=reward;
  /* what lies behind each door: a different reward on each, where possible */
  const ex=[];L.next=gen.doors.map(()=>{if(RUN.room+1>=ROOMS)return{type:'boss'};const r=rollReward(ex);ex.push(r.type=='boon'?'boon:'+r.ally:r.type);return r});
- if(reward.type=='shop')RUN.shopIn[a]=1;
+ if(reward.type=='shop')RUN.shopIn[a]=1;L.nap=RUN.rooms>1&&reward.type!='shop'&&nsR()<.28;
  clear();useLevel(L);const sp=META.spiceOn||0,n=reward.type=='shop'?0:Math.min(6,2+Math.floor(depth/3)+Math.floor(sp/2));genGuards(L,n,depth+sp*1.5);
  Object.assign(G,{scene:0,bonks:0,nut:null,vel:null,orc:null,apl:[],weq:G.weq||'pin',ieq:RUN.cloak?'cloak':'basket',nsGot:false});
  runTools();reset();if(RUN.flourPer){G.flour=(G.flour||0)+RUN.flourPer;G.flourGot=true;RUN.flourGot=true;toolLab()}
  Object.assign(G,{time:0,caught:0,seen:0,told:0,rings:[],zs:[],mode:'play',hint:0,quick:false,banner:4.2,fade:0});applyRM();show(true);$('hint').textContent='';snap();nsHud(true);if(RUN.toast){G.zs.push({x:P.x,y:P.y-24,t:0,s:RUN.toast});RUN.toast=null}
- if(RUN.room==0)say([[1,pickOf(A.radio)]])};
+ if(RUN.room==0)say([[1,pickOf(A.radio)]]);else if(L.nap)say([[12,pickOf(["Pip here! Somebody's napping in this one. Tiptoe, or they'll wake up grumpy.","Shh! Pip here. A guard's asleep on the floor in here. Noise wakes them.","Pip again! Nap time in this room. Don't run, don't knock, don't sneeze."])]])};
 const rName=r=>({boon:'gift',crumbs:'crumbs',cocoa:'cocoa',supply:'supplies',scrap:'scrap of paper',boss:'boss',shop:'pantry'}[r.type]);
 /* ---- what each area does ---- */
 const areaTick=(k,L,dt)=>{const[tx,ty]=tile(P),c=at(tx,ty);
@@ -2626,7 +2635,7 @@ const offerBoons=ally=>{const own=b=>RUN.boons[b.id]||0,pool=BOONS.filter(b=>b.a
  if(!pool.length){RUN.crumbs+=20;G.mode='play';G.zs.push({x:P.x,y:P.y-20,t:0,s:'+20 crumbs'});return}deal()};
 const runToolsKeep=()=>{G.flourGot=RUN.flourGot||G.flourGot;if(RUN.flour>(G.flour||0))G.flour=RUN.flour;if(RUN.apples>(G.apples||0)){G.apples=RUN.apples;G.applesGot=1}RUN.flour=G.flour||0;RUN.apples=G.apples||0;toolLab()};
 /* ---- the HUD: slices of pie, where you are, crumbs ---- */
-let nsSig='';const nsHud=force=>{const el=$('nsrun');if(!RUN.on){if(!el.hidden)el.hidden=true;return}const s=RUN.warmth+'/'+RUN.maxW+'/'+RUN.shield+'/'+RUN.area+'/'+RUN.room+'/'+RUN.crumbs;if(!force&&s==nsSig&&!el.hidden)return;nsSig=s;el.hidden=false;
+let nsSig='';const nsHud=force=>{const cb=$('callb'),hideCall=RUN.on||RUN.hub;if(cb.hidden!=hideCall)cb.hidden=hideCall;const el=$('nsrun');if(!RUN.on){if(!el.hidden)el.hidden=true;return}const s=RUN.warmth+'/'+RUN.maxW+'/'+RUN.shield+'/'+RUN.area+'/'+RUN.room+'/'+RUN.crumbs;if(!force&&s==nsSig&&!el.hidden)return;nsSig=s;el.hidden=false;
  el.innerHTML='<span class="pies">'+Array.from({length:RUN.maxW},(_,i)=>`<i class="${i<RUN.warmth?'on':''}"></i>`).join('')+(RUN.shield?`<em>+${RUN.shield}</em>`:'')+'</span><span>'+(RUN.boss?'Boss':AREAS[RUN.area].key.replace('snow','grounds')+' '+(RUN.room+1)+'/'+ROOMS)+' · '+RUN.crumbs+' crumbs</span>'};
 /* ---- getting caught ---- */
 const nsCaught=()=>{RUN.caughtAll++;const free=RUN.shield>0||(up('insure')&&!RUN.insured[RUN.area]);
@@ -2642,10 +2651,10 @@ const BOSSLINE={cat:[[[7,"A fox in my granary. How new."],[0,"Have we met?"],[7,
  owl:[[[9,"I heard you coming before you knew you were coming."]],[[9,"Same footsteps as last night. Same breath. Same fox."]],[[9,"Do you hear the clock, fox? It never strikes one."]],[[9,"Hoo. You again. You always come down the same stairs, even when they're different stairs."]]],
  bear:[[[10,"Mmm... fox. You smell like... yesterday."]],[[10,"You smell exactly the same as last time, little fox. Nobody smells exactly the same twice. Except you."]],[[10,"Honey for everyone, Meringue says. Even foxes who keep coming back."]]],
  mer:[[[11,"So you made it all the way down, brother."],[0,"Brother?"],[11,"Oh, they haven't put that bit in yet? Never mind. Come and lose."]],[[11,"Again, brother? How many times have they made you do this?"],[0,"Who's 'they'?"],[11,"The ones who write the recipes. The Guild rehearses everything. Even you."]],[[11,"You know what happens if you win, don't you? Midnight. Again."]],[[11,"Read the recipe, brother. Then decide whose idea all this was."]]]};
-const startBoss=()=>{saveTools();const A=AREAS[RUN.area],k=A.boss;RUN.boss=true;nsHud(true);
+const startBoss=()=>{saveTools();const A=AREAS[RUN.area],k=A.boss;RUN.boss=true;if(RUN.warmth<RUN.maxW){RUN.warmth++;RUN.toast='A cocoa before the fight: +1 slice'}nsHud(true);
  ({cat:()=>cat(false),owl:()=>owl(false),bear:()=>bear(false),mer:()=>merStage(false)})[k]();bossSplash(...A.bossName);
  runTools();if(RUN.cloak){LV.cloak=true;G.ieq='cloak'}G.graceT=Math.max(G.graceT||0,2);applyRM();
- const met=META.met[k]||0;META.met[k]=met+1;metaSave();const lines=BOSSLINE[k],L=met==0?lines[0]:lines[1+(met-1)%(lines.length-1)];
+ if(RUN.toast){G.zs.push({x:P.x,y:P.y-24,t:0,s:RUN.toast});RUN.toast=null}const met=META.met[k]||0;META.met[k]=met+1;metaSave();const lines=BOSSLINE[k],L=met==0?lines[0]:lines[1+(met-1)%(lines.length-1)];
  setTimeout(()=>{if(RUN.on&&G.mode=='play'){G.scene=1;G.cutF=[P.x,P.y-30];say(L,()=>{G.scene=0},true)}},2200)};
 const runBossDone=()=>{const k=AREAS[RUN.area].boss;META.beat[k]=(META.beat[k]||0)+1;metaSave();saveTools();RUN.boss=false;
  RUN.crumbs+=Math.round(25*RUN.crumbMul);if(k=='mer')return runWin();RUN.area++;RUN.room=0;enterRoom({type:'boon',ally:pickOf(Object.keys(ALLY))})};
@@ -2715,11 +2724,11 @@ const TALK={
   {c:()=>B_('bear')>=1,l:[[15,"Zzz... the bear says you smell the same every night, sir... zzz..."],[0,"He's not wrong."]]}]};
 const BARK={radio:["Cocoa's on, dear.","The door's at the top, dear.","Mind the biscuits. They add up."],otter:["I'm building something. Don't look.","Have you tried the Kasumi cloak? It's mostly invisible.","Shiny doors are good doors."],nutter:["Pin's ready, sir!","From behind, sir!","Gran says hello. Probably."],pip:["Logged!","Night "+'X'+". Still logging.","Tweet. That's a joke. I'm a wren."],dump:["Zzz...","...coconut...","Mmf."]};
 const hasTalk=id=>(TALK[id]||[]).some((t,i)=>t.c()&&!(META.talk[id]||[]).includes(i));
-const denTouch=n=>{if(n.tin)return openTin();if(n.door){G.mode='end';card({ns:1,title:"Tonight's shift",text:'The Frostmill has moved its walls again. Take what you can, carry what you find, and come home.',rows:[['Slices of pie',Math.max(1,3+up('slice')-((META.spiceOn||0)>=4?1:0))],['Crumbs in the tin',META.crumbs],['Night',META.night],...(META.spiceOn?[['Spice',HEAT[META.spiceOn]]]:[])],main:['Go down',()=>{clear();startRun()}],alt:['Not yet',()=>{clear();show(true);G.mode='play'}]});return}
+const denTouch=n=>{if(n.tin)return openTin();if(n.door&&(META.keep||[]).length)return openDoor();if(n.door){G.mode='end';card({ns:1,title:"Tonight's shift",text:'The Frostmill has moved its walls again. Take what you can, carry what you find, and come home.',rows:[['Slices of pie',Math.max(1,3+up('slice')-((META.spiceOn||0)>=4?1:0))],['Crumbs in the tin',META.crumbs],['Night',META.night],...(META.spiceOn?[['Spice',HEAT[META.spiceOn]]]:[])],main:['Go down',()=>{clear();startRun()}],alt:['Not yet',()=>{clear();show(true);G.mode='play'}]});return}
  if(n.out)return walkOut();
  const list=TALK[n.id]||[],heard=META.talk[n.id]=META.talk[n.id]||[],i=list.findIndex((t,i)=>t.c()&&!heard.includes(i));
  if(i<0){const b=BARK[n.id];if(b)G.zs.push({x:n.x,y:n.y-30,t:0,s:pickOf(b).replace('X',META.night),m:1});return}
- heard.push(i);metaSave();if(n.cut){G.scene=1;G.cutF=[(n.x+P.x)/2,(n.y+P.y)/2];say(list[i].l,()=>{G.scene=0},true)}else say(list[i].l)};
+ heard.push(i);const kk=keepOf(n.id),gift=kk&&heard.length>=2&&!(META.keep||[]).includes(kk);if(gift)META.keep=[...(META.keep||[]),kk];metaSave();const lines=gift?[...list[i].l,KEEP[kk].line]:list[i].l;if(n.cut){G.scene=1;G.cutF=[(n.x+P.x)/2,(n.y+P.y)/2];say(lines,()=>{G.scene=0;if(gift)G.zs.push({x:P.x,y:P.y-24,t:0,s:'Keepsake: '+KEEP[kk].name})},true)}else say(lines,()=>{if(gift)G.zs.push({x:P.x,y:P.y-24,t:0,s:'Keepsake: '+KEEP[kk].name})})};
 const den=(back)=>{RUN.on=false;RUN.hub=true;rmNeutral();clear();useLevel(DEN);Object.assign(G,{scene:0,bonks:0,nut:null,vel:null,orc:null,apl:[],flourGot:false,applesGot:0,apples:0,bagGot:false,denT:0,nsGot:false});reset();
  for(const n of NPC)n.near=0;Object.assign(G,{fade:0,time:0,caught:0,seen:0,told:0,rings:[],zs:[],mode:'play',hint:0,quick:false,banner:back?0:4});show(true);nsHud();$('hint').textContent='';snap();
  if(!META.seenDen){META.seenDen=1;metaSave();setTimeout(()=>denTouch(NPC.find(n=>n.radio)),600);return}
@@ -2734,6 +2743,11 @@ $('nstinx').onclick=()=>{$('nstin').hidden=true;G.mode='play';sfx.basket()};
 /* tap the slices of pie to see tonight's gifts */
 $('nsrun').onclick=()=>{if(!RUN.on||G.mode!='play')return;G.mode='inv';keys.clear();drop();const box=$('nstin');box.querySelector('h2').textContent="Tonight's gifts";$('nstinx').textContent='Back to sneaking';box.querySelector('p').textContent=RUN.crumbs+' crumbs carried · '+RUN.ghosts+' rooms unseen';
  const own=BOONS.filter(b=>RUN.boons[b.id]);box.querySelector('div').replaceChildren(...(own.length?own:[null]).map(b=>{const e=document.createElement('button');e.disabled=false;if(!b){e.innerHTML='<span>No gifts yet. Find one in a room.</span>'}else{e.style.setProperty('--c',ALLY[b.ally].col);e.innerHTML=`<b>${b.name} <i>${RUN.boons[b.id]>1?'x'+RUN.boons[b.id]:''}</i></b><span>From ${ALLY[b.ally].name}</span>`}e.onclick=()=>{};return e}));box.hidden=false;sfx.blip?.()};
+const openDoor=()=>{G.mode='inv';keys.clear();drop();const box=$('nstin'),list=box.querySelector('div');$('nstinx').textContent='Not yet';
+ const draw=()=>{box.querySelector('h2').textContent="Tonight's shift";box.querySelector('p').textContent='Night '+META.night+(META.spiceOn?' · Spice: '+HEAT[META.spiceOn]:'')+' · '+META.crumbs+' crumbs in the tin. Wear one keepsake:';
+  const go=document.createElement('button');go.className='go';go.innerHTML='<b style="color:#23160a">Go down</b>';go.onclick=()=>{box.hidden=true;clear();startRun()};
+  list.replaceChildren(go,...(META.keep||[]).map(k=>{const b=document.createElement('button'),on=META.wear==k;b.style.setProperty('--c',on?'#f0b660':'var(--line)');b.innerHTML=`<b>${KEEP[k].name}${on?' <i>worn</i>':''}</b><span>${KEEP[k].d}</span>`;b.onclick=()=>{META.wear=on?null:k;metaSave();sfx.blip?.();draw()};return b}))};
+ draw();box.hidden=false};
 /* ---- the true ending: walk out of the recipe ---- */
 const walkOut=()=>{G.scene=1;G.cutF=[10*T,10*T];say([[0,"Nana. I'm not going down tonight."],[3,"B-Bramble, dear, the shift starts at m-m-midnight..."],[0,"Then it can start without me."],[6,"Go on, Bramble! Go on!"],[5,"Sir! Your letter, sir!"],[0,"'Dear Bramble. They borrowed my voice and my name and never asked me. The kettle's always on. Hazel Hedge, retired.'"],[12,"Logging it! Last night: Bramble walked out."],[3,"Br-br-bramb—"]],
  ()=>{META.trueEnd=(META.trueEnd||0)+1;metaSave();G.mode='end';card({ns:1,title:'Morning',text:'The snow outside was real. It crunched. For the first time in a very long while, it was morning. Night Shift is done, but the den will always have a fire going if you want to sneak again.',rows:[['Nights',META.night],['Times the Whisk stopped',META.beat.mer||0],['Scraps of the recipe',META.scraps+' of '+SCRAPS.length]],main:['Back to the den',()=>den(false)],alt:['Title',()=>toTitle()]})},true)};

@@ -83,7 +83,8 @@ Designer shortcuts, added to the end of the address: `?stage=1-1` opens a stage,
 - In each room: take the reward on its pedestal, then leave by a door at the top. Each door shows what the next room holds (a gift from a friend, crumbs, cocoa, supplies, the pantry shop, a recipe scrap, or the boss). Doors stay shut while guards are searching. A room crossed unseen gives bonus crumbs.
 - Slices of pie: 3 to start. A catch costs one and puts Bramble back at the room's entrance; with none left the night ends and he wakes in the den. Crumbs carried home go in the biscuit tin.
 - Gifts: Nana, Ottercon, Nutter, Pip and Sgt. Thistle each have four, in common, rare and epic strengths. Thistle's come with a cost. Tap the slices of pie to see tonight's gifts.
-- The den: walk up to a friend to talk (a ! means something new), the biscuit tin for upgrades (and spice levels after the first win), the door at the top to start a night.
+- The den: walk up to a friend to talk (a ! means something new), the biscuit tin for upgrades (and spice levels after the first win), the door at the top to start a night. After two talks, a friend gives a keepsake; wear one each night from the door.
+- Nap rooms (about a quarter of rooms after the first two): one or two guards asleep on the floor; noise wakes them. The night pantry spends crumbs you're carrying. A cocoa before each boss gives a slice back if you're hurt. The Call button is hidden during Night Shift.
 
 ## Where we're going
 
