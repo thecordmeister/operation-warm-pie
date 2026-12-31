@@ -165,7 +165,7 @@ html.scroll,html.scroll body{touch-action:pan-y!important;overflow:auto}#pick *{
 </div></div>
 <div id="end" hidden><h2 id="etitle"></h2><dl id="score"></dl><p id="rank"></p><div class="btns"><button class="go" id="onward"></button><button id="again"></button></div><small id="saved" role="status"></small></div>
 <div id="title"><canvas id="poster"></canvas><div><h1>Operation Warm Pie</h1><p>One retired fox. One mountain bakery.<br>One very suspicious pie.</p></div>
-<div class="f"><div class="btns"><button class="go" id="play">Start sneaking</button><button id="stages" hidden>Stages</button><button id="nsplay">Night Shift</button></div><small id="best">Best with sound on</small><small id="ver">Version: 30 Dec, 20:38</small></div></div>
+<div class="f"><div class="btns"><button class="go" id="play">Start sneaking</button><button id="stages" hidden>Stages</button><button id="nsplay">Night Shift</button></div><small id="best">Best with sound on</small><small id="ver">Version: 30 Dec, 20:39</small></div></div>
 <div id="nsboon" hidden role="dialog" aria-label="Choose a gift"><h2></h2><p></p><div></div><button id="nsreroll" hidden>Re-roll</button></div><div id="nstin" hidden role="dialog" aria-label="The biscuit tin"><h2>The biscuit tin</h2><p></p><div></div><button id="nstinx">Close the tin</button></div>
 <div id="callpick" hidden role="dialog" aria-label="Call someone"><h2>Call</h2><div></div><button id="uncall">Never mind</button></div><div id="pick" hidden><h2>Stages</h2><div id="list"></div><button id="unpick">Back</button></div>
 
@@ -2703,30 +2703,42 @@ const TALK={
   {c:()=>META.best>=20,l:[[1,"The kitchens! Mind your scent, dear. The chefs have noses like... well. Like chefs."],[0,"Nana, when did the moon last move?"],[1,"What a funny question."]]},
   {c:()=>B_('mer')>=1,l:[[1,"You stopped the Whisk, dear! The Council is saved!"],[0,"Then why did I hear the clock strike midnight again?"],[1,"...Rest, dear. There's another shift tonight."],[0,"There's always another shift tonight."]]},
   {c:()=>META.scraps>=3,l:[[3,"B-Bramble, dear, please put the r-r-recipe down. It isn't yours."],[0,"It's got my name in it, Nana."],[3,"Every recipe has s-s-somebody's name in it."]]},
+  {c:()=>B_('owl')>=1,l:[[1,"The owl! Well done, dear. She hears everything, you know. I do wonder what she's heard about us."],[0,"Us?"],[1,"The Council, dear. Us. The good side."]]},
+  {c:()=>B_('bear')>=1,l:[[4,"Thistle. Beat the bear, did you? He'll forgive you. Bears forgive. It's the cats you have to watch."]]},
+  {c:()=>META.night>=8,l:[[1,"Eight nights, dear. Or is it nine? I've lost count. That's not like me."],[0,"Nothing about this is like anything, Nana."]]},
+  {c:()=>(META.spiceOn||0)>=2,l:[[1,"You've been adding spice to the nights, dear. The dogs are complaining."],[0,"Good."]]},
   {c:()=>trueReady(),l:[[0,"Nana. I've read the whole recipe. Every step was written before I took it."],[3,"Then you know the n-next step, dear. The door at the top. The night shift."],[0,"I think I'll try the other door."]]}],
  otter:[{c:()=>true,l:[[6,"Bramble! Oh good, you're awake. Don't ask me how I got here. I was in the offices a minute ago."],[0,"Nobody seems to know how they got here."],[6,"I've rigged up a little system! When you find a gift in a room, it's from one of us. You pick which one you want."],[6,"The doors show what's behind them before you go through. Choose well! Or choose shiny. Shiny's fine too."]]},
   {c:()=>R_()>=2,l:[[6,"Your gifts don't come back with you, by the way. Every night you start fresh."],[0,"But the crumbs come back."],[6,"The crumbs come back! Put them in your Nana's biscuit tin. It's... a sort of upgrade bank."],[0,"An upgrade bank."],[6,"Don't think about it too hard. I didn't."]]},
   {c:()=>META.best>=20,l:[[6,"I found something odd in the Frostmill's paperwork. Every room, every guard, every pepper sack, written down before the shift starts."],[0,"A floor plan?"],[6,"A recipe. It's called 'The Rehearsal'. And your name's in the ingredients."]]},
   {c:()=>META.scraps>=1,l:[[6,"You found a page of it! 'Serves one fox.' Bramble, somebody's practising you."],[0,"Practising me for what?"],[6,"I don't know. But I don't like any recipe that calls me 'a pinch of otter'."]]},
   {c:()=>B_('mer')>=1,l:[[6,"You did it! The Whisk stopped! And then everything went back to midnight, didn't it?"],[0,"You noticed."],[6,"I notice everything. I just don't usually say. Saying is scary."]]},
+  {c:()=>B_('owl')>=1,l:[[6,"Hushwing has the best ears in the Frostmill. Knock somewhere far away and she'll go and look. Sound is a tool, Bramble!"]]},
+  {c:()=>(META.keep||[]).includes('otter')&&R_()>=6,l:[[6,"Is the battery holding up? I can't make another. The recipe doesn't have one."],[0,"The recipe?"],[6,"My recipe! For batteries! Ha. Ha. Don't look at me like that."]]},
   {c:()=>trueReady(),l:[[6,"Every page, Bramble. You've got every page of the rehearsal. You could walk out of it now. Out of the other door."],[0,"What other door?"],[6,"The one by the fire. It wasn't there yesterday. I think you made it by reading."]]}],
  nutter:[{c:()=>true,l:[[5,"Sir! Nutter, sir! I've got your rolling pin. I always seem to have your rolling pin."],[0,"Keep it warm for me, Nutter."],[5,"From behind, sir! Never from the front! Unless I've sent you something for it."]]},
   {c:()=>R_()>=1,l:[[5,"Sir, they caught you? Did you get the custard cream or the plain one?"],[0,"Plain."],[5,"Rotten luck, sir."]]},
   {c:()=>B_('cat')>=1,l:[[5,"Sir! You beat the cat! My gran says a spy is judged by who he lets go."],[0,"Your gran sounds wise."],[5,"She makes terrible tea, though."]]},
   {c:()=>R_()>=5,l:[[5,"Sir, can I ask you something? Do you ever feel like you've had today before?"],[0,"Every day, Nutter."],[5,"Me too, sir. I thought it was just being a squirrel."]]},
+  {c:()=>(META.met.cat||0)>=3,l:[[5,"Sir, the cat sends her regards. I don't know how. I think she just knows I'll see you."]]},
+  {c:()=>META.wins>=1,l:[[5,"Sir, you stopped the Whisk! Gran says well done. Also she says 'stop going back down there'."],[0,"Tell her I'm working on it."]]},
   {c:()=>trueReady(),l:[[5,"Sir. My gran gave me a letter for you. I've carried it every night and I keep forgetting to give it to you."],[0,"Give it to me outside, Nutter. In the morning."]]}],
  pip:[{c:()=>true,l:[[12,"Pip here! Mission log, night one. Bramble woke up. Bramble looked confused."],[0,"Thank you, Pip."],[12,"Logged!"]]},
   {c:()=>R_()>=2,l:[[12,"Funny thing, Bramble. My log says 'Bramble caught. Bramble caught. Bramble caught.' Same page. Same ink. I don't remember writing any of it."],[0,"Maybe you're very consistent."],[12,"I am very consistent. But not that consistent."]]},
   {c:()=>META.best>=10,l:[[12,"Every room you've been in has the same size walls. I measured. It's like somebody bakes them all in the same tin."],[0,"A tin of rooms."],[12,"A recipe of rooms!"]]},
   {c:()=>META.scraps>=2,l:[[12,"I copied out your recipe pages. Step four: 'Let him think it's his idea.' Step five: 'Biscuit.'"],[0,"That explains the biscuits."]]},
-  {c:()=>META.wins>=2,l:[[12,"I've stopped counting nights, Bramble. I've started counting you."]]}],
+  {c:()=>META.wins>=2,l:[[12,"I've stopped counting nights, Bramble. I've started counting you."]]},
+  {c:()=>B_('mer')>=1,l:[[12,"Meringue's in my log now. 'Meringue: lost again.' Then 'Meringue: lost again.' She must be so cross."]]},
+  {c:()=>(META.keep||[]).length>=3,l:[[12,"You've got so many keepsakes! I logged them all. Then I logged that I logged them."]]}],
  dump:[{c:()=>R_()>=3,l:[[15,"Mmf... coconut... Oh! Mr Bramble. I was only resting my eyes."],[0,"How did you get here, Dumpling?"],[15,"I came in with the warm air, sir. I always come in with the warm air."]]},
-  {c:()=>B_('bear')>=1,l:[[15,"Zzz... the bear says you smell the same every night, sir... zzz..."],[0,"He's not wrong."]]}]};
+  {c:()=>B_('bear')>=1,l:[[15,"Zzz... the bear says you smell the same every night, sir... zzz..."],[0,"He's not wrong."]]},
+  {c:()=>META.scraps>=4,l:[[15,"Mr Bramble... the recipe... I helped write the bit about the biscuits... zzz..."],[0,"Dumpling?"],[15,"Zzz. Coconut."]]}]};
 const BARK={radio:["Cocoa's on, dear.","The door's at the top, dear.","Mind the biscuits. They add up."],otter:["I'm building something. Don't look.","Have you tried the Kasumi cloak? It's mostly invisible.","Shiny doors are good doors."],nutter:["Pin's ready, sir!","From behind, sir!","Gran says hello. Probably."],pip:["Logged!","Night "+'X'+". Still logging.","Tweet. That's a joke. I'm a wren."],dump:["Zzz...","...coconut...","Mmf."]};
 const hasTalk=id=>(TALK[id]||[]).some((t,i)=>t.c()&&!(META.talk[id]||[]).includes(i));
 const denTouch=n=>{if(n.tin)return openTin();if(n.door&&(META.keep||[]).length)return openDoor();if(n.door){G.mode='end';card({ns:1,title:"Tonight's shift",text:'The Frostmill has moved its walls again. Take what you can, carry what you find, and come home.',rows:[['Slices of pie',Math.max(1,3+up('slice')-((META.spiceOn||0)>=4?1:0))],['Crumbs in the tin',META.crumbs],['Night',META.night],...(META.spiceOn?[['Spice',HEAT[META.spiceOn]]]:[])],main:['Go down',()=>{clear();startRun()}],alt:['Not yet',()=>{clear();show(true);G.mode='play'}]});return}
  if(n.out)return walkOut();
  const list=TALK[n.id]||[],heard=META.talk[n.id]=META.talk[n.id]||[],i=list.findIndex((t,i)=>t.c()&&!heard.includes(i));
+ if(i<0&&n.id=='pip')return openLog();
  if(i<0){const b=BARK[n.id];if(b)G.zs.push({x:n.x,y:n.y-30,t:0,s:pickOf(b).replace('X',META.night),m:1});return}
  heard.push(i);const kk=keepOf(n.id),gift=kk&&heard.length>=2&&!(META.keep||[]).includes(kk);if(gift)META.keep=[...(META.keep||[]),kk];metaSave();const lines=gift?[...list[i].l,KEEP[kk].line]:list[i].l;if(n.cut){G.scene=1;G.cutF=[(n.x+P.x)/2,(n.y+P.y)/2];say(lines,()=>{G.scene=0;if(gift)G.zs.push({x:P.x,y:P.y-24,t:0,s:'Keepsake: '+KEEP[kk].name})},true)}else say(lines,()=>{if(gift)G.zs.push({x:P.x,y:P.y-24,t:0,s:'Keepsake: '+KEEP[kk].name})})};
 const den=(back)=>{RUN.on=false;RUN.hub=true;rmNeutral();clear();useLevel(DEN);Object.assign(G,{scene:0,bonks:0,nut:null,vel:null,orc:null,apl:[],flourGot:false,applesGot:0,apples:0,bagGot:false,denT:0,nsGot:false});reset();
@@ -2748,6 +2760,10 @@ const openDoor=()=>{G.mode='inv';keys.clear();drop();const box=$('nstin'),list=b
   const go=document.createElement('button');go.className='go';go.innerHTML='<b style="color:#23160a">Go down</b>';go.onclick=()=>{box.hidden=true;clear();startRun()};
   list.replaceChildren(go,...(META.keep||[]).map(k=>{const b=document.createElement('button'),on=META.wear==k;b.style.setProperty('--c',on?'#f0b660':'var(--line)');b.innerHTML=`<b>${KEEP[k].name}${on?' <i>worn</i>':''}</b><span>${KEEP[k].d}</span>`;b.onclick=()=>{META.wear=on?null:k;metaSave();sfx.blip?.();draw()};return b}))};
  draw();box.hidden=false};
+const openLog=()=>{G.mode='inv';keys.clear();drop();const box=$('nstin'),list=box.querySelector('div');$('nstinx').textContent='Thank you, Pip';box.querySelector('h2').textContent="Pip's log";box.querySelector('p').textContent='“Every night, logged. Even the ones I don\'t remember writing.”';
+ const reach=META.best>=40?'The Whisk':['Grounds','Cellars','Kitchens','Ovens'][Math.floor(META.best/10)]||'Grounds';
+ const rows=[['Nights',META.night],['Walked home with a biscuit',Math.max(0,META.runs-META.wins)],['Whisk stopped',META.wins],['Furthest',reach],['Velvet beaten',META.beat.cat||0],['Hushwing beaten',META.beat.owl||0],['Grumble beaten',META.beat.bear||0],['Meringue beaten',META.beat.mer||0],['Recipe scraps',META.scraps+' of '+SCRAPS.length],['Keepsakes',(META.keep||[]).length+' of '+Object.keys(KEEP).length],['Crumbs in the tin',META.crumbs]];
+ list.replaceChildren(...rows.map(([k,v])=>{const b=document.createElement('button');b.innerHTML=`<b>${v}</b><span>${k}</span>`;b.onclick=()=>{};return b}));box.hidden=false;sfx.blip?.()};
 /* ---- the true ending: walk out of the recipe ---- */
 const walkOut=()=>{G.scene=1;G.cutF=[10*T,10*T];say([[0,"Nana. I'm not going down tonight."],[3,"B-Bramble, dear, the shift starts at m-m-midnight..."],[0,"Then it can start without me."],[6,"Go on, Bramble! Go on!"],[5,"Sir! Your letter, sir!"],[0,"'Dear Bramble. They borrowed my voice and my name and never asked me. The kettle's always on. Hazel Hedge, retired.'"],[12,"Logging it! Last night: Bramble walked out."],[3,"Br-br-bramb—"]],
  ()=>{META.trueEnd=(META.trueEnd||0)+1;metaSave();G.mode='end';card({ns:1,title:'Morning',text:'The snow outside was real. It crunched. For the first time in a very long while, it was morning. Night Shift is done, but the den will always have a fire going if you want to sneak again.',rows:[['Nights',META.night],['Times the Whisk stopped',META.beat.mer||0],['Scraps of the recipe',META.scraps+' of '+SCRAPS.length]],main:['Back to the den',()=>den(false)],alt:['Title',()=>toTitle()]})},true)};
