@@ -126,6 +126,16 @@ Smaller choices could also shape these, such as sparing bosses (saved as `pie-bo
 - **Pip's log** is quietly edited after the hostage stage: "Bramble did not reach the cold room." "I didn't write that!"
 - **Nana grows colder** each time Bramble spares a boss, and after Meringue's second hit she breaks in, glitching, urging him to get close.
 
+## Night Shift (the roguelike mode)
+
+A second way to play, reached from the title screen. It keeps the cast, the tone and the Frostmill, in the shape of a Hades-style roguelike.
+
+- **The framing.** Every night the Frostmill moves its walls, and Bramble sneaks down through it again: the grounds, the cellars, the kitchens, the ovens, with Velvet, Hushwing, Grumble and Meringue at the bottom of each. When he runs out of slices of pie he is walked to the door, given a biscuit, and wakes in **the den**, a safehouse under the old mill road where Ottercon, Nutter, Pip and a snoozing Dumpling somehow all are, with Nana and Thistle on the radio. Nobody can remember how they got there.
+- **The secret.** It's a rehearsal. The Guild is practising Bramble, night after night, so that he carries the bandana all the way down. Clues pile up over many nights: Pip's log repeats itself, the guards feel they've done this before, Velvet remembers every night ("I remember everything"), Grumble says Bramble smells exactly the same each time, and Meringue asks how many times they've made him do this.
+- **The recipe.** In the kitchens and ovens Bramble can find five scraps of "The Rehearsal. Serves one fox." Steps include "Add a familiar voice. If no familiar voice is to hand, bake one" and "He must carry the bandana all the way down. Do not let him read the recipe."
+- **The way out.** With all five scraps and Meringue beaten at least once, a new door appears in the den. Bramble refuses the next shift, Nana glitches, Nutter hands over Hazel Hedge's letter, and Bramble walks out into a real morning. The den stays open for more nights afterwards.
+- **Spoilers.** The deeper reveals only come after many nights and late areas, but Night Shift does hint at the story's secrets (the voice, the bandana, the Guild). It's best played alongside or after the story.
+
 ## Open questions
 
 - None at the moment.
