@@ -440,7 +440,7 @@ function update(dt){G.time+=dt;
  if(run)P.ran=.14;else{P.ran-=dt;if(!P.mv&&!P.basket&&P.ran>0){P.ran=0;P.swish=.75;sfx.swish();for(const d of dogs){const l=Math.hypot(d.x-P.x,d.y-P.y);if((d.st=='patrol'||d.st=='back')&&l<88&&d.act?.k!='yawn'&&sight(d.x,d.y-4,P.x,P.y-3)&&Math.random()<.65){d.act={k:'glance',t:1.5};d.mark=1.1;d.bub='?';sfx.hm()}else if(d.st=='sleep'&&l<44)d.stir+=.6}}}
  P.swish=Math.max(0,P.swish-dt);
  {const tc=at(...tile(P)),ice=tc=='i';P.swim=tc=='w';P.ice=ice;P.inBox=tc=='k';if(P.inBox&&P.basket){P.basket=false;$('basket').setAttribute('aria-pressed',false)}if(P.swim){run=P.run=P.slow=false;if(P.basket){P.basket=false;$('basket').setAttribute('aria-pressed',false)}}if($('basket').disabled!=P.swim)$('basket').disabled=P.swim;
- let tvx=0,tvy=0;if(P.mv){const v=P.swim?20:P.basket?24:run?64:P.slow?10+m*22:Math.min(36,14+m*32);P.ang=Math.atan2(y,x);P.dir=dirOf(P.ang);const hk=(G.pdaze>0?0:1)*(LV.sticky&&LV.sticky.includes(at(...tile(P)))?.42:1);tvx=Math.cos(P.ang)*v*hk;tvy=Math.sin(P.ang)*v*hk}
+ let tvx=0,tvy=0;if(P.mv){const v=P.swim?20:LV.id=='mill'&&at(...tile(P))=='h'?30:P.basket?24:run?64:P.slow?10+m*22:Math.min(36,14+m*32);P.ang=Math.atan2(y,x);P.dir=dirOf(P.ang);const hk=(G.pdaze>0?0:1)*(LV.sticky&&LV.sticky.includes(at(...tile(P)))?.42:1);tvx=Math.cos(P.ang)*v*hk;tvy=Math.sin(P.ang)*v*hk}
  /* ice keeps your momentum: you can't stop or turn quickly */
  if(ice){const k=Math.min(1,dt*(P.mv?1.3:.5));P.vx+=(tvx-P.vx)*k;P.vy+=(tvy-P.vy)*k}else{P.vx=tvx;P.vy=tvy}
  const a=P.vx*dt,b=P.vy*dt;if(a||b){
@@ -1300,7 +1300,7 @@ const l2Start=(L,first,frog,intro,hint)=>{clear();useLevel(L);Object.assign(G,{f
 const FROG6=[16*T+8,11*T+10],ACRATE=[1*T+8,20*T+12];
 const ORCH={id:'orchard',M:L2.orch,SN:31,H:31,HH:31,SOL:'#EYHRDA',OPQ:'#EYRD',bg:'#10161a',knock:true,tools:true,pin:true,apples:true,soft:',',crunch:true,
  LIGHTS:[[9.5,2,50],[3,9,36,.8],[3,17,36,.8],[9.5,10,40,.8],[9.5,19,40,.8],[16,14,40],[9.5,28,46]],
- routes:[[[2,2],[17,2]],[[3,5],[3,25]],[[7,10],[12,10]],[[12,19],[7,19]],[[18,5],[18,25]],[[13,14],[18,14]]],speeds:[15,17,17,17,16,14],homes:[],sets:[4,5,6,7,5,6],start:[10*T,28*T+8],warm:[],dump:-1,
+ routes:[[[2,2],[17,2]],[[3,5],[3,25]],[[7,10],[12,10]],[[12,19],[7,19]],[[18,5],[18,25]],[[13,14],[18,14]],[[8,15],[11,15]],[[7,24],[12,24]]],speeds:[15,17,17,17,16,14,16,15],homes:[],sets:[4,5,6,7,5,6,4,7],start:[10*T,28*T+8],warm:[],dump:-1,
  build:L=>buildL2(L,'orchard'),goal:()=>'Reach the garden gate at the top',
  reset(){Object.assign(G,{clouds:[],flour:G.flourGot?2:0,icing:G.bagGot?3:0,knockCd:0,swing:0,pinCd:0,apl:[],apples:G.applesGot?Math.max(G.apples,1):0});toolLab()},
  caughtLine:()=>[[1,"They walked you back to the meadow, dear. Snow tells tales. Mind your footprints."],[0,"I'll tiptoe. It sweeps them away with my tail."]],
@@ -1325,7 +1325,7 @@ const FROG7=[3*T+8,5*T+10],GCRATE=[17*T+8,20*T+12];
 const MISTS=[[[3,6],[3,10],[3,14],[3,18],[3,22]],[[9.5,7],[9.5,12],[9.5,17],[9.5,22]],[[16,6],[16,11],[16,16]]];
 const GLASS={id:'glass',M:L2.glass,SN:31,H:31,HH:31,SOL:'#EqBkODA'.replace('k',''),OPQ:'#EBkOD',bg:'#0f1814',knock:true,tools:true,pin:true,apples:true,soft:'',
  LIGHTS:[[9.5,2,50],[3,8,34,.8,'#9fe8d0'],[3,18,34,.8,'#9fe8d0'],[9.5,10,30,.7,'#9fe8d0'],[9.5,20,30,.7,'#9fe8d0'],[16,9,34,.8,'#9fe8d0'],[16,22,40,1,'#ffb070'],[6.5,14,30,.7],[12.5,14,30,.7],[9.5,28,46]],
- routes:[[[4,2],[15,2]],[[6,3],[6,26]],[[13,3],[13,26]],[[16,5],[16,20]]],speeds:[12,17,17,15],homes:[],sets:[4,5,6,7],start:[10*T,28*T+8],warm:[[16*T,21*T+4]],dump:-1,
+ routes:[[[4,2],[15,2]],[[6,3],[6,26]],[[13,3],[13,26]],[[16,5],[16,20]],[[4,8],[2,23]]],speeds:[12,17,17,15,12],homes:[],sets:[4,5,6,7,5],start:[10*T,28*T+8],warm:[[16*T,21*T+4]],dump:-1,
  build:L=>buildL2(L,'glass'),goal:()=>'Reach the great glasshouse at the top',
  reset(){Object.assign(G,{graceT:4,clouds:[],flour:G.flourGot?2:0,icing:G.bagGot?3:0,knockCd:0,swing:0,pinCd:0,apl:[],mistOn:[-1,-1,-1],apples:G.applesGot?Math.max(G.apples,1):0});toolLab()},
  caughtLine:()=>[[1,"Glass walls, dear. They can see straight through. So can you, mind."],[0,"I'll wait for the mist."]],
@@ -2001,10 +2001,11 @@ const finishKeys=()=>{G.scene=1;G.mode='scene';keys.clear();drop();say([[4,"That
   ['Next: The gantry',()=>go(nth('5-2'))],['Try the locks again',()=>keysStage(false)]))};
 /* ---- 5-2 the gantry ---- */
 const SPOTS=[{x:17.5,y:15,ax:0,ay:9,w:.3,p:0},{x:10,y:6,ax:6.5,ay:0,w:.9,p:1},{x:10,y:11,ax:6.5,ay:0,w:1.05,p:2},{x:10,y:16,ax:6.5,ay:1,w:.8,p:2.5},{x:10,y:20,ax:6.5,ay:0,w:1.1,p:3.3},{x:10,y:24,ax:6.5,ay:.8,w:.95,p:4}],FROG16=[9*T+8,13*T+10];
-const spotAt=s=>[(s.x+s.ax*Math.sin(G.time*s.w+s.p))*T,(s.y+s.ay*Math.sin(G.time*s.w*1.3+s.p))*T];
+/* the crane-rail lights linger over the rail in the middle and only flick out to the catwalks */
+const spotAt=s=>{const n=Math.sin(G.time*s.w+s.p);return[(s.x+s.ax*Math.sign(n)*Math.abs(n)**3)*T,(s.y+s.ay*Math.sin(G.time*s.w*1.3+s.p))*T]};
 const GANTLV={id:'gant',M:L5.gant,SN:30,H:30,HH:30,SOL:'#~DU',OPQ:'#DU',bg:'#080a0c',knock:true,tools:true,pin:true,apples:false,soft:'',cloak:true,icing:true,
  LIGHTS:[[2,6,30,.6],[2,16,30,.6],[2,24,30,.6],[17.5,10,30,.6],[17.5,20,30,.6],[10,17,74,1,'#ffe0a0'],[10,2,40],[10,28,40]],
- routes:[[[2,4],[2,25]],[[17,6],[17,14]],[[3,2],[16,2]]],speeds:[14,12,12],homes:[],sets:[4,5,6],start:[10*T,28*T+8],warm:[],dump:-1,
+ routes:[[[2,4],[2,25]],[[17,6],[17,14]],[[3,2],[16,2]],[[10,3],[10,14]]],speeds:[14,12,12,11],homes:[],sets:[4,5,6,7],start:[10*T,28*T+8],warm:[],dump:-1,
  build:L=>buildL5(L,'gant','whisk'),goal:()=>'Cross the gantry to the stairs at the top',
  reset(){Object.assign(G,{clouds:[],flour:G.flourGot?2:0,icing:G.bagGot?3:0,knockCd:0,swing:0,pinCd:0,apl:[],spot:0,cloak:0,cloakCd:0,graceT:4,merSeen:0});toolLab()},
  status:()=>G.spot>.15?'In the searchlight!':G.cloak>0?'Cloaked '+Math.ceil(G.cloak):null,
