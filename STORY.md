@@ -34,7 +34,6 @@ Each main character fills a role from the classic stealth formula, but their nam
 - **Psyched Mantis** (the middle of Level 2, between the glasshouses and the cellars) is a far-out hippie orchid mantis in a rainbow headband and round tinted glasses. Peace, love and psychic powers: she feels your vibes and dodges any move she can predict.
 - **The owl** (Hushwing, end of Level 2) is a silent snowy owl who guards the crew's sugar vault. She hunts by ear and never misses twice; the player bonks her when a dive misses.
 - **The cat** (Velvet, a sleek grey cat with green eyes and a purple collar) reads your habits and punishes routes you repeat. She introduces herself in the granary at the end of Level 1.
-- **The owl** snipes from above a wide snowfield.
 - **The bear** (Grumble, end of Level 3) tracks your scent, not your movement. A huge, sleepy brown bear who keeps the crew's honey. He can barely see, but he never loses a scent.
 
 ## Factions
@@ -53,13 +52,15 @@ The Guild is using Bramble to deliver Foxglaze to Meringue, so it can remove the
 2. **The cabin** Bramble plays through is a training simulation, built from a real cabin. The real cabin’s pie carried a sample. Dumpling, Meringue’s agent, was guarding it, and Nutter recovered it for the lab.
 3. **Nana Hedge** is a simulation of Bramble’s real old commander, about whom little is known. They last spoke when Bramble retired, seven years ago. The Guild runs Nana to keep Bramble trusting and moving.
 4. **The bandana** Bramble wears was dusted with Foxglaze keyed to Meringue. The closer he gets to her, the closer he brings her death.
-5. **Meringue and Bramble** are siblings, separated young. Meringue has always known; Bramble never did. The second bandana in the cabin is the matching one.
+5. **Meringue and Bramble** are siblings, separated young. Meringue has always known; Bramble never did. The second bandana in the cabin is the matching one. Their mother was a Frostmill baker who refused to make the glaze; the Guild sent her away and the siblings were split up. Meringue tells this in 5-3, with a close-up of the two foxes.
+8. **The leak.** Somebody told Meringue's crew which night Bramble would come. It was the Guild, in "a very polite letter, sealed with a whisk and a quill". Meringue says so in 5-3: every step Bramble took was in somebody's recipe.
+9. **Hazel Hedge** is Bramble's real old commander, the one Nana is built from, and Nutter's gran. Every ending closes with Nutter handing Bramble her letter: "They borrowed my voice and my name and never asked me... The kettle's always on. Hazel Hedge, retired."
 6. **“Coconut”** is the password to the Frostmill’s back door. Coconut Cove was a holiday Meringue and Dumpling took.
 7. **The lemon tart job** stays a passing mention, saved for a future game in the series. Keep every reference to it vague so it never needs a retcon.
 
 ## Stages
 
-The game runs from a tutorial cabin to the Frostmill and its weapon. Each level is split into several stages of 5 to 10 minutes, and every stage ends at a checkpoint. Only the cabin is built so far.
+The game runs from a tutorial cabin to the Frostmill and its weapon. Each level is split into several stages of 5 to 10 minutes, and every stage ends at a checkpoint..
 
 | Stage | Story beat | New mechanic | Status |
 | --- | --- | --- | --- |
@@ -117,6 +118,14 @@ The player picks the ending in the finale, and choices along the way unlock or c
 
 Smaller choices could also shape these, such as sparing bosses (saved as `pie-boss-cat` and so on), never being spotted, or earning Dumpling’s trust.
 
+## Small touches
+
+- **Meringue's notes** are written on the back of every recipe card (shown on the lore card).
+- **Optional radio calls**: a Call button (or T) rings Nana, Pip, Ottercon (once met) or Thistle (until he's unmasked) for a short line about the current stage.
+- **Guards chat** to each other now and then when two pass close.
+- **Pip's log** is quietly edited after the hostage stage: "Bramble did not reach the cold room." "I didn't write that!"
+- **Nana grows colder** each time Bramble spares a boss, and after Meringue's second hit she breaks in, glitching, urging him to get close.
+
 ## Open questions
 
-- [ ] How many stages does each level have, and where do the checkpoints fall?
+- None at the moment.
