@@ -19,6 +19,16 @@ button.go{background:var(--warm);border-color:var(--warm);color:#23160a;font-wei
 </style></head><body>
 <style>
 #view{position:fixed;inset:0;width:100%;height:100%}
+#nsrun{display:grid;gap:4px;background:#101b17e0;padding:5px 9px;font-size:14px;color:var(--soft);min-height:0;text-align:left;border:0}#nsrun .pies{display:flex;gap:4px;align-items:center}
+#nsrun i{width:15px;height:15px;border-radius:50%;background:#2a2320;border:2px solid #18211f;box-shadow:inset 0 0 0 2px #4a3a30}#nsrun i.on{background:#f0b660;box-shadow:inset 0 0 0 2px #b86a2c,inset 4px -3px 0 #e2654a}#nsrun em{font-style:normal;color:#9fd8ff;font-weight:700}
+#nsboon,#nstin{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;background:#08110de8;padding:calc(var(--t) + 16px) 16px calc(var(--b) + 16px);overflow-y:auto}
+#nsboon h2{margin:0;color:var(--c,var(--warm));font-size:24px;text-align:center}#nsboon p,#nstin p{margin:0;color:var(--soft);text-align:center;font-style:italic}#nstin h2{margin:0;color:var(--warm)}
+#nsboon>:first-child,#nstin>:first-child{margin-top:auto}#nsboon>:last-child,#nstin>:last-child{margin-bottom:auto}
+#nsboon div,#nstin div{display:grid;gap:10px;width:min(360px,90vw)}
+#nsboon div button,#nstin div button{display:grid;gap:3px;text-align:left;padding:10px 14px;border-color:var(--c,var(--line));border-left-width:6px;width:auto;height:auto;min-height:0}
+#nsboon div button b,#nstin div button b{font-size:19px;color:var(--ink)}#nsboon div button i,#nstin div button i{font-style:normal;color:var(--warm);font-size:15px}#nsboon div button small{font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+#nsboon div button span,#nstin div button span{font-size:15px;color:var(--soft);line-height:1.25}#nstin div button small{color:var(--warm);font-size:15px}#nstin div button:disabled{opacity:.5}
+
 #hud{position:fixed;top:calc(var(--t) + 10px);left:calc(var(--l) + 12px);right:calc(var(--r) + 12px);display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
 #hud button{pointer-events:auto}
 #stat{display:grid;gap:8px;justify-items:start;flex:1 1 auto;min-width:0;margin-right:10px}#goal{max-width:100%;overflow-wrap:break-word}
@@ -48,7 +58,7 @@ button.go{background:var(--warm);border-color:var(--warm);color:#23160a;font-wei
 </style>
 <canvas id="view" aria-label="Game view: a snowy cabin seen from above"></canvas>
 <div id="hud" hidden>
- <div id="stat"><div id="state" role="status">All quiet</div><div id="goal">Find the pie</div><div id="paws" hidden></div></div>
+ <div id="stat"><button id="nsrun" hidden aria-label="Tonight's gifts"></button><div id="state" role="status">All quiet</div><div id="goal">Find the pie</div><div id="paws" hidden></div></div>
  <div id="tools"><canvas id="radar" width="120" height="174" aria-label="Radar"></canvas><button id="mute">Sound on</button><button id="callb" aria-label="Call someone on the radio">Call</button></div>
 </div>
 <div id="hint" hidden></div>
@@ -154,7 +164,8 @@ html.scroll,html.scroll body{touch-action:pan-y!important;overflow:auto}#pick *{
 </div></div>
 <div id="end" hidden><h2 id="etitle"></h2><dl id="score"></dl><p id="rank"></p><div class="btns"><button class="go" id="onward"></button><button id="again"></button></div><small id="saved" role="status"></small></div>
 <div id="title"><canvas id="poster"></canvas><div><h1>Operation Warm Pie</h1><p>One retired fox. One mountain bakery.<br>One very suspicious pie.</p></div>
-<div class="f"><div class="btns"><button class="go" id="play">Start sneaking</button><button id="stages" hidden>Stages</button></div><small id="best">Best with sound on</small><small id="ver">Version: 30 Dec, 17:15</small></div></div>
+<div class="f"><div class="btns"><button class="go" id="play">Start sneaking</button><button id="stages" hidden>Stages</button><button id="nsplay">Night Shift</button></div><small id="best">Best with sound on</small><small id="ver">Version: 30 Dec, 17:15</small></div></div>
+<div id="nsboon" hidden role="dialog" aria-label="Choose a gift"><h2></h2><p></p><div></div><button id="nsreroll" hidden>Re-roll</button></div><div id="nstin" hidden role="dialog" aria-label="The biscuit tin"><h2>The biscuit tin</h2><p></p><div></div><button id="nstinx">Close the tin</button></div>
 <div id="callpick" hidden role="dialog" aria-label="Call someone"><h2>Call</h2><div></div><button id="uncall">Never mind</button></div><div id="pick" hidden><h2>Stages</h2><div id="list"></div><button id="unpick">Back</button></div>
 
 <script>
@@ -315,7 +326,7 @@ const chatter=dt=>{G.chatT=(G.chatT||0)-dt;if(G.chatT>0||LV.id=='cabin')return;G
   const k=i+'-'+j;G.chatCd=G.chatCd||{};if((G.chatCd[k]||0)>G.time)continue;G.chatCd[k]=G.time+30;const c=CHAT[(G.chatN=(G.chatN||0)+1)%CHAT.length];
   G.zs.push({x:a.x,y:a.y-20,t:0,s:c[0],m:1});G.zs.push({x:b.x,y:b.y-20,t:-1.8,s:c[1],m:1});return}};
 const music=(dt,hunting)=>{bt-=dt;if(bt>0)return;if(G.quiet){bt=.3;return}const mode=hunting?'chase':G.hunt?'tense':'calm';if(mode!=mwas){mwas=mode;mstep=0}
- if(mode=='calm'&&LV.id!='cabin'){bt=1;if(LV.id=='film'){bt=.42;const i=mstep++,t=G.ft||0,root=[38,34,36,33][(i/16|0)%4];if(i%8==0)tone(mtof(root),3.4,'sawtooth',.018);if(i%8==0)tone(mtof(root+7),3.4,'triangle',.012);if(i%16==0||i%16==11)tone(70,.5,'sine',.12,0,38);if(i%4==2)tone(mtof(root+24),.1,'triangle',.006);if(t>21){const m=[50,53,57,55,58,57,53,55][(i/2|0)%8];if(i%2==0)tone(mtof(m),.45,'square',.014)}if(t>33&&i%4==0)tone(mtof(root+12),.9,'sawtooth',.02);return}if(LV.id=='dock')return;if(LV.id=='oven'){bt=.48;const i=mstep++;if(i%2==0)tone(mtof([40,40,43,38][(i/8|0)%4]),.5,'sawtooth',.012);if(Math.random()<.3)tone(3000+Math.random()*2000,.03,'square',.003);if(i%16==6)tone(mtof(64),1.2,'sine',.01);return}if(LV.id=='works'){bt=.2;const i=mstep++;if(i%4==0)tone(110,.06,'square',.03);if(i%8==6)tone(880,.03,'square',.012);if(i%16==10)hit(2000,.03,.05);if(i%32==0)tone(mtof(45),3,'triangle',.02);return}if(LV.id=='keys'){bt=.5;const i=mstep++;if(i%2==0)tone(1200,.02,'square',.01);if(i%4==0)tone(mtof([45,43,41,40][(i/16|0)%4]),.6,'triangle',.03);if(i%16==8)tone(mtof(69),.8,'sine',.01);return}if(LV.id=='gant'){bt=.8;const i=mstep++;tone(mtof([33,33,31,36][(i/4|0)%4]),1.6,'sawtooth',.008);if(i%8==3)tone(mtof(64),.5,'sine',.008);return}if(LV.id=='end'){bt=.45;const i=mstep++;tone(mtof([60,64,67,72,67,64][i%6]),.4,'triangle',.02);return}if(LV.id=='chamber'||LV.id=='hold'||LV.id=='bal'){bt=.7;const i=mstep++;if(i%2==0)tone(mtof([45,48,44,47][(i/2|0)%4]),.6,'triangle',.03);if(i%8==5)tone(mtof(69),.3,'sine',.008);return}if(LV.id=='whisk'||LV.id=='mer'){bt=LV.id=='mer'?.26:.3;const i=mstep++;if(i%4==0)tone(80,.15,'sine',.09,0,50);if(i%4==2)tone(mtof([38,41,36,40][(i/16|0)%4]),.25,'sawtooth',.02);if(i%16==12)for(const n of[0,7])tone(mtof([50,53,48,52][(i/16|0)%4]+n),.5,'sawtooth',.012);return}if(LV.id=='larder'){bt=.5;const i=mstep++,B=[45,52,48,52,43,50,47,50];if(i%2==0)tone(mtof(B[(i/2|0)%8]),.45,'triangle',.04);if(i%16==4)tone(mtof(69),1.4,'sine',.012);return}if(LV.id=='bear'){bt=.42;const i=mstep++,B=[36,43,43,40,47,47];tone(mtof(B[i%6]),.3,'triangle',i%3==0?.06:.035);if(i%12==0)tone(mtof(60),2,'sine',.01);return}if(LV.id=='spice'){bt=.36;const i=mstep++,B=[50,50,53,55,57,55,53,48];if(i%2==0)tone(mtof(B[(i/2|0)%8]),.25,'triangle',.04);if(i%16==8)tone(mtof(74+[0,3,5][Math.random()*3|0]),.9,'triangle',.012,0,mtof(74)*1.03);if(i%32==0)tone(mtof(38),9,'sawtooth',.006);return}if(LV.id=='kitchen'){bt=.25;const i=mstep++;if(i%4==0)tone(220,.05,'triangle',.03);if(i%4==2)tone(5000,.02,'square',.004);if(i%8==3)tone(mtof([64,67,69,71][(i/8|0)%4]),.2,'triangle',.02);if(i%32==0)tone(mtof(40),6,'sine',.015);return}if(LV.id=='cellar'){bt=.6;const i=mstep++;if(i%8==0)tone(mtof([38,38,41,36][(i/8|0)%4]),4.6,'sawtooth',.008);if(i%8==4&&Math.random()<.5)tone(mtof(62+[0,3,5,7][Math.random()*4|0]),1.2,'sine',.008);return}if(LV.id=='owl'){bt=.55;const i=mstep++,F=[74,72,69,67,69,72,74,77];if(i%2==0)tone(mtof(F[(i/2|0)%8]),1,'sine',.014,0,mtof(F[(i/2|0)%8])*1.01);if(i%16==0)tone(mtof(43),8,'sine',.014);return}if(LV.id=='orchard'){bt=.5;const i=mstep++,N=[76,79,81,84,86,88];if(Math.random()<.35)tone(mtof(N[Math.random()*6|0]),1.4,'sine',.01);if(i%16==0)tone(mtof(52),5,'sine',.01);return}if(LV.id=='glass'){bt=.3;const i=mstep++,A=[69,72,76,79,76,72,67,71];if(i%2==0)tone(mtof(A[(i/2|0)%8]),.35,'triangle',.022);if(i%16==0)tone(mtof(45),2.4,'sine',.02);return}if(LV.id=='mantis'){bt=.42;const i=mstep++;if(i%16==0)[50,57,62].forEach((n,j)=>tone(mtof(n),6.5,'sine',j?.008:.016));if([0,3,6,10,12].includes(i%16))tone(150-(i%16==0?40:0),.18,'sine',.06,0,70);if(i%4==2)tone(mtof([74,76,79,81,79,76][(i/4|0)%6]),.5,'triangle',.012,0,mtof([74,76,79,81,79,76][(i/4|0)%6])*1.02);return}if(LV.id=='cat'){bt=.32;const i=mstep++,B=[45,48,50,51,52,51,50,47];if(i%2==0)tone(mtof(B[(i/2|0)%8]),.3,'triangle',.06);else tone(7000,.015,'square',.003);if(i%32==20)[57,60,64].forEach((n,j)=>tone(mtof(n),1.6,'sine',.012,j*.09));return}if(LV.id=='office'){bt=.5;const i=mstep++;tone(i%2?1500:1900,.02,'square',.01);if(i%8==0)[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]][(i/8|0)%4].forEach((n,j)=>tone(mtof(n),2.6,'sine',j?.009:.02,j*.04));if(i%16==6)tone(mtof(72+[0,4,7,5][(i/16|0)%4]),1.2,'sine',.012);return}bt=.42;const f=TUNE[beat++%16];if(f)tone(f,.5,'triangle',.05);if(beat%16==9)tone(440,.9,'sine',.018);if(beat%32==13)tone(523,.9,'sine',.018);return}
+ if(mode=='calm'&&LV.id!='cabin'){bt=1;if(LV.id=='film'){bt=.42;const i=mstep++,t=G.ft||0,root=[38,34,36,33][(i/16|0)%4];if(i%8==0)tone(mtof(root),3.4,'sawtooth',.018);if(i%8==0)tone(mtof(root+7),3.4,'triangle',.012);if(i%16==0||i%16==11)tone(70,.5,'sine',.12,0,38);if(i%4==2)tone(mtof(root+24),.1,'triangle',.006);if(t>21){const m=[50,53,57,55,58,57,53,55][(i/2|0)%8];if(i%2==0)tone(mtof(m),.45,'square',.014)}if(t>33&&i%4==0)tone(mtof(root+12),.9,'sawtooth',.02);return}if(LV.id=='dock')return;if(LV.id=='oven'){bt=.48;const i=mstep++;if(i%2==0)tone(mtof([40,40,43,38][(i/8|0)%4]),.5,'sawtooth',.012);if(Math.random()<.3)tone(3000+Math.random()*2000,.03,'square',.003);if(i%16==6)tone(mtof(64),1.2,'sine',.01);return}if(LV.id=='works'){bt=.2;const i=mstep++;if(i%4==0)tone(110,.06,'square',.03);if(i%8==6)tone(880,.03,'square',.012);if(i%16==10)hit(2000,.03,.05);if(i%32==0)tone(mtof(45),3,'triangle',.02);return}if(LV.id=='keys'){bt=.5;const i=mstep++;if(i%2==0)tone(1200,.02,'square',.01);if(i%4==0)tone(mtof([45,43,41,40][(i/16|0)%4]),.6,'triangle',.03);if(i%16==8)tone(mtof(69),.8,'sine',.01);return}if(LV.id=='gant'){bt=.8;const i=mstep++;tone(mtof([33,33,31,36][(i/4|0)%4]),1.6,'sawtooth',.008);if(i%8==3)tone(mtof(64),.5,'sine',.008);return}if(LV.id=='end'){bt=.45;const i=mstep++;tone(mtof([60,64,67,72,67,64][i%6]),.4,'triangle',.02);return}if(LV.id=='chamber'||LV.id=='hold'||LV.id=='bal'){bt=.7;const i=mstep++;if(i%2==0)tone(mtof([45,48,44,47][(i/2|0)%4]),.6,'triangle',.03);if(i%8==5)tone(mtof(69),.3,'sine',.008);return}if(LV.id=='whisk'||LV.id=='mer'){bt=LV.id=='mer'?.26:.3;const i=mstep++;if(i%4==0)tone(80,.15,'sine',.09,0,50);if(i%4==2)tone(mtof([38,41,36,40][(i/16|0)%4]),.25,'sawtooth',.02);if(i%16==12)for(const n of[0,7])tone(mtof([50,53,48,52][(i/16|0)%4]+n),.5,'sawtooth',.012);return}if(LV.id=='larder'){bt=.5;const i=mstep++,B=[45,52,48,52,43,50,47,50];if(i%2==0)tone(mtof(B[(i/2|0)%8]),.45,'triangle',.04);if(i%16==4)tone(mtof(69),1.4,'sine',.012);return}if(LV.id=='bear'){bt=.42;const i=mstep++,B=[36,43,43,40,47,47];tone(mtof(B[i%6]),.3,'triangle',i%3==0?.06:.035);if(i%12==0)tone(mtof(60),2,'sine',.01);return}if(LV.id=='spice'){bt=.36;const i=mstep++,B=[50,50,53,55,57,55,53,48];if(i%2==0)tone(mtof(B[(i/2|0)%8]),.25,'triangle',.04);if(i%16==8)tone(mtof(74+[0,3,5][Math.random()*3|0]),.9,'triangle',.012,0,mtof(74)*1.03);if(i%32==0)tone(mtof(38),9,'sawtooth',.006);return}if(LV.id=='kitchen'){bt=.25;const i=mstep++;if(i%4==0)tone(220,.05,'triangle',.03);if(i%4==2)tone(5000,.02,'square',.004);if(i%8==3)tone(mtof([64,67,69,71][(i/8|0)%4]),.2,'triangle',.02);if(i%32==0)tone(mtof(40),6,'sine',.015);return}if(LV.id=='cellar'){bt=.6;const i=mstep++;if(i%8==0)tone(mtof([38,38,41,36][(i/8|0)%4]),4.6,'sawtooth',.008);if(i%8==4&&Math.random()<.5)tone(mtof(62+[0,3,5,7][Math.random()*4|0]),1.2,'sine',.008);return}if(LV.id=='owl'){bt=.55;const i=mstep++,F=[74,72,69,67,69,72,74,77];if(i%2==0)tone(mtof(F[(i/2|0)%8]),1,'sine',.014,0,mtof(F[(i/2|0)%8])*1.01);if(i%16==0)tone(mtof(43),8,'sine',.014);return}if(LV.id=='den'){bt=.42;const i=mstep++,N=[67,71,74,72,71,69,67,64,66,69,72,71];if(i%3==0)tone(mtof([43,40,38,45][(i/12|0)%4]),1.2,'triangle',.02);tone(mtof(N[i%12]),.5,'sine',i%3==0?.03:.018);if(Math.random()<.3)tone(2000+Math.random()*3000,.02,'square',.002);return}if(LV.id=='orchard'){bt=.5;const i=mstep++,N=[76,79,81,84,86,88];if(Math.random()<.35)tone(mtof(N[Math.random()*6|0]),1.4,'sine',.01);if(i%16==0)tone(mtof(52),5,'sine',.01);return}if(LV.id=='glass'){bt=.3;const i=mstep++,A=[69,72,76,79,76,72,67,71];if(i%2==0)tone(mtof(A[(i/2|0)%8]),.35,'triangle',.022);if(i%16==0)tone(mtof(45),2.4,'sine',.02);return}if(LV.id=='mantis'){bt=.42;const i=mstep++;if(i%16==0)[50,57,62].forEach((n,j)=>tone(mtof(n),6.5,'sine',j?.008:.016));if([0,3,6,10,12].includes(i%16))tone(150-(i%16==0?40:0),.18,'sine',.06,0,70);if(i%4==2)tone(mtof([74,76,79,81,79,76][(i/4|0)%6]),.5,'triangle',.012,0,mtof([74,76,79,81,79,76][(i/4|0)%6])*1.02);return}if(LV.id=='cat'){bt=.32;const i=mstep++,B=[45,48,50,51,52,51,50,47];if(i%2==0)tone(mtof(B[(i/2|0)%8]),.3,'triangle',.06);else tone(7000,.015,'square',.003);if(i%32==20)[57,60,64].forEach((n,j)=>tone(mtof(n),1.6,'sine',.012,j*.09));return}if(LV.id=='office'){bt=.5;const i=mstep++;tone(i%2?1500:1900,.02,'square',.01);if(i%8==0)[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]][(i/8|0)%4].forEach((n,j)=>tone(mtof(n),2.6,'sine',j?.009:.02,j*.04));if(i%16==6)tone(mtof(72+[0,4,7,5][(i/16|0)%4]),1.2,'sine',.012);return}bt=.42;const f=TUNE[beat++%16];if(f)tone(f,.5,'triangle',.05);if(beat%16==9)tone(440,.9,'sine',.018);if(beat%32==13)tone(523,.9,'sine',.018);return}
  if(mode!='calm'){const chase=mode=='chase',i=mstep++,pos=i%16,bar=(i/16|0)%4,rt=CAUTION.roots[bar];bt=chase?.088:.11;
   tone(mtof(rt+CAUTION.bass[pos]),.09,'square',chase?.03:.024);if(pos%4==0)tone(130,.12,'sine',.11,0,45);if(pos==4||pos==12)hit(1400,.09,.12);if(pos%2==0)hit(7000,.025,.03);
   if((pos==0&&(bar%2==0||chase))||(chase&&pos==8))for(const n of[0,3,7])tone(mtof(rt+24+n),.22,'sawtooth',.016);
@@ -378,7 +389,9 @@ const near=(x,y)=>{let b=null,bd=1e9;for(let j=0;j<SN;j++)for(let i=0;i<W;i++)if
 const sight=(x0,y0,x1,y1)=>{for(const c of G.clouds||[])if(c.on&&c.t<c.life-.4){const dx=x1-x0,dy=y1-y0,k=Math.max(0,Math.min(1,((c.x-x0)*dx+(c.y-y0)*dy)/(dx*dx+dy*dy||1)));if(Math.hypot(x0+dx*k-c.x,y0+dy*k-c.y)<c.r*.8)return false}const n=Math.ceil(Math.hypot(x1-x0,y1-y0)/3);for(let i=1;i<n;i++)if(op(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n))return false;return true};
 const adiff=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
 const RANGE=70,HALF=.56;
-const hear=(x,y,r,toy)=>{G.rings.push({x,y,r,t:0});LV.heard?.(x,y,r);for(const d of dogs){if(d.st=='chase'||Math.hypot(d.x-x,d.y-y)>r||d.st=='drowsy'||d.st=='out')continue;if(d.st=='sleep'){rouse(d);continue}const n=near(x,y);if(!send(d,...n))continue;d.act=null;d.toy=!!toy;d.sx=x;d.sy=y;
+/* Night Shift gifts tune these; in the story game they stay at 1 */
+const RM={see:1,range:1,tip:1,ko:1,front:0,hear:1,bonkN:1,dmg:1,decay:1};
+const hear=(x,y,r,toy)=>{r*=RM.hear;G.rings.push({x,y,r,t:0});LV.heard?.(x,y,r);for(const d of dogs){if(d.st=='chase'||Math.hypot(d.x-x,d.y-y)>r||d.st=='drowsy'||d.st=='out')continue;if(d.st=='sleep'){rouse(d);continue}const n=near(x,y);if(!send(d,...n))continue;d.act=null;d.toy=!!toy;d.sx=x;d.sy=y;
   /* a guard who hears something first stops, turns toward it and wonders for half a second to a second; one already looking just turns and goes */
   if(d.st=='look'){d.wait=toy?4:1.8;d.mark=1.2;d.bub='?'}else if(d.st!='heard'){sfx.hm();d.st='heard';d.look=0;d.wait=.5+Math.random()*.5;d.mark=d.wait+.3;d.bub='?'}}};
 /* say(lines, done, cut): radio calls use the codec panel; cut=true is a cutscene, played in the open with the game in the top half and the words in the bottom half */
@@ -431,7 +444,7 @@ const free=(x,y)=>!sp(x-4,y-5)&&!sp(x+4,y-5)&&!sp(x-4,y)&&!sp(x+4,y)&&x>6&&x<W*T
 const dirOf=a=>{const c=Math.cos(a),s=Math.sin(a);return Math.abs(c)>=Math.abs(s)*.95?(c>0?'r':'l'):(s>0?'d':'u')};
 const follow=(d,v,dt)=>{if(!d.path.length)return true;const[tx,ty]=ctr(d.path[0]),dx=tx-d.x,dy=ty-d.y,l=Math.hypot(dx,dy),m=v*dt;if(l<=m+.2){d.x=tx;d.y=ty;d.path.shift()}else{d.x+=dx/l*m;d.y+=dy/l*m;d.ang+=adiff(Math.atan2(dy,dx),d.ang)*Math.min(1,dt*9)}d.step+=m;d.mv=1;return false};
 const caught=d=>{G.bump=P.basket;if(P.basket){P.basket=false;$('basket').setAttribute('aria-pressed',false);G.seen++}if(d){d.mark=2;d.bub='!';d.act=null}$('state').textContent='Caught!';$('state').className='a';G.caught++;store('pie-caught-all',(+store('pie-caught-all')||0)+1);sfx.caught();G.mode='fade';G.fade=0;drop();keys.clear()};
-function update(dt){G.time+=dt;
+function update(dt){G.time+=dt;if(RUN.on)nsHud();
  let x=J.dx,y=J.dy,run;const K=(a,b)=>keys.has(a)||keys.has(b);const kx=K('d','arrowright')-K('a','arrowleft'),ky=K('s','arrowdown')-K('w','arrowup');
  if(kx||ky){const l=Math.hypot(kx,ky),f=keys.has('shift')?1:keys.has('c')?.4:.6;x=kx/l*f;y=ky/l*f}
  if(G.rocket){G.steer=[x,y];x=y=0}
@@ -440,7 +453,7 @@ function update(dt){G.time+=dt;
  if(run)P.ran=.14;else{P.ran-=dt;if(!P.mv&&!P.basket&&P.ran>0){P.ran=0;P.swish=.75;sfx.swish();for(const d of dogs){const l=Math.hypot(d.x-P.x,d.y-P.y);if((d.st=='patrol'||d.st=='back')&&l<88&&d.act?.k!='yawn'&&sight(d.x,d.y-4,P.x,P.y-3)&&Math.random()<.65){d.act={k:'glance',t:1.5};d.mark=1.1;d.bub='?';sfx.hm()}else if(d.st=='sleep'&&l<44)d.stir+=.6}}}
  P.swish=Math.max(0,P.swish-dt);
  {const tc=at(...tile(P)),ice=tc=='i';P.swim=tc=='w';P.ice=ice;P.inBox=tc=='k';if(P.inBox&&P.basket){P.basket=false;$('basket').setAttribute('aria-pressed',false)}if(P.swim){run=P.run=P.slow=false;if(P.basket){P.basket=false;$('basket').setAttribute('aria-pressed',false)}}if($('basket').disabled!=P.swim)$('basket').disabled=P.swim;
- let tvx=0,tvy=0;if(P.mv){const v=P.swim?20:LV.id=='mill'&&at(...tile(P))=='h'?30:P.basket?24:run?64:P.slow?10+m*22:Math.min(36,14+m*32);P.ang=Math.atan2(y,x);P.dir=dirOf(P.ang);const hk=(G.pdaze>0?0:1)*(LV.sticky&&LV.sticky.includes(at(...tile(P)))?.42:1);tvx=Math.cos(P.ang)*v*hk;tvy=Math.sin(P.ang)*v*hk}
+ let tvx=0,tvy=0;if(P.mv){const v=P.swim?20:LV.id=='mill'&&at(...tile(P))=='h'?30:P.basket?24:run?64:P.slow?(10+m*22)*RM.tip:Math.min(36,14+m*32);P.ang=Math.atan2(y,x);P.dir=dirOf(P.ang);const hk=(G.pdaze>0?0:1)*(LV.sticky&&LV.sticky.includes(at(...tile(P)))?.42:1);tvx=Math.cos(P.ang)*v*hk;tvy=Math.sin(P.ang)*v*hk}
  /* ice keeps your momentum: you can't stop or turn quickly */
  if(ice){const k=Math.min(1,dt*(P.mv?1.3:.5));P.vx+=(tvx-P.vx)*k;P.vy+=(tvy-P.vy)*k}else{P.vx=tvx;P.vy=tvy}
  const a=P.vx*dt,b=P.vy*dt;if(a||b){
@@ -467,11 +480,11 @@ function update(dt){G.time+=dt;
   if(d.dazed>0){d.dazed-=dt;d.see=0;d.look=0;continue}
   if(d.call>0&&(d.call-=dt)<=0&&G.hunt&&!['chase','sniffing','sleep','drowsy'].includes(d.st)){d.act=null;d.look=0;d.st='search';d.first=true;d.wait=0;d.mark=1.2;d.bub='!';hunt(d);tone(210,.1,'sawtooth',.05,0,110)}
   const dx=P.x-d.x,dy=P.y-d.y,q=Math.hypot(dx,dy),hid=(P.basket&&P.tuck>=1||P.inBox)&&d.st!='chase',awake=!blind(d);
-  const inCone=awake&&P.y<(SN-.1)*T&&q<RANGE*(d.st=='chase'?1.5:1)&&(Math.abs(adiff(Math.atan2(dy,dx),d.ang+d.look))<HALF||q<13)&&sight(d.x,d.y-4,P.x,P.y-3);
+  const inCone=awake&&P.y<(SN-.1)*T&&q<RANGE*RM.range*(d.st=='chase'?1.5:1)&&(Math.abs(adiff(Math.atan2(dy,dx),d.ang+d.look))<HALF||q<13)&&sight(d.x,d.y-4,P.x,P.y-3);
   const sees=inCone&&!hid;
   if(awake&&LV.pin&&['patrol','back','search','look','check'].includes(d.st))findNapper(d,dt);
-  if(sees&&d.st!='chase'){d.see+=dt*(q<26?4:q<48?2:1.25)*(P.basket?.5:1)*(d.groggy>0?.16:1)*(P.swim?.3:1)*(LV.dark?LV.dark():1)*(G.graceT>0?0:1)*(G.cloak>0?0:1);if(d.see>.25&&d.st=='patrol'){d.mark=.3;d.bub='?'}if(d.see>=1&&d.dump&&!d.wav){d.wav=true;if(Math.random()<.5){d.st='waver';d.wait=1.7;d.path=[];d.look=0;d.act=null;d.mark=1.7;d.bub='~'}}if(d.see>=1&&d.st!='waver'){d.st='chase';d.act=null;d.lost=0;d.re=0;d.mark=1.3;d.bub='!';if(LV.id!='cabin')G.zs.push({x:d.x,y:d.y-33,t:0,s:['Intruder!','Hey, you!','A fox!'][G.seen%3]});d.look=0;G.seen++;G.alert=1;sfx.alert();G.hunt=true;G.calm=0;G.hx=P.x;G.hy=P.y;let n=0;for(const o of dogs)if(o!=d&&!['chase','sleep','drowsy','out'].includes(o.st))o.call=.9+n++*.45+Math.random()*.4}}
-  else if(!sees)d.see=Math.max(0,d.see-dt*.5);
+  if(sees&&d.st!='chase'){d.see+=dt*(q<26?4:q<48?2:1.25)*(P.basket?.5:1)*(d.groggy>0?.16:1)*(P.swim?.3:1)*(LV.dark?LV.dark():1)*(G.graceT>0?0:1)*(G.cloak>0?0:1)*RM.see;if(d.see>.25&&d.st=='patrol'){d.mark=.3;d.bub='?'}if(d.see>=1&&d.dump&&!d.wav){d.wav=true;if(Math.random()<.5){d.st='waver';d.wait=1.7;d.path=[];d.look=0;d.act=null;d.mark=1.7;d.bub='~'}}if(d.see>=1&&d.st!='waver'){d.st='chase';d.act=null;d.lost=0;d.re=0;d.mark=1.3;d.bub='!';if(LV.id!='cabin')G.zs.push({x:d.x,y:d.y-33,t:0,s:['Intruder!','Hey, you!','A fox!'][G.seen%3]});d.look=0;G.seen++;G.alert=1;sfx.alert();G.hunt=true;G.calm=0;G.hx=P.x;G.hy=P.y;let n=0;for(const o of dogs)if(o!=d&&!['chase','sleep','drowsy','out'].includes(o.st))o.call=.9+n++*.45+Math.random()*.4}}
+  else if(!sees)d.see=Math.max(0,d.see-dt*.5*RM.decay);
   /* a still basket in view: wander over and check it, unless it is already in the way */
   if(inCone&&hid&&!P.inBox&&d.sniff<=0&&(d.st=='patrol'||d.st=='back'||d.st=='search'||d.st=='look'&&!d.toy)){d.spot+=dt;if(d.spot>.15&&d.mark<=0){d.mark=1.2;d.bub='?'}if(d.spot>.5&&(d.st=='look'||d.st=='search'||!onRoute(d))){d.act=null;d.look=0;d.st='check';d.spot=0;send(d,...near(P.x,P.y));sfx.hm()}}else if(!inCone)d.spot=0;
   /* fresh wet prints in view: put nose to floor and follow them toward the newest */
@@ -525,7 +538,8 @@ const scored=()=>card({title:'Simulation complete',rows:[['Time',clock(G.time)],
 const PIPSAY=["Measure twice, sift once.", "Even burnt toast was bread once.", "The quietest kitchen hides the hungriest dog.", "Patience is the best yeast.", "Every crumb tells a story. Sweep yours.", "A cold paw and a warm heart get further than the other way round.", "Never trust a recipe that won't tell you its butter.", "The oven doesn't care who lit it.", "Some doors open with a key. Most open with a biscuit.", "Knead it, rest it, try again.", "Too many cooks, and somebody's hiding a pie.", "Flour hides footprints, never fingerprints.", "The softest dough rises highest.", "If it smells too good, ask who made it.", "Leave the kitchen tidier than you found it.", "Every hero needs a nap."];
 const bossSplash=(name,sub,col)=>{const d=document.createElement('div');d.className='splash';d.style.setProperty('--c',col);d.innerHTML=`<small>${sub}</small><b>${name}</b>`;document.body.appendChild(d);sfx.sting();setTimeout(()=>d.remove(),3200)};
 const card=o=>{clear();show(false);G.mode='end';$('etitle').textContent=o.title;$('score').hidden=!o.rows;$('score').innerHTML=(o.rows||[]).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');$('rank').textContent=o.text;
- for(const[id,[label,fn]]of[['onward',o.main],['again',o.alt]]){$(id).textContent=label;$(id).onclick=()=>{wake();fn()}}
+ for(const[id,pair]of[['onward',o.main],['again',o.alt]]){$(id).hidden=!pair;if(!pair)continue;const[label,fn]=pair;$(id).textContent=label;$(id).onclick=()=>{wake();fn()}}
+ if(o.ns){$('saved').textContent='';sfx.save();$('end').hidden=false;$('onward').focus({preventScroll:true});return}
  $('saved').textContent=G.lastCk=='1-3'&&store('pie-pip')=='1'?'Pip logged it: \u201cBramble did not reach the cold room.\u201d  Pip: \u201cI didn\'t write that!\u201d':(kept?(store('pie-pip')=='1'?'Pip logged it: ':'Checkpoint saved'):"Checkpoint reached. This browser won't remember it after you close the page. ")+(store('pie-pip')=='1'?'“'+PIPSAY[(+store('pie-pipn')||0)%PIPSAY.length]+'”':'');store('pie-pipn',(+store('pie-pipn')||0)+1);sfx.save();$('end').hidden=false;$('onward').focus({preventScroll:true})};const show=v=>{for(const i of['hud','acts'])$(i).hidden=!v;$('callpick').hidden=true;if(!v)$('hint').hidden=true;$('view').setAttribute('aria-label',{dock:'Game view: the Frostmill loading dock at night, seen from above',mill:'Game view: the Frostmill bakery floor, seen from above',office:'Game view: the Frostmill offices at night, seen from above'}[LV.id]||'Game view: a snowy cabin seen from above')};
 /* a stage always starts from its beginning; getting caught puts Bramble back there too */
 const cabin=(first=true,pie=false)=>{clear();useLevel(LV0);reset();for(const i of['knock','flour','cream','icing'])$(i).hidden=true;Object.assign(G,{time:0,caught:0,seen:0,told:0,rings:[],zs:[],mode:'play',hint:first?14:0,quick:pie});show(true);$('hint').textContent=matchMedia('(pointer:coarse)').matches?'Drag anywhere. Inside the small ring you tiptoe, past the outer ring you run.':'Arrow keys to creep. Hold C to tiptoe, Shift to run. Space for basket, E to squeak.';
@@ -542,14 +556,14 @@ const LEVELS=[{name:'The snowy cabin',stages:[{id:'0-1',name:'Steal the pie',go:
 const STAGES=LEVELS.flatMap((l,i)=>l.stages.map(s=>({...s,level:`Level ${i}: ${l.name}`}))),nth=id=>STAGES.findIndex(s=>s.id===id);
 /* SAVE.at is the furthest stage reached. It lives in memory too, so the game still works when storage is blocked. */
 const SAVE=(()=>{let d=null;try{d=JSON.parse(store('pie-save'))}catch(e){}/* the mantis used to be stage 2-5 */const mv=i=>i=='2-5'?'2-M':i;if(d){d.at=mv(d.at);if(Array.isArray(d.done))d.done=d.done.map(mv)}return{at:Math.max(0,nth(d?.at)),done:Array.isArray(d?.done)?d.done.filter(i=>nth(i)>=0):[]}})();let kept=true;
-const checkpoint=id=>{G.lastCk=id;if(!SAVE.done.includes(id))SAVE.done.push(id);SAVE.at=Math.max(SAVE.at,Math.min(nth(id)+1,STAGES.length-1));const s=JSON.stringify({at:STAGES[SAVE.at].id,done:SAVE.done});store('pie-save',s);kept=store('pie-save')===s};
+const checkpoint=id=>{if(RUN.on)return;G.lastCk=id;if(!SAVE.done.includes(id))SAVE.done.push(id);SAVE.at=Math.max(SAVE.at,Math.min(nth(id)+1,STAGES.length-1));const s=JSON.stringify({at:STAGES[SAVE.at].id,done:SAVE.done});store('pie-save',s);kept=store('pie-save')===s};
 const clear=()=>{for(const i of['title','end','brief','pick','radio','lock','lore','wheel'])$(i).hidden=true;$('radio').classList.remove('over')};
-const go=i=>{wake();if(!history.state?.inGame)try{history.pushState({inGame:1},'')}catch(e){}STAGES[i].go()};
+const go=i=>{RUN.on=false;RUN.hub=false;rmNeutral();nsHud();wake();if(!history.state?.inGame)try{history.pushState({inGame:1},'')}catch(e){}STAGES[i].go()};
 addEventListener('popstate',()=>{if($('title').hidden){filmBtn?.remove();filmBox?.remove();filmBtn=filmBox=null;toTitle()}});
 /* designer shortcuts: ?stage=1-1 opens a stage, ?stage=0-1&pie starts at the cabin door with the pie in hand */
-const ask=new URLSearchParams(location.search);addEventListener('load',()=>{if(ask.has('film'))setTimeout(()=>{$('play').onclick=()=>{wake();$('title').hidden=true;film()}},0)});let jump=nth(ask.get('stage'));
+const ask=new URLSearchParams(location.search);addEventListener('load',()=>{if(ask.has('rogue'))setTimeout(()=>{$('play').textContent='Night Shift';$('play').onclick=()=>pieGame.nightShift()},0);if(ask.has('film'))setTimeout(()=>{$('play').onclick=()=>{wake();$('title').hidden=true;film()}},0)});let jump=nth(ask.get('stage'));
 const menu=()=>{const s=STAGES[jump>=0?jump:SAVE.at],b=+store('pie-best-fox'),on=SAVE.at>0||jump>=0;$('play').textContent=jump>=0?'Play this stage':on?'Continue':'Start sneaking';$('stages').hidden=!SAVE.at;$('best').textContent=on?`${s.level}, ${s.name}`:b?'Best time '+clock(b):'Best with sound on'};
-const toTitle=()=>{clear();show(false);G.mode='title';$('title').hidden=false;menu()};
+const toTitle=()=>{RUN.on=false;RUN.hub=false;rmNeutral();nsHud();for(const i of['nsboon','nstin'])$(i).hidden=true;clear();show(false);G.mode='title';$('title').hidden=false;menu()};
 $('play').onclick=()=>{wake();const j=jump;jump=-1;if(j==0&&ask.has('pie'))cabin(true,true);else go(j>=0?j:SAVE.at)};
 $('stages').onclick=()=>{$('list').replaceChildren(...STAGES.map((s,i)=>{const b=document.createElement('button'),l=document.createElement('small'),n=document.createElement('span'),m=document.createElement('i'),shut=i>SAVE.at;l.textContent=shut?s.level.split(':')[0]:s.level;n.textContent=shut?'???':s.name;m.textContent=shut?'Locked':SAVE.done.includes(s.id)?'Done':'Next';b.disabled=shut;b.append(l,n,m);b.onclick=()=>go(i);return b}));clear();$('pick').hidden=false;$('pick').scrollTop=0;$('list').children[SAVE.at]?.scrollIntoView({block:'center'});$('unpick').focus({preventScroll:true})};
 $('unpick').onclick=toTitle;
@@ -952,8 +966,8 @@ const OFFICE={id:'office',M:OFF_M,SN:34,H:34,HH:34,SOL:'#CpAPTqOWD',OPQ:'#CpAPWD
 const swingPin=()=>{if(G.mode!='play'||P.basket||P.swim||G.pinCd>0||!G.pinGot)return;G.pinCd=.7;G.swing=.3;sfx.whoosh();if(LV.id=='cat'){bonkVel();return}if(LV.id=='mantis'){bonkOrc();return}if(LV.id=='owl'){bonkOwl();return}if(LV.id=='bear'){bonkBear();return}if(LV.id=='whisk'){bonkWhisk();return}if(LV.id=='mer'){bonkMer();return}
  let best=null,bd=1e9;for(const d of dogs){if(d.st=='out')continue;const dx=d.x-P.x,dy=d.y-P.y,l=Math.hypot(dx,dy);if(l>19||l>bd)continue;if(l>7&&Math.abs(adiff(Math.atan2(dy,dx),P.ang))>1.2)continue;best=d;bd=l}
  if(!best)return;const d=best,behind=Math.abs(adiff(d.ang+d.look,Math.atan2(P.y-d.y,P.x-d.x)))>1.25;
- if(d.dazed>0||(behind||blind(d))&&d.st!='chase')bonk(d);else if(d.st!='chase'){d.see=Math.max(d.see,.9);d.act=null;d.ang=Math.atan2(P.y-d.y,P.x-d.x);G.zs.push({x:d.x,y:d.y-31,t:0,s:'Whoa!'})}};
-const bonk=d=>{Object.assign(d,{st:'out',wait:20,path:[],act:null,see:0,look:0,dazed:0,mark:0,found:0,call:0,spot:0,findT:0});G.bonks=(G.bonks||0)+1;sfx.bonk();G.zs.push({x:d.x,y:d.y-18,t:0,s:'BONK!'});hear(P.x,P.y,30)};
+ if(d.dazed>0||(behind||blind(d)||Math.random()<RM.front)&&d.st!='chase')bonk(d);else if(d.st!='chase'){d.see=Math.max(d.see,.9);d.act=null;d.ang=Math.atan2(P.y-d.y,P.x-d.x);G.zs.push({x:d.x,y:d.y-31,t:0,s:'Whoa!'})}};
+const bonk=d=>{Object.assign(d,{st:'out',wait:20*RM.ko,path:[],act:null,see:0,look:0,dazed:0,mark:0,found:0,call:0,spot:0,findT:0});G.bonks=(G.bonks||0)+1;sfx.bonk();G.zs.push({x:d.x,y:d.y-18,t:0,s:'BONK!'});if(RM.bonkN)hear(P.x,P.y,30*RM.bonkN)};
 /* a knocked-out guard: naps, then wakes up rubbing his head. If a friend finds him first, the whole crew starts searching. */
 const napping=(d,dt)=>{d.wait-=dt;if(!still&&Math.random()<dt*1.2)G.zs.push({x:d.x+3,y:d.y-10,t:0});
  if(d.wait<=0){d.found=0;d.groggy=4;d.mark=1.2;d.bub='?';G.zs.push({x:d.x,y:d.y-31,t:0,s:['Ow... what hit me?','My head...','Was that a pie?'][d.i%3]});if(G.hunt){d.st='search';d.first=true;d.wait=0;hunt(d)}else{d.st='look';d.toy=false;d.wait=2.4;d.path=[]}}};
@@ -1133,11 +1147,11 @@ const cat=(first=true)=>{clear();CATLV.M=CAT_M0.slice();CATLV.world=null;useLeve
 const catDown=()=>{G.scene=1;G.mode='scene';keys.clear();drop();const c=G.vel;G.cutF=[(c.x+P.x)/2,(c.y+P.y)/2];
  say([[7,"Three. Three times. You kept... changing."],[0,"Old foxes learn new tricks. Slowly."],[7,"I don't care much for causes, fox. Meringue pulled me out of a frozen well when I was a kitten. You don't forget the paws that pull you out."],[7,"Go on, then. Finish it. Meringue would."]],
   ()=>card({title:'Velvet is down',text:'She can barely stand. What will Bramble do?',main:['Spare her',()=>catFate('spare')],alt:['Bonk her',()=>catFate('bonk')]}),true)};
-const catFate=f=>{G.velFate=f;store('pie-boss-cat',f);clear();show(true);G.mode='play';G.scene=1;const c=G.vel;G.cutF=[(c.x+P.x)/2,(c.y+P.y)/2];
+const catFate=f=>{G.velFate=f;if(!RUN.on)store('pie-boss-cat',f);clear();show(true);G.mode='play';G.scene=1;const c=G.vel;G.cutF=[(c.x+P.x)/2,(c.y+P.y)/2];
  const lines=f=='spare'?[[0,"No. Go home, Velvet. Have a saucer of milk."],[7,"...You're strange, Bramble. I'll remember this. I remember everything.",'',()=>{G.scene=2;sfx.meow()}],[1,"You let her go? ...Well. It's your mission, dear."]]
   :[[0,"Sorry, Velvet. Sweet dreams.",'',()=>{sfx.bonk();c.st='stun'}],[7,"Mrrr... zzz..."],[1,"Good. She won't be watching anyone for a while. Tie her up with a tea towel, dear."]];
  say(lines,()=>say([[1,"That's the end of the Frostmill's front line, Bramble. And don't mind what the cat said about anybody telling anybody anything. Cats say things. Rest a moment, dear."]],finishCat),true)};
-const finishCat=()=>{const b=+store('pie-best-cat')||0,nb=!b||G.time<b;if(nb)store('pie-best-cat',G.time);checkpoint('1-5');G.mode='end';
+const finishCat=()=>{if(RUN.on)return runBossDone();const b=+store('pie-best-cat')||0,nb=!b||G.time<b;if(nb)store('pie-best-cat',G.time);checkpoint('1-5');G.mode='end';
  card({title:'Level 1 complete',rows:[['Time',clock(G.time)],['Best time',clock(nb?G.time:b)],['Times spotted',G.seen],['Caught by Velvet',G.caught],['Doorways cut',(CAT_M0.join('').split('c').length-1)-(LV.M.join('').split('c').length-1)],['Velvet',G.velFate=='spare'?'Spared':'Bonked'],['Frogs',G.frog4?'1 of 1':'0 of 1']],
   text:G.seen==0?'Your codename is Tom Kitten. She never even saw your tail.':G.caught==0?'Your codename is Catnap. Seen, but never caught.':G.caught<3?'Your codename is Hairball. Messy, but you got there.':'Your codename is Scratching Post. She had a lovely time.',
   main:['Next: Level 2',()=>go(nth('2-1'))],alt:['Face Velvet again',()=>cat(false)]})};
@@ -1466,11 +1480,11 @@ const owl=(first=true)=>{clear();useLevel(OWLLV);Object.assign(G,{owlBonks:0,fro
 const owlDown=()=>{G.scene=1;G.mode='scene';keys.clear();drop();const o=G.owl;G.cutF=[(o.x+P.x)/2,(o.y+P.y)/2];
  say([[9,"Three times... grounded three times. By a fox."],[0,"You hear everything. So I gave you plenty to hear."],[9,"I keep a granary for whoever pays in grain. Meringue pays. The Council paid less. I heard the doors lock every night for twelve winters. That's all it is to me."],[9,"Clever. Go on, then. Meringue would finish it."]],
   ()=>card({title:'Hushwing is down',text:'She can\'t fly. What will Bramble do?',main:['Spare her',()=>owlFate('spare')],alt:['Bonk her',()=>owlFate('bonk')]}),true)};
-const owlFate=f=>{G.owlFate=f;store('pie-boss-owl',f);clear();show(true);G.mode='play';G.scene=1;const o=G.owl;G.cutF=[(o.x+P.x)/2,(o.y+P.y)/2];
+const owlFate=f=>{G.owlFate=f;if(!RUN.on)store('pie-boss-owl',f);clear();show(true);G.mode='play';G.scene=1;const o=G.owl;G.cutF=[(o.x+P.x)/2,(o.y+P.y)/2];
  const lines=f=='spare'?[[0,"No. Fly home, Hushwing. Somewhere warm."],[9,"...A spy with a soft heart. I won't forget the sound of it.",'',()=>{G.scene=2;sfx.flap()}],[1,"That's three who know your face now, dear. I've stopped counting. The Council hasn't."]]
   :[[0,"Sorry. Sweet dreams.",'',()=>{sfx.bonk();o.st='stun'}],[9,"Hoo... zzz..."],[1,"Good. She'll sleep it off in the sugar."]];
  say(lines,()=>say([[1,"That's the vaults behind you, Bramble. Below us is the Frostmill itself, the bit the Council's inspectors never get shown. Rest a moment, dear."]],finishOwl),true)};
-const finishOwl=()=>l2Card('2-4','Level 2 complete','pie-best-owl',[['Hushwing',G.owlFate=='spare'?'Spared':'Bonked'],['Frogs',G.frog9?'1 of 1':'0 of 1']],
+const finishOwl=()=>RUN.on?runBossDone():l2Card('2-4','Level 2 complete','pie-best-owl',[['Hushwing',G.owlFate=='spare'?'Spared':'Bonked'],['Frogs',G.frog9?'1 of 1':'0 of 1']],
  G.seen==0?'Your codename is Church Mouse. Not a squeak.':G.caught==0?'Your codename is Night Owl. Spotted, but never caught.':'Your codename is Field Mouse. She had you for lunch, more than once.',['Next: Level 3',()=>go(nth('3-1'))],['Face Hushwing again',()=>owl(false)]);
 /* drawing the cellars and the vault */
 const buildL2B=(L,kind)=>{const w=mk(W*T,L.HH*T),g=w.getContext('2d'),R=(c,x,y,ww,h)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(ww),Math.round(h))},A=(x,y)=>L.M[y]?.[x]||'#';seed=kind=='owl'?111:122;
@@ -1659,11 +1673,11 @@ const bear=(first=true)=>{clear();useLevel(BEARLV);Object.assign(G,{bearBonks:0,
 const bearDown=()=>{G.scene=1;G.mode='scene';keys.clear();drop();const b=G.bear;G.cutF=[(b.x+P.x)/2,(b.y+P.y)/2];
  say([[10,"Ooof. Three bonks and three tummies full of honey. I'm so sleepy..."],[0,"You followed me everywhere, Grumble. I just picked the way."],[10,"I don't understand councils, little fox. I understand honey. Meringue said everyone would get some. Even the small dens."],[10,"Clever fox. Go on. Meringue says you'd finish me."]],
   ()=>card({title:'Grumble is down',text:'He can barely keep his eyes open. What will Bramble do?',main:['Spare him',()=>bearFate('spare')],alt:['Bonk him',()=>bearFate('bonk')]}),true)};
-const bearFate=f=>{G.bearFate=f;store('pie-boss-bear',f);clear();show(true);G.mode='play';G.scene=1;const b=G.bear;G.cutF=[(b.x+P.x)/2,(b.y+P.y)/2];
+const bearFate=f=>{G.bearFate=f;if(!RUN.on)store('pie-boss-bear',f);clear();show(true);G.mode='play';G.scene=1;const b=G.bear;G.cutF=[(b.x+P.x)/2,(b.y+P.y)/2];
  const lines=f=='spare'?[[0,"No. Have a nap, Grumble. Keep the honey."],[10,"...You're a good one, fox. I'll remember your smell. In a nice way.",'',()=>{G.scene=2;sfx.roar()}],[1,"Spared again. Someone will have to tidy up after you one day, Bramble. Never mind. Off you go."]]
   :[[0,"Sorry, big fellow. Sweet dreams.",'',()=>{sfx.bonk();b.st='stun'}],[10,"Zzz... honey... zzz..."],[1,"Good. He'll sleep till spring."]];
  say(lines,()=>say([[1,"That's the kitchens behind you, Bramble. Ottercon says the Great Whisk is close. Very close. He went quiet when he said it, dear. Make of that what you will."]],finishBear),true)};
-const finishBear=()=>{G.scene=1;G.mode='scene';keys.clear();drop();const sx=P.x-24,sy=P.y-20;G.cutF=[P.x-12,P.y-10];G.drawX=()=>drawSable(sx,sy);
+const finishBear=()=>{if(RUN.on)return runBossDone();G.scene=1;G.mode='scene';keys.clear();drop();const sx=P.x-24,sy=P.y-20;G.cutF=[P.x-12,P.y-10];G.drawX=()=>drawSable(sx,sy);
  say([[13,"Three of Meringue's best, and you're still standing. The lemon tart job taught you something after all."],[0,"You were there. On the lemon tart job."],[13,"I was a lot of places, fox. Then I wasn't. Somebody made me a promise once, too. The same somebody who made yours.",'',()=>{}],[0,"Wait. Who are you?"],[13,"Later. You'll want your knees for what's next.",'',()=>{G.drawX=null;sfx.shimmer()}]],()=>{G.drawX=null;finishBear2()},true)};
 const finishBear2=()=>l2Card('3-4','Level 3 complete','pie-best-bear',[['Grumble',G.bearFate=='spare'?'Spared':'Bonked']],
  G.caught==0?'Your codename is Honey Badger. He never got close.':G.caught<3?'Your codename is Teddy. A hug or two, nothing serious.':'Your codename is Bear Snack. Delicious, apparently.',['Next: The ovens',()=>go(nth('4-1'))],['Face Grumble again',()=>bear(false)]);
@@ -2137,6 +2151,7 @@ const merStage=(first=true)=>{clear();MERLV.M=[...L5.mer];MERLV.cut=store('pie-l
 const merOverdrive=()=>{const w=G.mw;G.scene=1;keys.clear();drop();G.cutF=[(w.x+P.x)/2,(w.y+P.y)/2];sfx.static?.();
  say([[3,"That's two, dear. One more. Get close to her, Bramble. As close as you c-c-can."],[0,"Nana? You sound... wrong."],[3,"Closer, dear. Clo-closer. The Council is c-c-c-counting on you."],[11,"Who's that? She sounds like a kettle with a grudge."],[0,"She's my handler."],[11,"Is she, brother? Then why does she want you so close?"],[0,"...Come out of the whisk, Meringue. Last chance."],[11,"Make me. Overdrive!"]],()=>{G.scene=0;G.mode='play';w.angry=4;w.wary=4;sfx.launch();G.zs.push({x:w.x,y:w.y-60,t:0,s:'OVERDRIVE!'})},true)};
 const merDown=()=>{G.scene=1;G.mode='scene';keys.clear();drop();const w=G.mw;w.st='down';sfx.down();G.cutF=[(w.x+P.x)/2,(w.y+P.y)/2];
+ if(RUN.on){say([[11,"Ow. Ow ow ow. All right! It's stopped."],[0,"Get out of the whisk, Meringue."],[11,"See you at midnight, brother. You always come."]],runBossDone,true);return}
  say([[11,"Ow. Ow ow ow. All right! All right. It's stopped."],[0,"Get out of the whisk, Meringue."]],()=>l2Card('5-4','Meringue','pie-best-mer',[['Splatted',G.caught]],
   G.caught==0?'Your codename is Big Brother. Not a crumb on you.':G.caught<4?'Your codename is Sibling Rivalry. Messy, but you won.':'Your codename is Family Dinner. Cream everywhere.',['Next: The end',()=>go(nth('5-5'))],['Fight her again',()=>merStage(false)]),true)};
 /* ---- 5-5 the end: the bandana, the Guild, and the choice ---- */
@@ -2398,10 +2413,322 @@ for(const k of['w','i']){const b=$(SLOT[k].el);let t=0,held=false;b.addEventList
  b.addEventListener('pointerup',()=>{clearTimeout(t);if(!held)useSlot(k)});b.addEventListener('pointerleave',()=>clearTimeout(t));b.addEventListener('pointercancel',()=>clearTimeout(t));b.addEventListener('contextmenu',e=>e.preventDefault());
  b.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();e.stopPropagation();useSlot(k)}})}
 
+/* ---------- Night Shift: the roguelike ---------- */
+/* Every night the Frostmill moves its walls. Bramble sneaks down through rooms that are new each time, picks gifts from his friends
+   between rooms, and meets a boss at the bottom of each area. Getting caught costs a slice of pie; with no slices left he wakes in the den,
+   where his friends have something new to say. Crumbs he carries home buy upgrades in Nana's biscuit tin. */
+const NS_KEY='pie-rogue';
+const META=(()=>{let m={};try{m=JSON.parse(store(NS_KEY)||'{}')||{}}catch(e){}return Object.assign({crumbs:0,up:{},runs:0,wins:0,best:0,talk:{},scraps:0,met:{},beat:{},trueEnd:0,seenDen:0,last:null,night:1},m)})();
+const metaSave=()=>store(NS_KEY,JSON.stringify(META));
+const RUN={on:false,hub:false};
+const rmNeutral=()=>Object.assign(RM,{see:1,range:1,tip:1,ko:1,front:0,hear:1,bonkN:1,dmg:1,decay:1});
+const AREAS=[
+ {key:'snow',name:'THE SNOWY GROUNDS',short:'THE GROUNDS',id:'orchard',floor:',',wall:'E',boss:'cat',bossName:['VELVET','The Cat Who Remembers','#9f7fe0'],
+  radio:["The grounds, dear. Snow tells tales: walk the stones, or tiptoe and let your tail sweep the prints.","Snow again. The dogs out here read footprints like the morning paper.","Out in the gardens. Mind the beehives: stomp past one and they'll buzz the whole crew awake."]},
+ {key:'cellar',name:'THE CELLARS',short:'THE CELLARS',id:'cellar',floor:'.',wall:'#',boss:'owl',bossName:['HUSHWING','The Silent Sky','#c9d6dc'],
+  radio:["The cellars. They can hardly see you in the dark, dear. Tiptoe past a candle to snuff it.","Down in the dark again. The crew carry lanterns, so you'll always see them coming.","Cellars. Stay out of the candlelight and you're just a rumour with a tail."]},
+ {key:'kitchen',name:'THE KITCHENS',short:'THE KITCHENS',id:'kitchen',floor:'.',wall:'#',boss:'bear',bossName:['GRUMBLE','The Nose That Never Sleeps','#f0b660'],
+  radio:["The kitchens. Chefs follow their noses, dear. Steam and herbs hide your scent.","Kitchens again. Don't run past the pans, and don't brush the pepper.","Noses everywhere down here. Stand in the steam and you're just a smell of soup."]},
+ {key:'oven',name:'THE OVENS',short:'THE OVENS',id:'oven',floor:'.',wall:'#',boss:'mer',bossName:['MERINGUE','The White Fox','#eef4f2'],
+  radio:["The ovens, dear. Grates glow red before they burn. The Great Whisk is right below.","Hot floors tonight. Wait for the grates to cool.","The ovens. Nearly there, dear. Nearly there."]}];
+const ROOMS=3;
+/* ---- the gifts: five friends, four boons each ---- */
+const ALLY={
+ nana:{name:'Nana Hedge',col:'#e9a25b',spk:1,line:["A little something from home, dear.","Take this. Don't tell the Council.","For my favourite fox."]},
+ otter:{name:'Ottercon',col:'#5fc3b4',spk:6,line:["I built you something! Mostly safe!","Gadget time! Try not to lick it.","Down the line it goes!"]},
+ nutter:{name:'Nutter',col:'#c98b52',spk:5,line:["Rolling pin tips, sir! From my gran!","For the pin, sir!","Bonk well, sir!"]},
+ pip:{name:'Pip',col:'#f2d35b',spk:12,line:["Logged and sent!","Bird's-eye help, coming down!","Pip's tip of the night!"]},
+ thistle:{name:'Sgt. Thistle',col:'#cfd6d8',spk:4,line:["Tough love, lad. It's the only kind I stock.","Every gift has a cost. Here's mine.","Thistle here. Take it or leave it."]}};
+const RAR=[['Common',1,'#cfd6d8'],['Rare',1.5,'#5fa8e0'],['Epic',2,'#c07ee8']];
+const BOONS=[
+ {id:'warm',ally:'nana',name:'Warm Heart',d:r=>`One more slice of pie, and ${r>1?'two':'one'} back now.`,apply:r=>{RUN.maxW++;RUN.warmth=Math.min(RUN.maxW,RUN.warmth+(r>1?2:1))},stack:3},
+ {id:'tip',ally:'nana',name:'Quiet Paws',d:r=>`Tiptoe ${Math.round(r*20)}% faster.`,apply:r=>{RUN.m.tip+=.2*r},stack:3},
+ {id:'sweet',ally:'nana',name:'Sweet Talk',d:r=>`Guards take ${Math.round(r*12)}% longer to notice you.`,apply:r=>{RUN.m.see*=1-.12*r},stack:3},
+ {id:'insure',ally:'nana',name:'Biscuit Insurance',d:r=>`The next ${r>1?'two catches cost':'catch costs'} nothing.`,apply:r=>{RUN.shield+=r>1?2:1},stack:4},
+ {id:'cloak',ally:'otter',name:'Kasumi Prototype',d:()=>'A cloak in the item slot: 6 seconds unseen, then it recharges.',apply:()=>{RUN.cloak=true;G.ieq='cloak'},stack:1},
+ {id:'timer',ally:'otter',name:'Egg Timer',d:()=>'Your radar shows how many seconds until each guard turns.',apply:()=>{RUN.timer=true},stack:1},
+ {id:'jam',ally:'otter',name:'Ear Muffler',d:r=>`Guards hear noises from ${Math.round(r*15)}% less far.`,apply:r=>{RUN.m.hear*=1-.15*r},stack:3},
+ {id:'flour',ally:'otter',name:'Flour Synthesiser',d:r=>`${r>1?3:2} flour now, and one more at the start of every room.`,apply:r=>{RUN.flourGot=true;RUN.flour+=r>1?3:2;RUN.flourPer++;G.weq='flour'},stack:3},
+ {id:'heavy',ally:'nutter',name:'Heavy Pin',d:r=>`Bonked guards nap ${Math.round(r*50)}% longer.`,apply:r=>{RUN.m.ko*=1+.5*r},stack:3},
+ {id:'front',ally:'nutter',name:'Surprise Swing',d:r=>`A ${Math.round(r*25)}% chance a face-to-face bonk still lands.`,apply:r=>{RUN.m.front+=.25*r},stack:3},
+ {id:'pillow',ally:'nutter',name:'Pillow Pin',d:()=>'Bonks make no sound at all.',apply:()=>{RUN.m.bonkN=0},stack:1},
+ {id:'acorn',ally:'nutter',name:'Frozen Acorn Stash',d:r=>`${Math.round(3*r)} frozen apples to throw. Guards go to look where they land.`,apply:r=>{RUN.apples+=Math.round(3*r);G.weq='apple'},stack:3},
+ {id:'head',ally:'pip',name:'Head Start',d:r=>`${(1.5*r).toFixed(1).replace('.0','')} more safe seconds at the start of every room.`,apply:r=>{RUN.grace+=1.5*r},stack:3},
+ {id:'look',ally:'pip',name:'Second Look',d:r=>`${r>1?'Two more re-rolls':'One more re-roll'} when choosing gifts.`,apply:r=>{RUN.rerolls+=r>1?2:1},stack:3},
+ {id:'count',ally:'pip',name:'Crumb Counter',d:r=>`${Math.round(r*30)}% more crumbs from every room.`,apply:r=>{RUN.crumbMul+=.3*r},stack:3},
+ {id:'forget',ally:'pip',name:'Short Memories',d:r=>`Guards lose interest ${Math.round(r*40)}% faster when you slip out of sight.`,apply:r=>{RUN.m.decay*=1+.4*r},stack:3},
+ {id:'fur',ally:'thistle',name:'White Fur',d:r=>`Guards see ${Math.round(r*12)}% less far. But a catch costs an extra slice.`,apply:r=>{RUN.m.range*=1-.12*r;RUN.m.dmg=2},stack:2},
+ {id:'rations',ally:'thistle',name:'Field Rations',d:()=>'All your slices back now. One fewer slice to fill.',apply:()=>{RUN.maxW=Math.max(1,RUN.maxW-1);RUN.warmth=RUN.maxW},stack:2},
+ {id:'patience',ally:'thistle',name:"Old Soldier's Patience",d:()=>'Clear a room without being spotted and get a slice back.',apply:()=>{RUN.ghostHeal=true},stack:1},
+ {id:'lessons',ally:'thistle',name:'Hard Lessons',d:r=>`${Math.round(r*50)}% more crumbs, but guards notice you a little sooner.`,apply:r=>{RUN.crumbMul+=.5*r;RUN.m.see*=1.1},stack:2}];
+const UPG=[
+ {id:'slice',name:'Extra slice',d:'Start every night with one more slice of pie.',cost:[30,70,140]},
+ {id:'head',name:'Head start',d:'Two more safe seconds at the start of every room.',cost:[40,90]},
+ {id:'pockets',name:'Deep pockets',d:'Start every night with two flour.',cost:[50]},
+ {id:'reroll',name:"Pip's second look",d:'Re-roll a gift once a night.',cost:[60,140]},
+ {id:'crumb',name:'Crumb sense',d:'25% more crumbs from every room.',cost:[80,160]},
+ {id:'gift',name:'Welcome gift',d:'Start every night with a gift from a friend.',cost:[120]},
+ {id:'insure',name:'Biscuit insurance',d:'The first catch in every area costs nothing.',cost:[180]}];
+const up=k=>META.up[k]||0;
+const SCRAPS=["THE REHEARSAL. Serves one fox. Prep time: one night, repeated as needed.",
+ "Step 1. Take one retired fox. Warm gently by a hearth until trusting.",
+ "Step 2. Add a familiar voice. If no familiar voice is to hand, bake one.",
+ "Step 3. Fold in friends. Let him think it's his idea. Step 4. Biscuit.",
+ "Step 5. Repeat until perfect. He must carry the bandana all the way down. Do not let him read the recipe."];
+/* ---- the run ---- */
+let nsR=Math.random;/* tests can seed the room maker */const nsSeed=n=>{if(n==null){nsR=Math.random;return}let a=n>>>0;nsR=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};const rI=(a,b)=>a+Math.floor(nsR()*(b-a+1)),pickOf=a=>a[Math.floor(nsR()*a.length)];
+const startRun=()=>{META.runs++;metaSave();Object.assign(RUN,{on:true,hub:false,area:0,room:0,maxW:3+up('slice'),boons:{},crumbs:0,shield:0,rerolls:up('reroll'),crumbMul:1+.25*up('crumb'),grace:3+2*up('head'),
+ flourGot:up('pockets')>0,flour:up('pockets')?2:0,flourPer:0,apples:0,icing:0,bagGot:false,cloak:false,timer:false,ghostHeal:false,scrapGot:false,caughtAll:0,spotted:0,ghosts:0,rooms:0,insured:{},fates:{},m:{see:1,range:1,tip:1,ko:1,front:0,hear:1,bonkN:1,dmg:1,decay:1}});
+ RUN.warmth=RUN.maxW;
+ if(up('gift'))enterRoom({type:'boon',ally:pickOf(Object.keys(ALLY))});else enterRoom({type:'boon',ally:pickOf(['nana','otter','nutter','pip'])})};
+const applyRM=()=>Object.assign(RM,RUN.m);
+const runTools=()=>{Object.assign(G,{flourGot:RUN.flourGot,flour:RUN.flour,apples:RUN.apples,applesGot:RUN.apples>0?1:0,bagGot:RUN.bagGot,icing:RUN.icing,pinGot:true,timerGot:RUN.timer});toolLab();slotSig=''};
+const saveTools=()=>{if(!RUN.on)return;Object.assign(RUN,{flour:G.flour||0,apples:G.apples||0,icing:G.icing||0})};
+const rollReward=(exclude)=>{const a=RUN.area,hurt=RUN.warmth<RUN.maxW;let pool=[['boon',40],['crumbs',24],['cocoa',hurt?22:10],['supply',18]];
+ if(a>=2&&META.scraps<SCRAPS.length&&!RUN.scrapGot)pool.push(['scrap',16]);
+ pool=pool.filter(([t])=>!exclude.includes(t)||t=='boon');let s=pool.reduce((n,p)=>n+p[1],0)*nsR();for(const[t,w]of pool){if((s-=w)<0){const r={type:t};if(t=='boon'){const al=Object.keys(ALLY).filter(k=>!exclude.includes('boon:'+k));r.ally=pickOf(al.length?al:Object.keys(ALLY))}return r}}return{type:'crumbs'}};
+/* ---- room maker ---- */
+const PAL_AREA={
+ snow:{SOL:'#EYHRDA',OPQ:'#EYRD',build:L=>buildL2(L,'orchard'),bg:'#10161a'},
+ cellar:{SOL:'#AXIUD',OPQ:'#AXIUD',build:L=>{buildL2B(L,'cellar');bakeShade(L,nsLights(L))},bg:'#0a0808'},
+ kitchen:{SOL:'#OKPTDUQAS',OPQ:'#OPDUAS',build:L=>buildL3(L,'kitchen'),bg:'#100c0a'},
+ oven:{SOL:'#OTLDU',OPQ:'#OLDU',build:L=>buildL4(L,'oven'),bg:'#140a08'}};
+const RH=26;
+const genRoom=(ar,depth,boss)=>{for(let tries=0;tries<80;tries++){const r=tryRoom(ar,depth,boss);if(r)return r}return tryRoom(ar,depth,boss,true)};
+const tryRoom=(ar,depth,boss,plain)=>{const A=AREAS[ar],F=A.floor,Wc=A.wall,g=[];
+ for(let y=0;y<RH;y++){g.push([]);for(let x=0;x<W;x++)g[y].push(y==0||y==RH-1||x==0||x==W-1?Wc:F)}
+ const set=(x,y,c)=>{if(x>0&&x<W-1&&y>0&&y<RH-1)g[y][x]=c},free=(x,y)=>g[y]?.[x]==F;
+ const slots=[3,9,15],nd=boss?1:nsR()<.25?3:2,doors=boss?[9]:slots.slice().sort(()=>nsR()-.5).slice(0,nd).sort((a,b)=>a-b);
+ for(const x of doors){g[0][x]='D';g[0][x+1]='D'}
+ if(A.key!='snow'){g[RH-1][9]='U';g[RH-1][10]='U'}
+ const keep=(x,y)=>(y<=2&&doors.some(d=>x>=d-1&&x<=d+2))||(y>=RH-4&&x>=7&&x<=12);
+ if(!plain){
+  /* sometimes a wall across the room with gaps, so it splits into two halves */
+  if(nsR()<.6){const wy=rI(9,15),gaps=[];const ng=rI(2,3);while(gaps.length<ng){const gx=rI(2,17);if(!gaps.some(q=>Math.abs(q-gx)<3))gaps.push(gx)}
+   for(let x=1;x<W-1;x++)if(!gaps.some(q=>x>=q&&x<=q+(A.key=='cellar'?0:1)))set(x,wy,Wc);}
+  const n=rI(8,12)+(depth>4?2:0);
+  for(let i=0;i<n;i++){const x=rI(2,16),y=rI(3,RH-6);const put=(xx,yy,c)=>{if(!keep(xx,yy)&&free(xx,yy))set(xx,yy,c)};
+   if(A.key=='snow'){const k=nsR();if(k<.35){put(x,y,'Y')}else if(k<.7){const w=rI(2,4);for(let j=0;j<w;j++)put(x+j,y,'E')}else if(k<.82)put(x,y,'H');else{for(let a=0;a<rI(2,4);a++)for(let b=0;b<2;b++)if(free(x+a,y+b))set(x+a,y+b,'i')}}
+   if(A.key=='cellar'){const k=nsR();if(k<.45){const w=rI(2,4);for(let j=0;j<w;j++)put(x+j,y,'A')}else if(k<.8){put(x,y,'X');if(nsR()<.5)put(x+1,y,'X')}else if(nsR()<.5)put(x,y,'I');else for(let a=0;a<3;a++)if(free(x+a,y))set(x+a,y,'i')}
+   if(A.key=='kitchen'){const k=nsR();if(k<.2){put(x,y,'O');put(x+1,y,'O')}else if(k<.42){const w=rI(2,3);for(let j=0;j<w;j++)put(x+j,y,'K')}else if(k<.55)put(x,y,'P');else if(k<.67)put(x,y,'T');else if(k<.78){for(let a=0;a<2;a++)for(let b=0;b<2;b++)if(free(x+a,y+b))set(x+a,y+b,'~')}else if(k<.88){for(let a=0;a<2;a++)for(let b=0;b<2;b++)if(free(x+a,y+b))set(x+a,y+b,'z')}else{put(x,y,'Q');if(nsR()<.6)put(x+1,y,'Q')}}
+   if(A.key=='oven'){const k=nsR();if(k<.35){const w=rI(2,4);for(let j=0;j<w;j++){put(x+j,y,'O');if(free(x+j,y+1)&&!keep(x+j,y+1))set(x+j,y+1,'r')}}else if(k<.55)put(x,y,'T');else if(k<.7)put(x,y,'k');else{const w=rI(3,6);for(let j=0;j<w;j++)if(free(x+j,y)&&!keep(x+j,y))set(x+j,y,'r')}}}
+  /* alcoves to hide in, along the side walls */
+  if(A.key=='cellar')for(let i=0;i<3;i++){const y=rI(3,RH-5),x=nsR()<.5?1:W-2;if(free(x,y)&&!keep(x,y))set(x,y,'k')}
+  if(A.key=='snow'){/* a stone path up the middle that keeps no prints */let x=10;for(let y=RH-2;y>=1;y--){if(g[y][x]==F)g[y][x]='.';if(nsR()<.3){const nx=Math.max(2,Math.min(17,x+(nsR()<.5?-1:1)));if(g[y][nx]==F||g[y][nx]=='.'){x=nx;if(g[y][x]==F)g[y][x]='.'}}}}}
+ /* check it can be crossed: from the start to every door and to the reward */
+ const SOLs=PAL_AREA[A.key].SOL,ok=(x,y)=>!SOLs.includes(g[y]?.[x]??'#');const sx=10,sy=RH-2,seen=new Set([sx+','+sy]),q=[[sx,sy]];
+ while(q.length){const[x,y]=q.shift();for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+a,ny=y+b,k=nx+','+ny;if(!seen.has(k)&&ok(nx,ny)){seen.add(k);q.push([nx,ny])}}}
+ if(!doors.every(d=>seen.has(d+',1')||seen.has((d+1)+',1')))return null;
+ const spots=[...seen].map(s=>s.split(',').map(Number)).filter(([x,y])=>y>=3&&y<=Math.floor(RH*.55)&&x>=2&&x<=17&&g[y][x]!='k'&&g[y][x]!='r');
+ if(spots.length<6||seen.size<(W-2)*(RH-2)*.55)return null;
+ const rw=pickOf(spots);
+ const rows=g.map(r=>r.join(''));
+ /* candles for the cellars: on the floor beside walls */
+ const cands=[];if(A.key=='cellar'){const fl=[...seen].map(s=>s.split(',').map(Number)).filter(([x,y])=>y>2&&y<RH-3&&rows[y][x]=='.');for(let i=0;i<5&&fl.length;i++){const p=fl.splice(Math.floor(nsR()*fl.length),1)[0];cands.push(p)}}
+ return{rows,doors,rw,cands,reach:seen}};
+/* guards: walk lines and loops through the room, away from the door you came in by */
+const genGuards=(L,n,depth)=>{const routes=[],speeds=[],sets=[];let tries=0;
+ const ok=(x,y)=>walk(x,y)&&Math.hypot(x-10,y-(RH-2))>6.5;
+ while(routes.length<n&&tries++<400){const x=rI(2,17),y=rI(3,RH-5);if(!ok(x,y))continue;let r;
+  if(nsR()<.65){const hz=nsR()<.6,len=rI(4,10),x2=hz?Math.max(1,Math.min(18,x+(nsR()<.5?-len:len))):x,y2=hz?y:Math.max(2,Math.min(RH-4,y+(nsR()<.5?-len:len)));if(!ok(x2,y2))continue;r=[[x,y],[x2,y2]]}
+  else{const w=rI(3,7),h=rI(3,6);r=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];if(!r.every(([a,b])=>a<19&&b<RH-2&&ok(a,b)))continue}
+  if(!r.every((p,i)=>{const q=r[(i+1)%r.length];return path(p[0],p[1],q[0],q[1])}))continue;
+  routes.push(r);speeds.push(13+Math.min(5,depth*.45)+nsR()*2|0);sets.push(4+routes.length%4)}
+ Object.assign(L,{routes,speeds,sets,homes:[]})};
+const nsLights=L=>[...(L.LIGHTS||[]),...(L.cands||[]).map(([x,y],i)=>G.nsLit?.[i]===false?null:[x+.5,y+.5,40,.9]).filter(Boolean)];
+const enterRoom=reward=>{saveTools();const a=RUN.area,A=AREAS[a],depth=a*ROOMS+RUN.room;RUN.rooms++;
+ const gen=genRoom(a,depth,false),pal=PAL_AREA[A.key];
+ const L={id:A.id,ns:1,M:gen.rows,SN:RH,H:RH,HH:RH,SOL:pal.SOL,OPQ:pal.OPQ,bg:pal.bg,knock:true,tools:true,pin:true,apples:true,icing:true,timer:true,cloak:RUN.cloak,
+  soft:A.key=='snow'?',':'',crunch:A.key=='snow',scent:A.key=='kitchen',smelly:A.key=='kitchen'?'z':'',start:[10*T,(RH-2)*T+8],warm:[],dump:-1,cands:gen.cands,doors:gen.doors,
+  LIGHTS:[[10,RH-1.5,44],...gen.doors.map(d=>[d+1,1.5,38,.8]),[gen.rw[0]+.5,gen.rw[1]+.5,34,.9,'#ffe6a0']],build:pal.build,
+  goal:()=>G.nsGot?(G.hunt?'They are searching: the doors are shut':'Pick a door'):'Take the '+rName(reward)+', then pick a door',
+  reset(){Object.assign(G,{graceT:RUN.grace,clouds:[],knockCd:0,swing:0,pinCd:0,apl:[],mask:0,steamOn:{},clangCd:0,beeCd:0,burnCd:0,pepCd:0,achooCd:0});if(L.cands.length){G.nsLit=L.cands.map(()=>true);G.nsRel={};bakeShade(L,nsLights(L))}toolLab()},
+  status:()=>{if(A.key=='cellar')return L.dark()<1?'In the dark':null;if(A.key=='kitchen')return G.wet>0?'Wet paws: leaving prints':G.mask>0?'Scent hidden':null;if(A.key=='oven'){const[x,y]=tile(P);return at(x,y)=='r'?(heatAt(x,y)==2?'Hot grate!':heatAt(x,y)==1?'Grate warming up':null):null}return null},
+  caughtLine:()=>[],
+  dark:A.key=='cellar'?()=>{const lit=nsLights(L).some(([x,y,r])=>Math.hypot(P.x-x*T,P.y-y*T)<r*.8)||dogs.some(d=>d.st!='out'&&Math.hypot(d.x-P.x,d.y-P.y)<34);return lit?1:.3}:undefined,
+  tick(dt){l4Tick(dt);if(L.scent)scentTick(dt);areaTick(A.key,L,dt);roomTick(L,dt)},
+  under(){if(L.scent)drawScent();areaUnder(A.key,L);drawReward(L)},
+  over(ox,oy){l2Over(ox,oy,A.short+' · '+(RUN.room+1)+'/'+ROOMS,'Night '+META.night+', '+['01','02','03','04'][a]+':'+String(10+RUN.room*17).padStart(2,'0'))},
+  radarMark(ra,p,q){if((G.t*3|0)%2){ra.fillStyle='#ffd27a';if(!G.nsGot)ra.fillRect(p(L.rw[0]*T+4)|0,q(L.rw[1]*T+4)|0,5,5);ra.fillStyle='#a9b4ff';for(const d of L.doors)ra.fillRect(p(d*T)|0,q(0)|0,12,6)}}};
+ L.rw=gen.rw;L.reward=reward;
+ /* what lies behind each door: a different reward on each, where possible */
+ const ex=[];L.next=gen.doors.map(()=>{if(RUN.room+1>=ROOMS)return{type:'boss'};const r=rollReward(ex);ex.push(r.type=='boon'?'boon:'+r.ally:r.type);return r});
+ clear();useLevel(L);const n=Math.min(5,2+Math.floor(depth/3));genGuards(L,n,depth);
+ Object.assign(G,{scene:0,bonks:0,nut:null,vel:null,orc:null,apl:[],weq:G.weq||'pin',ieq:RUN.cloak?'cloak':'basket',nsGot:false});
+ runTools();reset();if(RUN.flourPer){G.flour=(G.flour||0)+RUN.flourPer;G.flourGot=true;RUN.flourGot=true;toolLab()}
+ Object.assign(G,{time:0,caught:0,seen:0,told:0,rings:[],zs:[],mode:'play',hint:0,quick:false,banner:4.2,fade:0});applyRM();show(true);$('hint').textContent='';snap();nsHud(true);if(RUN.toast){G.zs.push({x:P.x,y:P.y-24,t:0,s:RUN.toast});RUN.toast=null}
+ if(RUN.room==0)say([[1,pickOf(A.radio)]])};
+const rName=r=>({boon:'gift',crumbs:'crumbs',cocoa:'cocoa',supply:'supplies',scrap:'scrap of paper',boss:'boss'}[r.type]);
+/* ---- what each area does ---- */
+const areaTick=(k,L,dt)=>{const[tx,ty]=tile(P),c=at(tx,ty);
+ if(k=='snow'){if(P.mv&&!P.slow&&!P.basket&&G.beeCd<=0){for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++)if(at(tx+a,ty+b)=='H'&&Math.hypot(P.x-((tx+a)*T+8),P.y-((ty+b)*T+8))<22){G.beeCd=2;sfx.buzz();G.zs.push({x:(tx+a)*T+8,y:(ty+b)*T-4,t:0,s:'bzzzz!'});hear((tx+a)*T+8,(ty+b)*T+8,70);return}}if(!still&&Math.random()<dt*.04)sfx.hoot()}
+ if(k=='cellar'){(L.cands||[]).forEach(([x,y],i)=>{const cx=x*T+8,cy=y*T+8;if(G.nsLit[i]&&P.slow&&Math.hypot(P.x-cx,P.y-cy)<13){G.nsLit[i]=false;sfx.snuff();G.zs.push({x:cx,y:cy-14,t:0,s:'fft'});bakeShade(L,nsLights(L))}
+   if(!G.nsLit[i]){const d=dogs.find(d=>['patrol','back'].includes(d.st)&&Math.hypot(d.x-cx,d.y-cy)<16);if(d){G.nsRel[i]=(G.nsRel[i]||0)+dt;if(G.nsRel[i]>1){G.nsRel[i]=0;G.nsLit[i]=true;sfx.light();G.zs.push({x:d.x,y:d.y-31,t:0,s:pickOf(['Draughty...','Who keeps doing that?','Spooky.'])});bakeShade(L,nsLights(L))}}}});if(!still&&Math.random()<dt*.5)sfx.drip()}
+ if(k=='kitchen'){G.clangCd=Math.max(0,G.clangCd-dt);G.pepCd=Math.max(0,G.pepCd-dt);G.achooCd=Math.max(0,G.achooCd-dt);
+  const ph=G.time%12;(L.stoves||(L.stoves=findStoves()));L.stoves.forEach(([x,y],i)=>{const st=(i*4)%12,on=ph>=st&&ph<st+3.4;if(on&&!(G.steamOn[i]>0)){G.steamOn[i]=1;for(const dx of[-1,0,1])G.clouds.push({mist:1,on:1,x:(x+dx)*T+8,y:(y-.6)*T,r:6,t:0,life:3.4});sfx.sizzle()}if(!on)G.steamOn[i]=-1});
+  if(c=='~')G.wet=WETRUN;else if(G.wet>0)G.wet=Math.max(0,G.wet-dt*.3);
+  if(P.mv&&!P.slow){for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const n=at(tx+a,ty+b);if(n=='P'&&G.clangCd<=0){G.clangCd=2;sfx.clang();G.zs.push({x:(tx+a)*T+8,y:(ty+b)*T-6,t:0,s:'CLANG!'});hear((tx+a)*T+8,(ty+b)*T+8,90);break}if(n=='Q'&&G.pepCd<=0){G.pepCd=3;G.clouds.push({pepper:1,on:1,x:(tx+a)*T+8,y:(ty+b)*T+8,x0:0,y0:0,r:8,t:.35,life:4});sfx.poof();break}}}
+  if(G.achooCd<=0&&G.clouds.some(c=>c.pepper&&c.t>.5&&Math.hypot(P.x-c.x,P.y-4-c.y)<c.r)){G.achooCd=2.5;sfx.achoo();G.zs.push({x:P.x,y:P.y-18,t:0,s:'ACHOO!'});hear(P.x,P.y,80)}}
+ if(k=='oven'){G.burnCd=Math.max(0,G.burnCd-dt);if(c=='r'&&heatAt(tx,ty)==2&&G.burnCd<=0){G.burnCd=1.2;sfx.yelp();G.zs.push({x:P.x,y:P.y-20,t:0,s:'OW! HOT!'});hear(P.x,P.y,110)}}};
+const findStoves=()=>{const s=[];for(let y=1;y<RH-1;y++)for(let x=1;x<W-1;x++)if(at(x,y)=='O'&&at(x-1,y)!='O')s.push([x+(at(x+1,y)=='O'?.5:0),y]);return s};
+const areaUnder=(k,L)=>{if(k=='cellar')(L.cands||[]).forEach(([x,y],i)=>{const X=x*T+8,Y=y*T+8;v.fillStyle='#18211f';v.fillRect(X-3,Y-2,6,8);v.fillStyle='#e8dcc0';v.fillRect(X-2,Y-8,4,8);
+   if(G.nsLit?.[i]){const fl=still?0:Math.sin(G.t*13+i);v.fillStyle='#ff9d45';v.fillRect(X-1,Y-12+fl|0,3,4);v.fillStyle='#fff3cf';v.fillRect(X,Y-11+fl|0,1,2)}});
+ if(k=='oven')for(let y=1;y<RH-1;y++)for(let x=1;x<W-1;x++)if(at(x,y)=='r'){const h=heatAt(x,y);if(!h)continue;v.globalAlpha=h==2?.55+(still?0:Math.sin(G.t*9)*.1):.25;v.fillStyle=h==2?'#ff5a20':'#c83a20';v.fillRect(x*T+1,y*T+2,14,12);v.globalAlpha=1}};
+/* ---- rewards, doors and the room's own rules ---- */
+const icon=(r,x,y,s=1)=>{const R=(c,a,b,w,h)=>{v.fillStyle=c;v.fillRect(Math.round(x+a*s),Math.round(y+b*s),Math.ceil(w*s),Math.ceil(h*s))};
+ if(r.type=='boon'){const c=ALLY[r.ally].col;blob(v,x+5*s,y+5*s,5*s,'#18211f');blob(v,x+5*s,y+5*s,4*s,c);R('#fff8e4',2,2,2,2);R(c,4,-3,2,3)}
+ else if(r.type=='cocoa'){R('#18211f',1,2,9,8);R('#e4dcc4',2,3,7,6);R('#7a4a2a',3,3,5,2);R('#18211f',9,4,2,4);if(!still){R('#e4dcc4',4,-1+((G.t*3|0)%2),1,2);R('#e4dcc4',6,-2+((G.t*3|0+1)%2),1,2)}}
+ else if(r.type=='crumbs'){blob(v,x+5*s,y+5*s,5*s,'#18211f');blob(v,x+5*s,y+5*s,4*s,'#d9a45e');R('#8a5a2a',3,3,1,1);R('#8a5a2a',6,4,1,1);R('#8a5a2a',4,6,1,1)}
+ else if(r.type=='supply')v.drawImage(SACK,x-1,y,12*s,10*s);
+ else if(r.type=='scrap'){R('#18211f',1,0,9,11);R('#f3ead2',2,1,7,9);for(let i=0;i<3;i++)R('#8d978f',3,3+i*2,5,1)}
+ else if(r.type=='boss'){blob(v,x+5*s,y+5*s,5*s,'#18211f');blob(v,x+5*s,y+5*s,4*s,AREAS[RUN.area].bossName[2]);R('#18211f',3,3,1,2);R('#18211f',6,3,1,2);R('#18211f',3,7,4,1)}};
+const drawReward=L=>{if(!G.nsGot){const[x,y]=L.rw,X=x*T+8,Y=y*T+8,b=still?0:Math.sin(G.t*3)*1.5;v.fillStyle='#18211f';v.fillRect(X-6,Y-1,12,7);v.fillStyle='#8d978f';v.fillRect(X-5,Y,10,5);v.fillStyle='#b9c2bb';v.fillRect(X-5,Y,10,1);
+  if(!still){v.globalAlpha=.25+.1*Math.sin(G.t*4);blob(v,X,Y-8,9,'#ffe6a0');v.globalAlpha=1}icon(L.reward,X-5,Y-14+b)}
+ L.doors.forEach((d,i)=>{const X=d*T+16,Y=4;const open=G.nsGot&&!G.hunt;v.fillStyle=open?'#2d5a3c':'#5a2a22';v.fillRect(X-9,Y+14,18,3);icon(L.next[i],X-5,Y+1);if(!open){v.fillStyle='#18211f';v.fillRect(X-2,Y+18,4,4)}})};
+const takeReward=L=>{G.nsGot=true;const r=L.reward,mul=RUN.crumbMul;sfx.pie();
+ if(r.type=='boon'){offerBoons(r.ally);return}
+ if(r.type=='crumbs'){const n=Math.round((12+4*(RUN.area*ROOMS+RUN.room))*mul);RUN.crumbs+=n;G.zs.push({x:P.x,y:P.y-20,t:0,s:'+'+n+' crumbs'})}
+ if(r.type=='cocoa'){if(RUN.warmth<RUN.maxW){RUN.warmth++;G.zs.push({x:P.x,y:P.y-20,t:0,s:'Hot cocoa! +1 slice'})}else{RUN.maxW++;RUN.warmth++;G.zs.push({x:P.x,y:P.y-20,t:0,s:'Hot cocoa! One more slice'})}sfx.warm()}
+ if(r.type=='supply'){const k=pickOf(['flour','apples','icing']);if(k=='flour'){G.flourGot=RUN.flourGot=true;G.flour=(G.flour||0)+3;G.weq='flour';G.zs.push({x:P.x,y:P.y-20,t:0,s:'Three flour!'})}
+  if(k=='apples'){G.apples=(G.apples||0)+3;G.applesGot=1;G.weq='apple';G.zs.push({x:P.x,y:P.y-20,t:0,s:'Three frozen apples!'})}
+  if(k=='icing'){G.bagGot=RUN.bagGot=true;G.icing=(G.icing||0)+3;G.weq='icing';G.zs.push({x:P.x,y:P.y-20,t:0,s:'A piping bag!'})}toolLab();slotSig=''}
+ if(r.type=='scrap'){RUN.scrapGot=true;const i=META.scraps;META.scraps++;metaSave();G.mode='end';
+  card({ns:1,title:'A scrap of paper',text:SCRAPS[i],rows:[['Scraps found',META.scraps+' of '+SCRAPS.length]],main:['Keep sneaking',()=>{clear();show(true);G.mode='play'}]})}
+ nsHud(true)};
+const roomTick=(L,dt)=>{if(!G.nsGot&&Math.hypot(P.x-(L.rw[0]*T+8),P.y-(L.rw[1]*T+6))<12){takeReward(L);return}
+ if(G.nsGot&&P.y<1.75*T){const i=L.doors.findIndex(d=>P.x>=d*T-2&&P.x<=(d+2)*T+2);if(i<0)return;
+  if(G.hunt){if(!(G.nsLockMsg>0)){G.nsLockMsg=2;G.zs.push({x:P.x,y:P.y-20,t:0,s:'Locked! They are searching.'});sfx.blip?.()}return}leaveRoom(L.next[i])}
+ G.nsLockMsg=Math.max(0,(G.nsLockMsg||0)-dt)};
+const leaveRoom=next=>{saveTools();if(G.seen==0){RUN.ghosts++;const n=Math.round((5+RUN.area*2)*RUN.crumbMul);RUN.crumbs+=n;let s='Ghost! +'+n+' crumbs';if(RUN.ghostHeal&&RUN.warmth<RUN.maxW){RUN.warmth++;s+=', +1 slice'}RUN.toast=s}
+ RUN.spotted+=G.seen;RUN.room++;if(next.type=='boss')return startBoss();enterRoom(next)};
+/* ---- the gift picker ---- */
+const offerBoons=ally=>{const own=b=>RUN.boons[b.id]||0,pool=BOONS.filter(b=>b.ally==ally&&own(b)<b.stack);G.mode='inv';keys.clear();drop();
+ const deal=()=>{const p=pool.slice().sort(()=>nsR()-.5).slice(0,3).map(b=>{const k=nsR()+RUN.area*.05;return{b,r:k>.95?2:k>.72?1:0}});
+  const box=$('nsboon'),A=ALLY[ally];box.style.setProperty('--c',A.col);box.querySelector('h2').textContent='A gift from '+A.name;box.querySelector('p').textContent='“'+pickOf(A.line)+'”';
+  const list=box.querySelector('div');list.replaceChildren(...p.map(({b,r})=>{const btn=document.createElement('button'),R=RAR[r];btn.innerHTML=`<b>${b.name}${own(b)?' <i>+'+(own(b)+1)+'</i>':''}</b><small style="color:${R[2]}">${R[0]}</small><span>${b.d(R[1])}</span>`;
+   btn.onclick=()=>{RUN.boons[b.id]=own(b)+1;b.apply(R[1]);applyRM();box.hidden=true;G.mode='play';if(RUN.cloak){LV.cloak=true;G.ieq='cloak'}if(RUN.timer)G.timerGot=true;runToolsKeep();slotSig='';nsHud(true);sfx.warm()};return btn}));
+  const rr=box.querySelector('#nsreroll');rr.hidden=!(RUN.rerolls>0);rr.textContent='Re-roll ('+RUN.rerolls+' left)';rr.onclick=()=>{RUN.rerolls--;sfx.blip?.();deal()};box.hidden=false};
+ if(!pool.length){RUN.crumbs+=20;G.mode='play';G.zs.push({x:P.x,y:P.y-20,t:0,s:'+20 crumbs'});return}deal()};
+const runToolsKeep=()=>{G.flourGot=RUN.flourGot||G.flourGot;if(RUN.flour>(G.flour||0))G.flour=RUN.flour;if(RUN.apples>(G.apples||0)){G.apples=RUN.apples;G.applesGot=1}RUN.flour=G.flour||0;RUN.apples=G.apples||0;toolLab()};
+/* ---- the HUD: slices of pie, where you are, crumbs ---- */
+let nsSig='';const nsHud=force=>{const el=$('nsrun');if(!RUN.on){if(!el.hidden)el.hidden=true;return}const s=RUN.warmth+'/'+RUN.maxW+'/'+RUN.shield+'/'+RUN.area+'/'+RUN.room+'/'+RUN.crumbs;if(!force&&s==nsSig&&!el.hidden)return;nsSig=s;el.hidden=false;
+ el.innerHTML='<span class="pies">'+Array.from({length:RUN.maxW},(_,i)=>`<i class="${i<RUN.warmth?'on':''}"></i>`).join('')+(RUN.shield?`<em>+${RUN.shield}</em>`:'')+'</span><span>'+(RUN.boss?'Boss':AREAS[RUN.area].key.replace('snow','grounds')+' '+(RUN.room+1)+'/'+ROOMS)+' · '+RUN.crumbs+' crumbs</span>'};
+/* ---- getting caught ---- */
+const nsCaught=()=>{RUN.caughtAll++;const free=RUN.shield>0||(up('insure')&&!RUN.insured[RUN.area]);
+ if(RUN.shield>0)RUN.shield--;else if(free)RUN.insured[RUN.area]=1;else RUN.warmth-=RM.dmg;nsHud(true);
+ if(RUN.warmth<=0){runOver();return true}
+ RUN.toast=free?'A free biscuit. No slice lost.':'They gave you a biscuit. '+RUN.warmth+(RUN.warmth==1?' slice left.':' slices left.');return false};
+const runOver=()=>{saveTools();G.fade=0;Object.assign(META,{crumbs:META.crumbs+RUN.crumbs,best:Math.max(META.best,RUN.area*10+RUN.room),last:{area:RUN.area,boss:!!RUN.boss,win:false}});META.night++;metaSave();RUN.on=false;rmNeutral();nsHud();
+ G.mode='end';card({ns:1,title:'The shift is over',text:'They walked you to the door and gave you a biscuit. Then everything went soft and warm...',rows:[['Reached',RUN.boss?AREAS[RUN.area].bossName[0][0]+AREAS[RUN.area].bossName[0].slice(1).toLowerCase():['Grounds','Cellars','Kitchens','Ovens'][RUN.area]+' '+(RUN.room+1)],['Rooms crossed',RUN.rooms],['Unseen rooms',RUN.ghosts],['Crumbs brought home',RUN.crumbs]],main:['Wake up in the den',()=>den(true)]})};
+const runWin=()=>{Object.assign(META,{crumbs:META.crumbs+RUN.crumbs+50,wins:META.wins+1,best:Math.max(META.best,40),last:{area:3,boss:true,win:true}});META.night++;metaSave();const c=RUN.crumbs+50;RUN.on=false;rmNeutral();nsHud();
+ G.mode='end';card({ns:1,title:'The Whisk is stopped',text:'Meringue is out of the machine. The Council is saved. Somewhere far above, a clock begins to strike midnight. Again.',rows:[['Rooms crossed',RUN.rooms],['Unseen rooms',RUN.ghosts],['Caught',RUN.caughtAll],['Crumbs brought home',c]],main:['Wake up in the den',()=>den(true)]})};
+/* ---- bosses: the real fights, with the run's slices and tools ---- */
+const BOSSLINE={cat:[[[7,"A fox in my granary. How new."],[0,"Have we met?"],[7,"Should we have?"]],[[7,"You again. I remember you, fox. I remember everything. Even the nights that haven't happened yet."]],[[7,"Every night. Same fox, same doors, different walls. Doesn't that bother you?"]],[[7,"Last time you went left twice. I wonder if you'll go left again."]],[[7,"I think somebody is counting both of us, fox."]]],
+ owl:[[[9,"I heard you coming before you knew you were coming."]],[[9,"Same footsteps as last night. Same breath. Same fox."]],[[9,"Do you hear the clock, fox? It never strikes one."]],[[9,"Hoo. You again. You always come down the same stairs, even when they're different stairs."]]],
+ bear:[[[10,"Mmm... fox. You smell like... yesterday."]],[[10,"You smell exactly the same as last time, little fox. Nobody smells exactly the same twice. Except you."]],[[10,"Honey for everyone, Meringue says. Even foxes who keep coming back."]]],
+ mer:[[[11,"So you made it all the way down, brother."],[0,"Brother?"],[11,"Oh, they haven't put that bit in yet? Never mind. Come and lose."]],[[11,"Again, brother? How many times have they made you do this?"],[0,"Who's 'they'?"],[11,"The ones who write the recipes. The Guild rehearses everything. Even you."]],[[11,"You know what happens if you win, don't you? Midnight. Again."]],[[11,"Read the recipe, brother. Then decide whose idea all this was."]]]};
+const startBoss=()=>{saveTools();const A=AREAS[RUN.area],k=A.boss;RUN.boss=true;nsHud(true);
+ ({cat:()=>cat(false),owl:()=>owl(false),bear:()=>bear(false),mer:()=>merStage(false)})[k]();bossSplash(...A.bossName);
+ runTools();if(RUN.cloak){LV.cloak=true;G.ieq='cloak'}G.graceT=Math.max(G.graceT||0,2);applyRM();
+ const met=META.met[k]||0;META.met[k]=met+1;metaSave();const lines=BOSSLINE[k],L=met==0?lines[0]:lines[1+(met-1)%(lines.length-1)];
+ setTimeout(()=>{if(RUN.on&&G.mode=='play'){G.scene=1;G.cutF=[P.x,P.y-30];say(L,()=>{G.scene=0},true)}},2200)};
+const runBossDone=()=>{const k=AREAS[RUN.area].boss;META.beat[k]=(META.beat[k]||0)+1;metaSave();saveTools();RUN.boss=false;
+ RUN.crumbs+=Math.round(25*RUN.crumbMul);if(k=='mer')return runWin();RUN.area++;RUN.room=0;enterRoom({type:'boon',ally:pickOf(Object.keys(ALLY))})};
+/* ---- the den: where Bramble wakes up every time ---- */
+const DEN_M=["####################","#........DD........#","#..................#","#.WW............pp.#","#..................#","#......rrrrrr......#","#......rrrrrr......#","#.RR...rrrrrr...BB.#","#......rrrrrr......#","#..................#","#..................#","#.......FFFF.......#","####################"];
+const buildDen=L=>{const w=mk(W*T,L.HH*T),g=w.getContext('2d'),R=(c,x,y,ww,h)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(ww),Math.round(h))},A=(x,y)=>L.M[y]?.[x]||'#';seed=211;
+ for(let y=0;y<L.H;y++)for(let x=0;x<W;x++){const c=A(x,y),X=x*T,Y=y*T;
+  if(c=='#'){R('#2a1d16',X,Y,T,T);R('#33251c',X,Y,T,1);if(A(x,y+1)!='#'&&y<L.H-1){R('#6b4a2c',X,Y,T,T);R('#5a3d24',X,Y+3,T,1);R('#7a5634',X,Y+9,T,1);if(x%5==2){R('#3a2819',X+4,Y+2,8,8);R('#c9b48f',X+5,Y+3,6,6)}}continue}
+  R(y%2?'#7a5634':'#73502f',X,Y,T,T);R('#5a3d24',X,Y+15,T,1);if((x+y*3)%4==0)R('#5a3d24',X+((x*7)%12),Y,1,T);
+  if(c=='r'){R('#8a2f2a',X,Y,T,T);R('#a8443a',X+2,Y+2,12,12);if((x+y)%2)R('#e0b060',X+7,Y+7,2,2)}
+  if(c=='W'){R('#161d18',X,Y-4,T,20);R('#8c6337',X+1,Y-3,14,9);R('#5fc3b4',X+3,Y-6,4,3);R('#c9d3d8',X+9,Y-5,4,2);R('#6b4a2c',X+2,Y+6,12,8)}
+  if(c=='R'){R('#161d18',X,Y-4,T,20);R('#8c6337',X+1,Y-3,14,9);if(A(x-1,y)!='R'){R('#2c3436',X+6,Y-12,14,9);R('#4c7565',X+8,Y-10,6,5);R('#e9a25b',X+16,Y-10,2,2);R('#8d978f',X+18,Y-18,1,7)}R('#6b4a2c',X+2,Y+6,12,8)}
+  if(c=='B'){R('#161d18',X,Y-8,T,24);R('#6b4a2c',X+1,Y-7,14,22);R('#3a2819',X+1,Y+2,14,1);if(A(x-1,y)!='B'){blob(g,X+16,Y-1,6,'#18211f');blob(g,X+16,Y-1,5,'#4c7565');R('#d9a45e',X+12,Y-5,8,2)}}
+  if(c=='p'){if(A(x-1,y)!='p'){R('#3a2819',X+4,Y-6,24,3);R('#3a2819',X+15,Y-6,2,20)}}
+  if(c=='D'&&A(x-1,y)!='D'){R('#18211f',X,Y,32,T);R('#5a3d24',X+2,Y+2,28,14);for(let i=0;i<4;i++)R('#3a2819',X+2,Y+3+i*3,28,1);R('#e0b060',X+26,Y+9,2,2)}
+  if(c=='F'&&A(x-1,y)!='F'){R('#18211f',X-2,Y-10,68,26);R('#7a7a74',X,Y-8,64,24);R('#5a5a54',X,Y-8,64,2);R('#18211f',X+12,Y-2,40,14);R('#2a1d16',X+14,Y,36,12)}
+  if(c=='E'){R('#18211f',X,Y,T,T)}}
+ L.world=w;L.shade=[0,1,2].map(f=>{const c=mk(W*T,L.HH*T),h=c.getContext('2d');h.fillStyle='#0a060660';h.fillRect(0,0,W*T,L.HH*T);h.globalCompositeOperation='destination-out';
+  for(const[x,y,r]of L.LIGHTS)for(let i=0;i<8;i++){h.globalAlpha=.15;h.beginPath();h.arc(x*T,y*T,Math.max(3,r+4-i*7+(f==2?2:f)),0,7);h.fill()}
+  h.globalCompositeOperation='source-over';for(const[x,y,r,a=1,col='#ffb060']of L.LIGHTS)for(let i=0;i<4;i++){h.globalAlpha=.09*a;h.fillStyle=col;h.beginPath();h.arc(x*T,y*T,Math.max(4,r-i*13+f),0,7);h.fill()}return c})};
+const NPC=[{id:'otter',x:4*T+8,y:4*T+12,r:20,spk:6,cut:1},{id:'pip',x:16*T+8,y:3*T-2,r:30,spk:12,cut:1,bird:1},{id:'nutter',x:15*T+8,y:9*T+10,r:20,spk:5,cut:1},{id:'radio',x:3*T,y:7*T+4,r:24,spk:1,radio:1},{id:'dump',x:6*T+8,y:10*T+12,r:18,spk:15,cut:1,sleep:1},
+ {id:'tin',x:17*T,y:8*T+6,r:24,tin:1},{id:'door',x:10*T,y:1*T+12,r:19,door:1},{id:'out',x:3*T,y:11*T+12,r:14,out:1}];
+const DEN={id:'den',M:DEN_M,SN:13,H:13,HH:13,SOL:'#WRBpDF',OPQ:'#',bg:'#140c08',knock:false,tools:false,pin:false,apples:false,soft:'',start:[10*T,9*T+12],warm:[],dump:-1,routes:[],speeds:[],sets:[],homes:[],
+ LIGHTS:[[10,11.4,70,1.2],[3,7,26,.6],[10,1.6,30,.5]],build:buildDen,goal:()=>META.runs?'Talk to your friends, then take the door up to tonight\'s shift':'Take the door at the top for tonight\'s shift',
+ reset(){Object.assign(G,{clouds:[],apl:[]})},status:()=>null,caughtLine:()=>[],
+ tick(dt){G.denT=(G.denT||0)+dt;for(const n of NPC){if(n.out&&!trueReady())continue;const d=Math.hypot(P.x-n.x,P.y-n.y),r=n.r;if(d<r){if(!n.near&&G.denT>.6){n.near=1;denTouch(n)}}else if(d>r+10)n.near=0}},
+ under(){const t=G.t;for(let i=0;i<6;i++){const fl=still?0:Math.sin(t*9+i*1.7)*2;v.fillStyle=i%2?'#ff9d45':'#ffcf6a';v.fillRect(8*T+16+i*6,11*T+4-Math.abs(fl)-i%3*2|0,4,6+Math.abs(fl)|0)}
+  if(trueReady()){v.fillStyle='#18211f';v.fillRect(2*T,12*T,32,T);v.fillStyle='#cfe8ff';v.fillRect(2*T+2,12*T+2,28,12);if(!still){v.globalAlpha=.4+.2*Math.sin(t*2);blob(v,3*T,12*T+6,14,'#e6f0f6');v.globalAlpha=1}}
+  for(const n of NPC){const b=still?0:Math.sin(t*2+n.x)*1;
+   if(n.id=='otter')v.drawImage(OTTER,n.x-OTTER.width/2,n.y-OTTER.height+b|0);
+   if(n.id=='nutter')v.drawImage(NUTB,n.x-NUTB.width/2,n.y-NUTB.height+b|0);
+   if(n.bird){v.fillStyle='#18211f';v.fillRect(n.x-4,n.y-5+b|0,9,6);v.fillStyle='#a0774a';v.fillRect(n.x-3,n.y-4+b|0,7,4);v.fillStyle='#f2d35b';v.fillRect(n.x+4,n.y-3+b|0,2,1);v.fillStyle='#5a3d24';v.fillRect(n.x-6,n.y-6+b|0,3,2)}
+   if(n.sleep)v.drawImage(ZZS[3],n.x-8,n.y-12);
+   if(hasTalk(n.id)&&!n.tin&&!n.door){const y=n.y-(n.radio?30:n.bird?14:28)+(still?0:Math.sin(t*5)*1.5);v.fillStyle='#18211f';v.fillRect(n.x-3,y-1|0,7,10);v.fillStyle='#ffd27a';v.fillRect(n.x-2,y|0,5,5);v.fillRect(n.x-2,y+6|0,5,2)}}},
+ over(ox,oy){banner(ox,oy,'THE DEN','Night '+META.night+', 23:59')},radarMark(){}};
+const trueReady=()=>META.scraps>=SCRAPS.length&&(META.beat.mer||0)>=1;
+/* ---- the den talk: each friend has an ordered list; the first that's ready and unheard plays, then idle chatter ---- */
+const R_=()=>META.runs,B_=k=>META.beat[k]||0;
+const TALK={
+ radio:[{c:()=>!META.runs,l:[[1,"Wake up, dear. You dozed off in the armchair again."],[0,"Nana? Where am I? This isn't the cabin."],[1,"The den, dear. Our little safehouse under the old mill road. Don't you remember?"],[0,"...No."],[1,"Tonight's the night shift. The Frostmill moves its walls at midnight. No two nights are the same, so nobody's ever mapped it."],[1,"Get in, get all the way down to the Great Whisk, and stop it. Your friends will send you gifts down the line."],[1,"And if they catch you too often, they'll walk you to the door and give you a biscuit. Then you come home. You always come home."],[0,"Always?"],[1,"The door's at the top, dear. Off you go."]]},
+  {c:()=>R_()>=1,l:[[0,"Nana. I was caught in the Frostmill. They gave me a biscuit. And then I woke up here. In the armchair."],[1,"You must have walked home, dear. You were very tired."],[0,"It's a two-hour walk through snow."],[1,"You were very, very tired."]]},
+  {c:()=>R_()>=2,l:[[4,"Thistle here, lad. Patched into your little den. Cosy."],[0,"How did you find this frequency?"],[4,"Same way I find all of them. Listening. Here's one for free: have you noticed it's always night?"],[0,"It's called the night shift."],[4,"Is it, now. Thistle out."]]},
+  {c:()=>META.best>=10,l:[[1,"The cellars, dear! They can hardly see a thing down there. Mind the candles."],[0,"Nana, have we had this conversation before?"],[1,"Every good mission has a rhythm, dear."]]},
+  {c:()=>B_('cat')>=1,l:[[1,"You beat the cat, dear. She'll be back tomorrow, I expect. Cats always come back."],[0,"So do I, apparently."]]},
+  {c:()=>R_()>=4,l:[[4,"Thistle again, lad. Tip for the night: the walls move, but the dogs don't change. Learn the dogs, not the rooms."],[0,"Who are you, Thistle?"],[4,"Somebody who's watched you do this a lot. Thistle out."]]},
+  {c:()=>META.best>=20,l:[[1,"The kitchens! Mind your scent, dear. The chefs have noses like... well. Like chefs."],[0,"Nana, when did the moon last move?"],[1,"What a funny question."]]},
+  {c:()=>B_('mer')>=1,l:[[1,"You stopped the Whisk, dear! The Council is saved!"],[0,"Then why did I hear the clock strike midnight again?"],[1,"...Rest, dear. There's another shift tonight."],[0,"There's always another shift tonight."]]},
+  {c:()=>META.scraps>=3,l:[[3,"B-Bramble, dear, please put the r-r-recipe down. It isn't yours."],[0,"It's got my name in it, Nana."],[3,"Every recipe has s-s-somebody's name in it."]]},
+  {c:()=>trueReady(),l:[[0,"Nana. I've read the whole recipe. Every step was written before I took it."],[3,"Then you know the n-next step, dear. The door at the top. The night shift."],[0,"I think I'll try the other door."]]}],
+ otter:[{c:()=>true,l:[[6,"Bramble! Oh good, you're awake. Don't ask me how I got here. I was in the offices a minute ago."],[0,"Nobody seems to know how they got here."],[6,"I've rigged up a little system! When you find a gift in a room, it's from one of us. You pick which one you want."],[6,"The doors show what's behind them before you go through. Choose well! Or choose shiny. Shiny's fine too."]]},
+  {c:()=>R_()>=2,l:[[6,"Your gifts don't come back with you, by the way. Every night you start fresh."],[0,"But the crumbs come back."],[6,"The crumbs come back! Put them in your Nana's biscuit tin. It's... a sort of upgrade bank."],[0,"An upgrade bank."],[6,"Don't think about it too hard. I didn't."]]},
+  {c:()=>META.best>=20,l:[[6,"I found something odd in the Frostmill's paperwork. Every room, every guard, every pepper sack, written down before the shift starts."],[0,"A floor plan?"],[6,"A recipe. It's called 'The Rehearsal'. And your name's in the ingredients."]]},
+  {c:()=>META.scraps>=1,l:[[6,"You found a page of it! 'Serves one fox.' Bramble, somebody's practising you."],[0,"Practising me for what?"],[6,"I don't know. But I don't like any recipe that calls me 'a pinch of otter'."]]},
+  {c:()=>B_('mer')>=1,l:[[6,"You did it! The Whisk stopped! And then everything went back to midnight, didn't it?"],[0,"You noticed."],[6,"I notice everything. I just don't usually say. Saying is scary."]]},
+  {c:()=>trueReady(),l:[[6,"Every page, Bramble. You've got every page of the rehearsal. You could walk out of it now. Out of the other door."],[0,"What other door?"],[6,"The one by the fire. It wasn't there yesterday. I think you made it by reading."]]}],
+ nutter:[{c:()=>true,l:[[5,"Sir! Nutter, sir! I've got your rolling pin. I always seem to have your rolling pin."],[0,"Keep it warm for me, Nutter."],[5,"From behind, sir! Never from the front! Unless I've sent you something for it."]]},
+  {c:()=>R_()>=1,l:[[5,"Sir, they caught you? Did you get the custard cream or the plain one?"],[0,"Plain."],[5,"Rotten luck, sir."]]},
+  {c:()=>B_('cat')>=1,l:[[5,"Sir! You beat the cat! My gran says a spy is judged by who he lets go."],[0,"Your gran sounds wise."],[5,"She makes terrible tea, though."]]},
+  {c:()=>R_()>=5,l:[[5,"Sir, can I ask you something? Do you ever feel like you've had today before?"],[0,"Every day, Nutter."],[5,"Me too, sir. I thought it was just being a squirrel."]]},
+  {c:()=>trueReady(),l:[[5,"Sir. My gran gave me a letter for you. I've carried it every night and I keep forgetting to give it to you."],[0,"Give it to me outside, Nutter. In the morning."]]}],
+ pip:[{c:()=>true,l:[[12,"Pip here! Mission log, night one. Bramble woke up. Bramble looked confused."],[0,"Thank you, Pip."],[12,"Logged!"]]},
+  {c:()=>R_()>=2,l:[[12,"Funny thing, Bramble. My log says 'Bramble caught. Bramble caught. Bramble caught.' Same page. Same ink. I don't remember writing any of it."],[0,"Maybe you're very consistent."],[12,"I am very consistent. But not that consistent."]]},
+  {c:()=>META.best>=10,l:[[12,"Every room you've been in has the same size walls. I measured. It's like somebody bakes them all in the same tin."],[0,"A tin of rooms."],[12,"A recipe of rooms!"]]},
+  {c:()=>META.scraps>=2,l:[[12,"I copied out your recipe pages. Step four: 'Let him think it's his idea.' Step five: 'Biscuit.'"],[0,"That explains the biscuits."]]},
+  {c:()=>META.wins>=2,l:[[12,"I've stopped counting nights, Bramble. I've started counting you."]]}],
+ dump:[{c:()=>R_()>=3,l:[[15,"Mmf... coconut... Oh! Mr Bramble. I was only resting my eyes."],[0,"How did you get here, Dumpling?"],[15,"I came in with the warm air, sir. I always come in with the warm air."]]},
+  {c:()=>B_('bear')>=1,l:[[15,"Zzz... the bear says you smell the same every night, sir... zzz..."],[0,"He's not wrong."]]}]};
+const BARK={radio:["Cocoa's on, dear.","The door's at the top, dear.","Mind the biscuits. They add up."],otter:["I'm building something. Don't look.","Have you tried the Kasumi cloak? It's mostly invisible.","Shiny doors are good doors."],nutter:["Pin's ready, sir!","From behind, sir!","Gran says hello. Probably."],pip:["Logged!","Night "+'X'+". Still logging.","Tweet. That's a joke. I'm a wren."],dump:["Zzz...","...coconut...","Mmf."]};
+const hasTalk=id=>(TALK[id]||[]).some((t,i)=>t.c()&&!(META.talk[id]||[]).includes(i));
+const denTouch=n=>{if(n.tin)return openTin();if(n.door){G.mode='end';card({ns:1,title:"Tonight's shift",text:'The Frostmill has moved its walls again. Take what you can, carry what you find, and come home.',rows:[['Slices of pie',3+up('slice')],['Crumbs in the tin',META.crumbs],['Night',META.night]],main:['Go down',()=>{clear();startRun()}],alt:['Not yet',()=>{clear();show(true);G.mode='play'}]});return}
+ if(n.out)return walkOut();
+ const list=TALK[n.id]||[],heard=META.talk[n.id]=META.talk[n.id]||[],i=list.findIndex((t,i)=>t.c()&&!heard.includes(i));
+ if(i<0){const b=BARK[n.id];if(b)G.zs.push({x:n.x,y:n.y-30,t:0,s:pickOf(b).replace('X',META.night),m:1});return}
+ heard.push(i);metaSave();if(n.cut){G.scene=1;G.cutF=[(n.x+P.x)/2,(n.y+P.y)/2];say(list[i].l,()=>{G.scene=0},true)}else say(list[i].l)};
+const den=(back)=>{RUN.on=false;RUN.hub=true;rmNeutral();clear();useLevel(DEN);Object.assign(G,{scene:0,bonks:0,nut:null,vel:null,orc:null,apl:[],flourGot:false,applesGot:0,apples:0,bagGot:false,denT:0,nsGot:false});reset();
+ for(const n of NPC)n.near=0;Object.assign(G,{fade:0,time:0,caught:0,seen:0,told:0,rings:[],zs:[],mode:'play',hint:0,quick:false,banner:back?0:4});show(true);nsHud();$('hint').textContent='';snap();
+ if(!META.seenDen){META.seenDen=1;metaSave();setTimeout(()=>denTouch(NPC.find(n=>n.radio)),600);return}
+ if(back&&META.last){const L=META.last,lines=L.win?[[1,"Welcome home, dear. You stopped the Whisk. I'm so proud. Now, about tonight's shift..."]]:L.boss?[[1,pickOf(["Caught by "+['the cat','the owl','the bear','Meringue'][L.area]+", dear? It happens to the best of us. Mostly to you.","So close to the boss, dear. Have a cocoa and try again."])]]:[[1,pickOf(["Back already, dear? "+['The snow','The cellars','The kitchens','The ovens'][L.area]+" again?","Did they give you a biscuit, dear? Good. Keep your strength up.","Welcome home, dear. The armchair missed you.","Another night, another biscuit. Off you go when you're ready, dear."])]];
+  META.last=null;metaSave();setTimeout(()=>{if(G.mode=='play'&&LV==DEN)say(lines)},700)}};
+/* ---- the biscuit tin: spend crumbs on upgrades that last ---- */
+const openTin=()=>{G.mode='inv';keys.clear();drop();const box=$('nstin'),list=box.querySelector('div');box.querySelector('h2').textContent='The biscuit tin';
+ const draw=()=>{box.querySelector('p').textContent=META.crumbs+' crumbs in the tin';list.replaceChildren(...UPG.map(u=>{const lv=up(u.id),max=u.cost.length,cost=u.cost[lv],b=document.createElement('button');
+  b.innerHTML=`<b>${u.name} <i>${lv}/${max}</i></b><span>${u.d}</span><small>${lv>=max?'Done':cost+' crumbs'}</small>`;b.disabled=lv>=max||META.crumbs<cost;b.onclick=()=>{META.crumbs-=cost;META.up[u.id]=lv+1;metaSave();sfx.pie();draw()};return b}))};
+ draw();box.hidden=false};
+$('nstinx').onclick=()=>{$('nstin').hidden=true;G.mode='play';sfx.basket()};
+/* tap the slices of pie to see tonight's gifts */
+$('nsrun').onclick=()=>{if(!RUN.on||G.mode!='play')return;G.mode='inv';keys.clear();drop();const box=$('nstin');box.querySelector('h2').textContent="Tonight's gifts";box.querySelector('p').textContent=RUN.crumbs+' crumbs carried · '+RUN.ghosts+' rooms unseen';
+ const own=BOONS.filter(b=>RUN.boons[b.id]);box.querySelector('div').replaceChildren(...(own.length?own:[null]).map(b=>{const e=document.createElement('button');e.disabled=false;if(!b){e.innerHTML='<span>No gifts yet. Find one in a room.</span>'}else{e.style.setProperty('--c',ALLY[b.ally].col);e.innerHTML=`<b>${b.name} <i>${RUN.boons[b.id]>1?'x'+RUN.boons[b.id]:''}</i></b><span>From ${ALLY[b.ally].name}</span>`}e.onclick=()=>{};return e}));box.hidden=false;sfx.blip?.()};
+/* ---- the true ending: walk out of the recipe ---- */
+const walkOut=()=>{G.scene=1;G.cutF=[10*T,10*T];say([[0,"Nana. I'm not going down tonight."],[3,"B-Bramble, dear, the shift starts at m-m-midnight..."],[0,"Then it can start without me."],[6,"Go on, Bramble! Go on!"],[5,"Sir! Your letter, sir!"],[0,"'Dear Bramble. They borrowed my voice and my name and never asked me. The kettle's always on. Hazel Hedge, retired.'"],[12,"Logging it! Last night: Bramble walked out."],[3,"Br-br-bramb—"]],
+ ()=>{META.trueEnd=(META.trueEnd||0)+1;metaSave();G.mode='end';card({ns:1,title:'Morning',text:'The snow outside was real. It crunched. For the first time in a very long while, it was morning. Night Shift is done, but the den will always have a fire going if you want to sneak again.',rows:[['Nights',META.night],['Times the Whisk stopped',META.beat.mer||0],['Scraps of the recipe',META.scraps+' of '+SCRAPS.length]],main:['Back to the den',()=>den(false)],alt:['Title',()=>toTitle()]})},true)};
+const nightShift=()=>{wake();if(!history.state?.inGame)try{history.pushState({inGame:1},'')}catch(e){}den(false)};
+$('nsplay').onclick=nightShift;
+
 /* ---------- draw ---------- */
 const v=V.getContext('2d');let S=2,vw=170,vh=300,cx=0,cy=0;
 const size=()=>{const w=innerWidth,h=innerHeight,d=devicePixelRatio||1;S=Math.max(2,Math.min(w/172,h/225,4));S=Math.max(1,Math.round(S*d))/d;vw=Math.ceil(w/S);vh=Math.ceil(h/S);V.width=vw;V.height=vh;V.style.width=vw*S+'px';V.style.height=vh*S+'px';poster();snap()};
-const want=()=>{const c=(p,view,lo,hi)=>hi-lo<view?(lo+hi-view)/2:Math.max(lo,Math.min(hi-view,p-view/2));if(G.cut&&G.cutF)return[c(G.cutF[0],vw,0,W*T+(vw<W*T?60:0)),Math.round(G.cutF[1]-vh/4)];const F=G.rocket||P;return[c(F.x,vw,0,W*T+(vw<W*T?60:0)),c(F.y-6+Math.min(60,vh*.14),vh,-50,HH*T+Math.round(vh*.3))]};
+const want=()=>{const c=(p,view,lo,hi)=>hi-lo<view?(lo+hi-view)/2:Math.max(lo,Math.min(hi-view,p-view/2));if(G.cut&&G.cutF)return[c(G.cutF[0],vw,0,W*T+(vw<W*T?60:0)),Math.round(G.cutF[1]-vh/4)];const F=G.rocket||P;return[c(F.x,vw,0,W*T+(vw<W*T?60:0)),c(F.y-6+Math.min(60,vh*.14)-(LV.ns&&F.y<10*T?(10*T-F.y)*1.1:0),vh,LV.ns||LV.id=='den'?-170:-50,HH*T+Math.round(vh*.3))]};/* Night Shift rooms can scroll their top edge clear of the radar */
 const snap=()=>{[cx,cy]=want()};
 const flakes=Array.from({length:70},()=>({x:rnd()*320,y:rnd()*170,s:8+rnd()*14}));
 function draw(dt){if(!$('brief').hidden){slide();return}const[wx,wy]=want(),k=1-Math.exp(-dt*7);cx+=(wx-cx)*k;cy+=(wy-cy)*k;const ox=Math.round(cx),oy=Math.round(cy);
@@ -2480,9 +2807,9 @@ function tick(dt){G.t+=dt;crackle(dt);wind();tailStep(dt);if(!$('acts').hidden)s
  if(G.mode=='play'){G.hint-=dt;$('hint').hidden=!(G.hint>0)||J.id!==null;update(dt);if(G.fade>0)G.fade=Math.max(0,G.fade-dt*2)}
  else if(G.mode=='sim')simStep(dt);
  else if(G.mode=='enter')enterStep(dt);
- else if(G.mode=='fade'){G.fade+=dt*1.3;if(G.fade>=1.2){const t=G.caught;reset();snap();G.mode='play';$('state').textContent='All quiet';$('state').className='';if(t==1)say(LV.caughtLine?LV.caughtLine():[[1,"They walked you to the door and gave you a biscuit, didn't they?"],[0,"...It was a good biscuit."],[1,"The pie's back on the table. Try again, dear. "+(G.bump?"Hide beside their path, not on it.":"Watch where they're looking.")]])}}}
+ else if(G.mode=='fade'){G.fade+=dt*1.3;if(G.fade>=1.2){if(RUN.on&&nsCaught()){G.fade=0;return}const t=G.caught;reset();snap();G.mode='play';$('state').textContent='All quiet';$('state').className='';if(RUN.on&&RUN.toast){G.zs.push({x:P.x,y:P.y-24,t:0,s:RUN.toast});RUN.toast=null}if(t==1&&!RUN.on)say(LV.caughtLine?LV.caughtLine():[[1,"They walked you to the door and gave you a biscuit, didn't they?"],[0,"...It was a good biscuit."],[1,"The pie's back on the table. Try again, dear. "+(G.bump?"Hide beside their path, not on it.":"Watch where they're looking.")]])}}}
 let last=0;const loop=n=>{const dt=Math.min(.05,(n-last)/1000||0);last=n;if(G.mode!='title'){tick(dt);draw(dt)}requestAnimationFrame(loop)};
 addEventListener('resize',size);reset();size();requestAnimationFrame(loop);
-window.pieGame={DOCK,dock,MILL,mill,OFFICE,office,CATLV,cat,MANLV,mantis,ORCH,orchard,GLASS,glass,CELLAR,cellar,OWLLV,owl,SPICE,spice,KITCH,kitchen,LARD,larder,BEARLV,bear,OVEN,oven,WORKS,works,CHAMBER,chamber,HOLD,WHISKLV,whiskStage,tkTap,bonkWhisk,KEYLV,keysStage,GANTLV,gant,BALLV,balStage,MERLV,merStage,bonkMer,endStage,ending,film,FILMLV,finishCellar,finishBear,sableHelps,cellarIntro,get LV(){return LV},useLevel,SAVE,STAGES,checkpoint,go,RUNS,PX,PY,M,TAIL,onRouteAny:()=>dogs.some(onRoute),G,P,J,keys,tick,path,tile,ctr,sight,get dogs(){return dogs}};
+window.pieGame={nsSeed,caught,RUN,META,RM,den,DEN,startRun,enterRoom,offerBoons,openTin,runBossDone,startBoss,nightShift,genRoom,AREAS,BOONS,NPC,denTouch,trueReady,walkOut,DOCK,dock,MILL,mill,OFFICE,office,CATLV,cat,MANLV,mantis,ORCH,orchard,GLASS,glass,CELLAR,cellar,OWLLV,owl,SPICE,spice,KITCH,kitchen,LARD,larder,BEARLV,bear,OVEN,oven,WORKS,works,CHAMBER,chamber,HOLD,WHISKLV,whiskStage,tkTap,bonkWhisk,KEYLV,keysStage,GANTLV,gant,BALLV,balStage,MERLV,merStage,bonkMer,endStage,ending,film,FILMLV,finishCellar,finishBear,sableHelps,cellarIntro,get LV(){return LV},useLevel,SAVE,STAGES,checkpoint,go,RUNS,PX,PY,M,TAIL,onRouteAny:()=>dogs.some(onRoute),G,P,J,keys,tick,path,tile,ctr,sight,get dogs(){return dogs}};
 }
 </script></body></html>
