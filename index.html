@@ -165,7 +165,7 @@ html.scroll,html.scroll body{touch-action:pan-y!important;overflow:auto}#pick *{
 </div></div>
 <div id="end" hidden><h2 id="etitle"></h2><dl id="score"></dl><p id="rank"></p><div class="btns"><button class="go" id="onward"></button><button id="again"></button></div><small id="saved" role="status"></small></div>
 <div id="title"><canvas id="poster"></canvas><div><h1>Operation Warm Pie</h1><p>One retired fox. One mountain bakery.<br>One very suspicious pie.</p></div>
-<div class="f"><div class="btns"><button class="go" id="play">Start sneaking</button><button id="stages" hidden>Stages</button><button id="nsplay">Night Shift</button></div><small id="best">Best with sound on</small><small id="ver">Version: 30 Dec, 20:39</small></div></div>
+<div class="f"><div class="btns"><button class="go" id="play">Start sneaking</button><button id="stages" hidden>Stages</button><button id="nsplay">Night Shift</button></div><small id="best">Best with sound on</small><small id="ver">Version: 2 Jan, 11:16</small></div></div>
 <div id="nsboon" hidden role="dialog" aria-label="Choose a gift"><h2></h2><p></p><div></div><button id="nsreroll" hidden>Re-roll</button></div><div id="nstin" hidden role="dialog" aria-label="The biscuit tin"><h2>The biscuit tin</h2><p></p><div></div><button id="nstinx">Close the tin</button></div>
 <div id="callpick" hidden role="dialog" aria-label="Call someone"><h2>Call</h2><div></div><button id="uncall">Never mind</button></div><div id="pick" hidden><h2>Stages</h2><div id="list"></div><button id="unpick">Back</button></div>
 
@@ -412,10 +412,10 @@ const SABLE=spr(SABLEM,{x:'#f3ead2',d:'#6a4a34',g:'#6f7a81'}),SABLEF=spr(SABLEM.
 let glitchT=0;const face=w=>{clearInterval(glitchT);const c=$('f1'),g=c.getContext('2d');g.imageSmoothingEnabled=false;$('call').classList.toggle('glitch',w==3);
  const plain=s=>{g.clearRect(0,0,14,14);g.drawImage(s,0,0)};if(w==2)return plain(BAKERP);if(w==4)return plain(THISTLE[(G.thistle||0)%2]);if(w==5)return plain(NUTP);if(w==6)return plain(OTTP);if(w==12)return plain(PIPP);if(w==14)return plain(UNKP);plain(HEDGE);if(w!=3)return;
  glitchT=setInterval(()=>{g.clearRect(0,0,14,14);for(let y=0;y<14;y++){const o=Math.random()<.35?(Math.random()*6-3|0):0;g.drawImage(HEDGE,0,y,14,1,o,y,14,1)}for(let i=0;i<6;i++){g.fillStyle=['#9fe8aa','#e2654a','#ffffff','#0c1c14'][i%4];g.fillRect(Math.random()*14|0,Math.random()*14|0,1+Math.random()*4|0,1)}},70)};
-const INTRO=[[1,"Bramble, do you read me? Nana Hedge, on a secure line. Well. Secure-ish. You should be at the cabin door."],[0,"I'm here, Nana. Seven years retired, and the first thing you send me is snow."],[1,"Your objective is a blueberry pie, cooling in the kitchen, top right. Four dogs on duty. One is already asleep on the job."],[1,"Creep along and they won't hear you. Run and they will. If one comes close, hold still under your laundry basket. It takes a second to tuck your tail in. Stay beside their path, though. If they bump into it, you're caught."],[1,"And your paws are wet. You'll leave prints the dogs can follow until you warm up by the fire. Tiptoe and your tail will sweep them away."],[1,"I'm watching the dogs on radar. The green shapes show what each one can see."],[0,"And if I need one to look the other way?"],[1,"Throw the squeaky bone, dear. Every dog has his price, and it's usually squeaky."]];
+const INTRO=[[1,"Bramble, come in. This is Nana, on one-four-two point three-oh. The secure channel. ...Secure-ish. Do you read me?"],[0,"Loud and clear. Seven years out, Nana, and the first thing you hand me is snow."],[1,"The objective is a blueberry pie. Kitchen, top right, cooling on the sill. Four dogs on watch. One's already asleep at his post."],[1,"Creep and they won't hear you. Run and they will. If one gets close, freeze under your laundry basket. Give your tail a second to tuck in, and stay off his route. If he walks into it, the game's up."],[1,"Your paws are wet, so you'll leave prints. The dogs read those like a menu. Warm up by the fire. Or tiptoe, and let your tail sweep them."],[1,"I've got them on radar. The green wedges are what each one can see. You've got the same screen, dear. Top right."],[0,"And if I need one looking the other way?"],[1,"Throw the squeaky bone. Every dog has his price. It's usually squeaky."]];
 
 const openPhoto=()=>{if(G.mode!='play'||$('look').hidden)return;G.mode='photo';keys.clear();drop();$('look').hidden=true;$('album').hidden=false;[523,659,784,988,784,1047].forEach((f,i)=>tone(f,.2,'triangle',.08,i*.1));$('shut').focus({preventScroll:true})};
-const shutPhoto=()=>{if(G.mode!='photo')return;$('album').hidden=true;G.mode='play';const first=!G.photo;G.photo=true;store('pie-photo-2','1');if(first)say([[0,"Nana, there's a photo in the study. It's Dumpling on a beach, with Meringue."],[1,"Meringue? Nobody has seen that snow fox since the lemon tart job."],[0,"It's strange. Same ears. Same nose. Even the same bandana. It's like seeing myself covered in snow."],[1,"...Plenty of foxes have ears, dear.",'',()=>setTimeout(()=>{face(3);setTimeout(()=>{if(!$('radio').hidden)face(1)},140)},400)],[0,"And what is Dumpling doing with her?"],[1,"Everyone needs a holiday, dear. Now hurry along, before that pie gets cold. Cold pie is how wars start."]])};
+const shutPhoto=()=>{if(G.mode!='photo')return;$('album').hidden=true;G.mode='play';const first=!G.photo;G.photo=true;store('pie-photo-2','1');if(first)say([[0,"Nana. There's a photo in the study. Dumpling, on a beach. With Meringue."],[1,"Meringue? Nobody's seen that snow fox since the lemon tart job."],[0,"Same ears. Same nose. Same bandana. It's like looking at myself in a snowdrift."],[1,"...Plenty of foxes have ears, dear.",'',()=>setTimeout(()=>{face(3);setTimeout(()=>{if(!$('radio').hidden)face(1)},140)},400)],[0,"So what's Dumpling doing on a beach with her?"],[1,"Everyone's allowed a holiday, dear. Get moving. That pie won't stay warm forever, and cold pie is how wars start."]])};
 $('look').onclick=openPhoto;$('shut').onclick=shutPhoto;
 /* ---------- input ---------- */
 const keys=new Set(),J={id:null,x:0,y:0,dx:0,dy:0};const V=$('view');
@@ -522,14 +522,14 @@ function update(dt){G.time+=dt;if(RUN.on)nsHud();
   if(d.mv){const b=d.step/11|0;if(b!=d.fs){d.fs=b;footstep(d)}}
  }
  G.alert=hunting?1:0;const dp=dogs.find(o=>o.dump),s=$('state'),txt=hunting?'Spotted!':LV.status?.()||(dp?.giggle>0&&dp.st=='sleep'?'Tail tickle!':dp?.st=='waver'?'He sees you...':G.hunt&&!trail&&!(P.basket&&P.tuck<1)?'Searching '+Math.ceil(CALM-G.calm):trail?'On your trail':uneasy?'Something stirred':P.basket?(P.tuck<1?'Tail is showing':'Just laundry'):sweeping?'Sweeping tracks':P.inBox?'Under a crate':P.ice&&Math.hypot(P.vx,P.vy)>12&&!P.mv?'Sliding!':P.swim?'Swimming':'All quiet');if(s.textContent!=txt){s.textContent=txt;s.className=hunting?'a':uneasy||G.hunt?'s':''}
- if(LV.id=='cabin'){if(!G.pie&&Math.hypot(P.x-256,P.y-92)<25){G.pie=true;sfx.pie();goal();if(!G.told){G.told=1;if(!hunting)say([[0,"Got it. It's still warm."],[1,"Lovely. Now bring it back out the front door, and mind the crumbs."]])}}
- if(!G.gap&&!hunting&&P.x>16*T&&P.y<18.5*T&&P.y>14*T){G.gap=1;say([[1,"Straight ahead, across the hall, there's a gap in the wall. Only a fox would fit."],[0,"Where does it come out?"],[1,"Right beside old Dumpling, who is asleep. Tiptoe past him, dear. Even creeping will wake him."]])}
+ if(LV.id=='cabin'){if(!G.pie&&Math.hypot(P.x-256,P.y-92)<25){G.pie=true;sfx.pie();goal();if(!G.told){G.told=1;if(!hunting)say([[0,"Got it. Still warm."],[1,"Good. Now out the front door. Mind the crumbs. Crumbs are evidence."]])}}
+ if(!G.gap&&!hunting&&P.x>16*T&&P.y<18.5*T&&P.y>14*T){G.gap=1;say([[1,"Straight across the hall there's a gap in the wall. Fox-sized. Nothing else would fit."],[0,"Where does it come out?"],[1,"Right next to Dumpling. He's asleep. Tiptoe. If you creep, he'll wake."]])}
  if(G.pie&&P.y>(SN+.6)*T)win()}
  music(dt,hunting);
 }
 const clock=s=>`${s/60|0}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 /* walking out with the pie ends the simulation: the cabin dissolves, then Nana, then the score */
-const DEBRIEF=[[1,"Simulation complete. Nicely sneaked, Bramble. You haven't lost a step."],[0,"The pie's gone. I'd nearly forgotten it wasn't real."],[1,"The snow, the dogs, the crumbs. All practice, dear."],[0,"My paws still feel wet."],[1,"They'll dry. But there is a real cabin, and it had a real pie, and somebody very important ate a slice of its cousin. Call me when you're ready. The next part isn't practice."]];
+const DEBRIEF=[[1,"Simulation complete. Nice work, Bramble. You haven't lost a step."],[0,"A simulation... The pie felt real."],[1,"The snow, the dogs, the crumbs. All of it. Practice."],[0,"My paws are still wet."],[1,"They'll dry. But there is a real cabin, and it had a real pie, and somebody important ate a slice of its cousin. Call me when you're ready. This next part isn't practice."]];
 function win(){const b=+store('pie-best-fox')||0,nb=!G.quick&&(!b||G.time<b);if(nb)store('pie-best-fox',G.time);
  G.won={best:nb||!b?G.time:b,first:!SAVE.done.includes('0-1')};checkpoint('0-1');G.mode='sim';G.sim=.001;drop();keys.clear();show(false);sfx.sim()}
 const simStep=dt=>{G.sim+=dt;if(G.pie&&G.sim>2.5){G.pie=false;sfx.gone()}if(G.sim>3.6){G.mode='end';G.won.first?say(DEBRIEF,scored):scored()}};
@@ -577,13 +577,13 @@ const soon=(name='Loading dock')=>card({title:name,text:"This stage is still bei
 const briefing=()=>{clear();show(false);reset();snap();G.slide='';$('brief').hidden=false;$('radio').classList.add('over');
  say([[1,"Are you sitting down, Bramble? This one isn't practice.",'file'],
   [1,"The cabin you trained in is a copy of a real one. One of our young agents went inside and brought back some of its pie.",'pie'],[0,"Blueberry?"],
-  [1,"Blueberry, with something extra. The lab found a strange glaze on the crust. Nobody there has seen it before."],
-  [1,"Now the bad news. Four members of the Woodland Council have collapsed this month. Always after a banquet. Always at dessert.",'council'],[0,"Food poisoning?"],[1,"That's what the Council's press office is calling it. The press office also calls the banquets 'working lunches'."],[0,"Who were they?"],[1,"Quiet types. Nobody you'd have heard of. Most of them sat on the catering committee."],[0,"The committee that chooses the bakery."],[1,"Let's not leap to conclusions, dear. Leaping is for frogs."],
-  [1,"The Council's baking all comes from one place. The Frostmill, high in the mountains. It has fed them for generations.",'mill'],[0,"Then let's ask the bakers."],
-  [1,"We can't. A rogue crew has taken over the Frostmill, and the head baker is trapped inside."],
-  [1,"Their leader is a snow fox called Meringue.",'fox'],[0,G.photo?"The fox from the photo. She really does have my face, Nana.":"She has my face, Nana. She even has my bandana."],[1,"...What an odd coincidence, dear. Keep your mind on the job."],
-  [1,"Go in through the loading dock, round the back by the frozen lake. Find the head baker, and find out what's in that glaze.",'dock'],[0,"And the dogs?"],[1,"Wide awake, this time. And mind the ice."],
-  [0,"I retired for a reason, Nana. Several reasons. Most of them had teeth."],[1,"Bramble... four voices are already missing from that table. I would rather it didn't lose yours."],[1,"And yet you picked up the radio on the first ring. Off you go, dear. The forest is counting on you. So is the Council's pudding menu."]],()=>{checkpoint('1-1');film()})};
+  [1,"Blueberry. With something extra. The lab found a glaze on the crust. They've never seen anything like it."],
+  [1,"Now the bad news. Four members of the Woodland Council have collapsed this month. Always after a banquet. Always at dessert.",'council'],[0,"Food poisoning?"],[1,"That's what the Council's press office is calling it. The press office also calls the banquets 'working lunches'."],[0,"Who ate it?"],[1,"Nobody you'd know. Quiet types. Most of them sat on the catering committee."],[0,"The catering committee. The ones who pick the bakery."],[1,"Don't leap, dear. Leaping is for frogs."],
+  [1,"The Council's baking all comes from one place. The Frostmill, high in the mountains. It has fed them for generations.",'mill'],[0,"Then I'll ask the bakers."],
+  [1,"You can't. A rogue crew has seized the Frostmill. The head baker's trapped inside."],
+  [1,"Their leader is a snow fox called Meringue.",'fox'],[0,G.photo?"The fox from the photo. She really does have my face, Nana.":"She has my face, Nana. She even has my bandana."],[1,"...Odd timing. Don't think about it. Think about the job."],
+  [1,"Go in through the loading dock, round the back by the frozen lake. Find the head baker, and find out what's in that glaze.",'dock'],[0,"The dogs?"],[1,"Wide awake this time. And there's ice."],
+  [0,"I retired for a reason, Nana. Several reasons. Most of them had teeth."],[1,"Bramble... four seats at the Council table are empty tonight. I don't want to see a fifth."],[1,"And still you picked up on the first ring. You never could stay out of it. The forest is counting on you, dear. So is the Council's pudding menu."]],()=>{checkpoint('1-1');film()})};
 const sg=$('slide').getContext('2d'),sr=(c,x,y,w,h)=>{sg.fillStyle=c;sg.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
 const peak=(x,y,h,c,sn)=>{for(let i=0;i<h;i++)sr(i<sn+(i%3)?'#dcebe0':c,x-i*.8,y+i,i*1.6+1,1)};
 const SLIDES={
@@ -643,15 +643,15 @@ const DOCK={id:'dock',knock:true,tools:true,M:DOCK_M,SN:35,H:35,HH:35,SOL:'#YXUF
  reset(){Object.assign(G,{clouds:[],flour:G.flourGot?3:0,beam:0,beamHold:0,inBeam:false,bx:6*T,by:16*T,lockCd:0,atDoor:false,door:0,knockCd:0,nag:0,puffs:[],gust:0,gustLeft:0,gustWait:2,chill:0,sneezeT:1.5,warned:0,cold:false,meds:0,medGot:[0,0]});flourLab()},
  status:()=>G.inBeam?'In the light!':null,
  coldLabel:()=>G.cold?'Got a cold':null,
- caughtLine:()=>[[1,"The crew walked you to the end of the pier and dropped you in the lake, didn't they?"],[0,"...They were very polite about it. One of them gave me a towel."],[1,"Hang on to it, dear. Try again, and watch where they're looking."]],
+ caughtLine:()=>[[1,"They walked you to the end of the pier and dropped you in the lake, didn't they?"],[0,"...They were very polite about it. One of them gave me a towel."],[1,"Keep the towel. Go again. Watch where they look, not where they walk."]],
  tick(dt){G.knockCd=Math.max(0,G.knockCd-dt);
   if(!(G.gustLeft>0)){G.gust=0;G.gustWait=(G.gustWait??2)-dt;if(G.gustWait<=0){G.gustLen=2+Math.random()*2.5;G.gustLeft=G.gustLen;G.gustPeak=.45+Math.random()*.55}}
   else{G.gustLeft-=dt;const p=1-G.gustLeft/G.gustLen;G.gust=G.gustPeak*Math.sin(Math.PI*p)**1.5;if(G.gustLeft<=0)G.gustWait=4+Math.random()*8}
   G.puffs=(G.puffs||[]).filter(q=>(q.t+=dt)<q.life);if(G.gust>.3&&Math.random()<G.gust*dt*14){const near=DOCK.tops.filter(([x,y])=>Math.abs(y-P.y)<200);const o=near[Math.random()*near.length|0];if(o)for(let i=0;i<9;i++)G.puffs.push({x:o[0]-7+Math.random()*14,y:o[1]+Math.random()*2,vx:16+Math.random()*30*G.gust,vy:-5-Math.random()*8,t:0,life:1+Math.random()*.9,s:Math.random()<.4?3:2})}
   /* staying wet out in the cold gives Bramble the sniffles, and a sneeze carries */
   /* drying off in time prevents a cold; once Bramble has one, only medicine stops the sneezing */
-  if(G.wet>0&&!P.swim&&!G.cosy&&!G.cold){G.chill+=dt;if(G.chill>13&&!G.warned&&!G.alert){G.warned=1;say([[1,"Bramble, you're still soaking wet. Dry off at a steam vent before you catch a cold."],[0,"I never catch c... c... I'm fine."]]);return}}else if(G.wet<=0)G.chill=0;
-  if(G.chill>19&&!G.cold){G.chill=0;{G.cold=true;if(G.meds>0)G.ieq='meds';G.sneezeT=2;if(!G.coldTold&&!G.alert){G.coldTold=1;say([[0,"Ah... ahh... ACHOO!"],[1,"That's a proper cold, dear. Drying off won't stop it now. You need medicine."],[1,"The crew keep a first-aid box on their sentry hut, and somebody's always leaving honey-lemon drops about the dock. Put it in your item slot and take it."]]);return}}}
+  if(G.wet>0&&!P.swim&&!G.cosy&&!G.cold){G.chill+=dt;if(G.chill>13&&!G.warned&&!G.alert){G.warned=1;say([[1,"Bramble, you're still soaked. Get to a steam vent before you catch your death. Well. A cold."],[0,"I don't catch c... c..."]]);return}}else if(G.wet<=0)G.chill=0;
+  if(G.chill>19&&!G.cold){G.chill=0;{G.cold=true;if(G.meds>0)G.ieq='meds';G.sneezeT=2;if(!G.coldTold&&!G.alert){G.coldTold=1;say([[0,"Ah... ahh... ACHOO!"],[1,"That's a cold. Drying off won't fix it now. You need medicine."],[1,"There's a first-aid box on the sentry hut. And somebody keeps leaving honey-lemon drops on the dock. Put it in your item slot, then tap the slot to take it."]]);return}}}
   if(G.cold&&(G.sneezeT-=dt)<=0){G.sneezeT=6+Math.random()*5;sfx.sneeze();G.zs.push({x:P.x,y:P.y-20,t:0,s:'ACHOO!'});hear(P.x,P.y,74)}
   MEDS.forEach((m,i)=>{if(!G.medGot[i]&&Math.hypot(P.x-m[0],P.y-m[1])<13){G.medGot[i]=1;sfx.pie();G.meds=(G.meds||0)+1;if(G.cold)G.ieq='meds';G.zs.push({x:P.x,y:P.y-20,t:0,s:i?'Honey drops!':'First-aid box!'})}});
   for(const d of dogs){if(d.st=='sniffing'&&!d.gag){d.gag=1;if(Math.random()<.7)G.zs.push({x:d.x,y:d.y-31,t:0,s:['Laundry? Out here?','Smells like wet fox.','Hmm. Laundry.'][(d.i+G.caught)%3]})}if(d.st!='sniffing')d.gag=0}
@@ -670,7 +670,7 @@ const DOCK={id:'dock',knock:true,tools:true,M:DOCK_M,SN:35,H:35,HH:35,SOL:'#YXUF
   if(!G.frog&&Math.hypot(P.x-FROGX,P.y-FROGY)<12){G.frog=true;store('pie-frog-1','1');sfx.croak();G.zs.push({x:FROGX,y:FROGY-8,t:0,s:'ribbit!'})}
   if(P.swim&&!G.wasSwim&&G.t>1)sfx.splash();G.wasSwim=P.swim;
   /* the speaker lock on the back door */
-  if(G.nag>0&&(G.nag-=dt)<=0&&!G.alert)say([[1,"That buzzer will bring the whole crew, dear. Move!"],[1,"And think back to the cabin. Somebody there talks in his sleep."]]);
+  if(G.nag>0&&(G.nag-=dt)<=0&&!G.alert)say([[1,"That buzzer's bringing the whole crew. Move, Bramble!"],[1,"Think back to the cabin, dear. Somebody there talks in his sleep."]]);
   G.lockCd=Math.max(0,G.lockCd-dt);const atD=!P.swim&&P.y<3*T+15&&Math.abs(P.x-DOOR.x)<17;
   if(atD&&!G.atDoor&&G.lockCd<=0&&!G.alert)openLock();else if(atD&&!G.atDoor&&G.alert)G.zs.push({x:DOOR.x,y:2*T+6,t:0,s:'Not now!',m:1});G.atDoor=atD},
  under(ox,oy){const y0=Math.max(0,oy/T|0),y1=Math.min(H,(oy+vh)/T+2|0),t=still?0:G.t;
@@ -707,7 +707,7 @@ const drawCard=()=>{const g=$('card').getContext('2d'),R=(c,x,y,w,h)=>{g.fillSty
  for(let i=0;i<40;i++)R('#ffffff',14+(i*37)%100,10+(i*53)%86,1,1);
  for(const[x,y]of[[96,82],[108,86]]){g.fillStyle='#3a2a20';blob(g,x,y+3,3,'#3a2a20');for(const[a,b]of[[-3,-2],[0,-4],[3,-2]])blob(g,x+a,y+b,1.3,'#3a2a20')}};
 const lore=()=>{const first=store('pie-lore-1')!='1';flourLab();G.zs.push({x:P.x,y:P.y-18,t:0,s:'Flour sack!'});if(!first)return;store('pie-lore-1','1');G.mode='lore';keys.clear();drop();drawCard();$('lore').querySelector('figcaption').innerHTML='<i>Lore item 1: a recipe card, tucked in the flour sack</i>Snowfall shortbread. Sift the flour twice, my loves, once for each of you. A good baker leaves no crumbs. Love, Mum.';$('lorego').onclick=lore1Done;$('lore').hidden=false;$('lorego').focus({preventScroll:true})};
-const lore1Done=()=>{$('lore').hidden=true;G.mode='play';say([[0,"Nana, there's a sack of flour in the old boathouse. Somebody tucked a recipe card inside."],[1,"Read it to me."],[0,"Snowfall shortbread. 'Sift the flour twice, my loves, once for each of you.' It's signed 'Mum'."],[1,"...Hang on to the flour, dear. Throw a handful and nobody sees much through the cloud."]])};
+const lore1Done=()=>{$('lore').hidden=true;G.mode='play';say([[0,"Nana. Sack of flour in the old boathouse. There's a recipe card tucked inside."],[1,"Read it to me."],[0,"Snowfall shortbread. 'Sift the flour twice, my loves. Once for each of you.' Signed... 'Mum'."],[1,"...Keep the flour, dear. Throw a handful and nobody sees much through the cloud."]])};
 /* the speaker lock */
 const openLock=()=>{G.mode='lock';keys.clear();drop();$('lockopts').replaceChildren(...['Coconut','Lemon tart','Blueberry','Meringue'].sort(()=>Math.random()-.5).map(o=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>answer(o);return b}));$('lock').hidden=false;sfx.ring();$('lockopts').firstChild.focus({preventScroll:true})};
 const answer=o=>{$('lock').hidden=true;G.mode='play';if(o=='Coconut'){sfx.unlock();G.mode='enter';G.door=.001;P.basket=false;$('acts').hidden=true;G.zs.push({x:DOOR.x+18,y:2*T+4,t:0,s:'Come in.',m:1});return}
@@ -719,14 +719,14 @@ const finishDock=()=>{const b=+store('pie-best-dock')||0,nb=!b||G.time<b,first=!
  const rows=[['Time',clock(G.time)],['Best time',clock(nb?G.time:b)],['Times spotted',G.seen],['Thrown in the lake',G.caught],['Lore items',G.flourGot||store('pie-lore-1')=='1'?'1 of 1':'0 of 1'],['Frogs',G.frog?'1 of 1':'0 of 1']];
  const done=()=>card({title:'Inside the Frostmill',rows,text:G.seen==0?'Your codename is Snowdrift. The crew never knew you were there.':G.caught==0?'Your codename is Night Heron. Seen, but never caught.':G.caught<3?'Your codename is Wet Whiskers. The lake knows you well.':'Your codename is Dock Mascot. The crew has named a towel after you.',
   main:['Next: The hostage',()=>go(nth('1-3'))],alt:['Sneak in again',()=>dock(false)]});
- say([[1,"You're in, Bramble. Warm kitchens, and a cold crew. Somewhere in there is a recipe somebody would very much like to stay secret."],[0,"It smells like cinnamon in here. And something else. Something sweet."],[1,"Find the head baker, dear. And don't eat anything."]],done)};
-const DOCK_INTRO=[[1,"Bramble, do you read me? You should be in the lake behind the Frostmill."],[0,"I'm in it, Nana. All of me. It's freezing."],
- [1,"Climb out at the pier, or swim west to the ice by the old boathouse. Nobody's used it in years."],
- [1,"You're soaking, so you'll leave prints on the boards and the concrete. There's a steam vent on the dock if you want to dry off."],
- [1,"The snow in the yard is worse. It keeps every step you take, and the crew will follow them. Tiptoe and your tail brushes them away."],
- [1,"The tower has a searchlight. Keep out of the beam, unless you're hiding under that basket."],[0,"And the crew?"],
- [1,"Meringue's crew. Professionals, dear, or as professional as dogs in matching scarves get. If you want one to come over, knock on a crate or a wall, then slip round the other side."],
- [1,"The back door has a speaker lock, and I don't have the password. Our intelligence on this crew is... let's say thinner than a crêpe. Keep your ears open."],[0,"Nana, why me? The Council has younger agents."],[1,"Because you're the best I ever had, Bramble. And because nobody will miss a retired fox."],[1,"...That came out wrong, dear."],[0,"It came out exactly right."],[0,"Nana, the glaze. Who makes something like that?"],[1,"Someone with a recipe and no conscience, dear. Focus on the door."],[1,"Oh, and Pip will keep your mission log, dear. Say hello, Pip."],[12,"Hi, Mister Bramble! Every time you reach a checkpoint I'll write it down. And I'll give you a saying. Gran says they're good for you.",'',()=>store('pie-pip','1')],[0,"Gran sounds wise."],[12,"She also says never trust a pie that's too shiny."],[0,"Copy that. Going in."]];
+ say([[1,"You're in. Warm kitchens and a cold crew. Somewhere in there is a recipe somebody wants buried."],[0,"Cinnamon. And something under it. Sweet. Too sweet."],[1,"Find the head baker. And Bramble? Don't eat anything."]],done)};
+const DOCK_INTRO=[[1,"Bramble, come in. Nana here, same frequency. You should be in the lake behind the Frostmill. Do you read me?"],[0,"I'm in it. All of me. It's freezing."],
+ [1,"Climb out at the pier. Or swim west to the ice by the old boathouse. Nobody's used it in years."],
+ [1,"You're dripping, so you'll leave prints on the boards and the concrete. There's a steam vent on the dock. Dry off there."],
+ [1,"The snow in the yard is worse. It keeps every step, and the crew will follow them. Tiptoe. Let your tail brush them out."],
+ [1,"There's a searchlight on the tower. Stay out of the beam. Unless you're under the basket. Then you're just a basket."],[0,"And the crew?"],
+ [1,"Meringue's crew. Professionals. As professional as dogs in matching scarves get. Knock on a crate or a wall to pull one over, then slip round the other side."],
+ [1,"The back door has a speaker lock, and I don't have the password. Our intel on this crew is thin, Bramble. Thinner than a crêpe. Keep your ears open."],[0,"Why me, Nana? The Council has younger agents."],[1,"Because you were the best I ever had. And because nobody will miss a retired fox."],[1,"...That came out wrong, dear."],[0,"It came out exactly right."],[0,"The glaze. Who makes something like that?"],[1,"Someone with a recipe and no conscience. The door, Bramble. Focus on the door."],[1,"One more thing. Pip will keep your mission log. Say hello, Pip."],[12,"Hi, Mister Bramble! Every time you reach a checkpoint I'll write it down. And I'll give you a saying. Gran says they're good for you.",'',()=>store('pie-pip','1')],[0,"Your gran sounds like a smart bird."],[12,"She also says never trust a pie that's too shiny."],[0,"Copy. I'm going in."]];
 const dock=(first=true)=>{clear();useLevel(DOCK);Object.assign(G,{flourGot:false,frog:store('pie-frog-1')=='1',wrong:0});reset();Object.assign(G,{time:0,caught:0,seen:0,told:0,rings:[],zs:[],mode:'play',hint:first?12:0,quick:false,banner:5.2});show(true);
  $('hint').textContent=matchMedia('(pointer:coarse)').matches?'Snow keeps your footprints. Hold a slot to switch items.':'Hold C to tiptoe over prints. E uses your weapon, Space your item; 1 and 2 switch.';snap();if(first)say(DOCK_INTRO)};
 /* the dock's map, drawn once: snow, concrete, ice, pier, water, crates, trucks, fence, tower */
@@ -798,13 +798,13 @@ const MILL={id:'mill',M:MILL_M,SN:34,H:34,HH:34,SOL:'#TXOSZDo',OPQ:'#XOSZD',bg:'
  goal:()=>G.cool?'Find the head baker':'Find the head baker, in the cold room',
  reset(){Object.assign(G,{meds:0,clouds:[],rocket:null,splats:[],cream:G.canGot?3:0,heat:0,hotMsg:0,flour:G.flourGot?2:0,icing:G.bagGot?3:0,lockCd:0,knockCd:0});if(!G.cool){MILL.SOL='#TXOSZDo';SOL=MILL.SOL;MILL.rmap=null}MILL.rmap=MILL.rmap||radarMap(MILL);RMAP=MILL.rmap;toolLab()},
  status:()=>G.rocket?'Steering the cream':G.heat>2.5?'Hot duct!':null,
- caughtLine:()=>[[1,"They marched you out the back door again, didn't they?"],[0,"And gave me a bun. I didn't eat it, Nana."],[1,"Good fox. Back in you go."]],
+ caughtLine:()=>[[1,"They marched you out the back door again, didn't they?"],[0,"And gave me a bun. I didn't eat it."],[1,"Good fox. Back in."]],
  tick(dt){G.knockCd=Math.max(0,G.knockCd-dt);G.hotMsg=Math.max(0,G.hotMsg-dt);
   const tc=at(...tile(P));
   /* the duct is scorching: a few seconds inside and Bramble yelps */
   if(tc=='h'){G.heat+=dt;if(G.heat>=5.2){G.heat=1.5;sfx.yelp();G.zs.push({x:P.x,y:P.y-20,t:0,s:'OW! HOT!'});hear(P.x,P.y,110)}}else G.heat=Math.max(0,G.heat-dt*2);
   if(!G.cool&&P.mv&&!G.rocket&&G.hotMsg<=0&&op(P.x,P.y)==false&&at(Math.floor((P.x+Math.cos(P.ang)*9)/T),Math.floor((P.y-2+Math.sin(P.ang)*9)/T))=='o'){G.hotMsg=2.5;G.zs.push({x:P.x,y:P.y-18,t:0,s:'Too hot!',m:1})}
-  if(!G.canGot&&Math.hypot(P.x-CANS[0],P.y-CANS[1])<15){G.canGot=true;G.cream=3;toolLab();sfx.pie();G.zs.push({x:P.x,y:P.y-18,t:0,s:'Whipped cream!'});if(!G.canTold){G.canTold=1;say([[0,"Nana, a shelf full of whipped cream cans."],[1,"Pressurised, dear. Point one, pull the cap and steer it where you like. Lovely for a guard's face."],[1,"And there's a control panel for the ovens up past the hot floor. A good hard splat should switch them off."]]);return}}
+  if(!G.canGot&&Math.hypot(P.x-CANS[0],P.y-CANS[1])<15){G.canGot=true;G.cream=3;toolLab();sfx.pie();G.zs.push({x:P.x,y:P.y-18,t:0,s:'Whipped cream!'});if(!G.canTold){G.canTold=1;say([[0,"Nana. A whole shelf of whipped cream cans."],[1,"Pressurised. Pop the cap and it flies. Stand still and steer it. Lovely in a guard's face."],[1,"The oven controls are up past the hot floor. One good splat on that panel ought to shut them down."]]);return}}
   if(!G.bagGot&&Math.hypot(P.x-BAGX,P.y-BAGY)<13){G.bagGot=true;G.icing=3;toolLab();sfx.pie();lore2();return}
   if(!G.frog2&&Math.hypot(P.x-FROG2X,P.y-FROG2Y)<12){G.frog2=true;store('pie-frog-2','1');sfx.croak();G.zs.push({x:FROG2X,y:FROG2Y-8,t:0,s:'ribbit!'})}
   /* the cream can: Bramble stands still and the stick steers it */
@@ -812,7 +812,7 @@ const MILL={id:'mill',M:MILL_M,SN:34,H:34,HH:34,SOL:'#TXOSZDo',OPQ:'#XOSZD',bg:'
    R.x+=Math.cos(R.a)*64*dt;R.y+=Math.sin(R.a)*64*dt;if(Math.random()<.7)G.splats.push({x:R.x-Math.cos(R.a)*5,y:R.y-Math.sin(R.a)*5,t:0,trail:1});
    let hit=null;for(const d of dogs)if(Math.hypot(d.x-R.x,d.y-6-R.y)<9){hit=d;break}
    if(hit){hit.dazed=4;hit.act=null;hit.mark=0;G.zs.push({x:hit.x,y:hit.y-18,t:0,s:'WHIPPED!'});if(hit.st=='chase'){hit.st='search';hit.first=true;hunt(hit)}splat()}
-   else if(!G.cool&&Math.hypot(R.x-PANEL[0],R.y-PANEL[1])<12){G.cool=true;MILL.SOL='#TXOSZD';SOL=MILL.SOL;MILL.rmap=radarMap(MILL);RMAP=MILL.rmap;sfx.down();G.zs.push({x:PANEL[0],y:PANEL[1]-6,t:0,s:'OVENS OFF'});splat();say([[1,"The floor's cooling. Nicely aimed, Bramble."]])}
+   else if(!G.cool&&Math.hypot(R.x-PANEL[0],R.y-PANEL[1])<12){G.cool=true;MILL.SOL='#TXOSZD';SOL=MILL.SOL;MILL.rmap=radarMap(MILL);RMAP=MILL.rmap;sfx.down();G.zs.push({x:PANEL[0],y:PANEL[1]-6,t:0,s:'OVENS OFF'});splat();say([[1,"The floor's cooling. Nice shot, Bramble."]])}
    else if(op(R.x,R.y)||R.x<2||R.x>W*T-2||R.y<2||R.y>H*T-2||R.t>7)splat()}
   for(const q of G.splats)q.t+=dt;G.splats=G.splats.filter(q=>q.trail?q.t<1.2:q.t<30);
   /* clouds of flour, as on the dock */
@@ -848,26 +848,26 @@ const drawCard2=()=>{const g=$('card').getContext('2d'),R=(c,x,y,w,h)=>{g.fillSt
  for(let i=0;i<14;i++){R('#e39a86',30+i*5,82+Math.sin(i*.9)*3|0,3,2)}for(let i=0;i<14;i++){R('#e39a86',30+i*5,90+((i*7)%5),3,2)}};
 const lore2=()=>{const first=store('pie-lore-2')!='1';G.zs.push({x:P.x,y:P.y-18,t:0,s:'Piping bag!'});if(!first)return;store('pie-lore-2','1');G.mode='lore';keys.clear();drop();drawCard2();
  $('lore').querySelector('figcaption').innerHTML='<i>Lore item 2: a recipe card, rolled up in a piping bag</i>Royal icing. Steady hands, my little ones. One of you pipes neat lines, the other pipes mischief. Love, Mum.';
- $('lore').hidden=false;$('lorego').onclick=()=>{$('lore').hidden=true;G.mode='play';say([[0,"Another of those recipe cards, Nana. Same handwriting. It was rolled up in a piping bag."],[1,"...Pipe a line of icing and the crew will follow it like a trail of crumbs. Send them the wrong way, dear."]])};$('lorego').focus({preventScroll:true})};
+ $('lore').hidden=false;$('lorego').onclick=()=>{$('lore').hidden=true;G.mode='play';say([[0,"Another recipe card. Same handwriting. Rolled up inside a piping bag."],[1,"...Pipe a line of icing and the crew will follow it like crumbs. Send them the wrong way, dear."]])};$('lorego').focus({preventScroll:true})};
 /* the scene in the cold room */
 const BAKERP=spr(["....kkkkkk....","...kwwwwwwk...","..kwwwwwwwwk..","..kwwwwwwwwk..","...kkkkkkkk...","..kgggwwgggk..",".kggkgwwgkggk.",".kgggwwwwgggk.","..kggwkkwggk..","...kkwwwwkk...","..kwwwwwwwwk..",".kgwwwwwwwwgk.",".kgwwwrrwwwgk.","..kwwwwwwwwk.."],{g:'#4a4a4a',w:'#f3ead2',r:'#b5483c'});
 const hostage=()=>{if(G.scene)return;G.scene=1;G.mode='scene';keys.clear();drop();P.x=9*T+8;P.y=5*T+8;P.dir='u';P.ang=-Math.PI/2;P.basket=false;G.cutF=[9*T+8,4*T+2];snap();
- say([[0,"Head baker? Easy now. Nana Hedge sent me."],[2,"A fox? ...Oh. Oh, thank goodness. For a moment I thought you were her."],[0,"I get that a lot lately."],
-  [2,"Listen to me. The glaze. Meringue didn't make it. It was here long before her crew ever came, shipped in sealed, with orders never to taste it."],[0,"Shipped in from where? Who sent it?"],
-  [2,"The same people who've signed my wages for thirty years. The Gu..."],[0,"Baker?",'',()=>{G.bakerDown=1;sfx.down()}],[0,"...Baker! Can you hear me?"],
-  [1,"Bramble? Talk to me. What's happening?"],[0,"He just fell over, Nana. No wound, nothing. He's breathing, but he won't wake up."],[1,"The glaze. There's nothing you can do for him now, dear. Get out of there. And Bramble... whatever he was about to say, don't repeat it on an open channel."],
+ say([[0,"Head baker? Easy. Nana Hedge sent me."],[2,"A fox...? Oh. Oh, thank goodness. For a second I thought you were her."],[0,"I get that a lot lately."],
+  [2,"Listen. The glaze. Meringue didn't make it. It was here long before her crew. It came in sealed tins, with orders never to taste it."],[0,"Sealed tins. From who?"],
+  [2,"The same people who've signed my wages for thirty years. The Gu..."],[0,"Baker?",'',()=>{G.bakerDown=1;sfx.down()}],[0,"...Baker? Baker!"],
+  [1,"Bramble? Bramble, report. What's happening?"],[0,"He just went down, Nana. No wound. Nothing. He's breathing, but he won't wake up."],[1,"The glaze. There's nothing you can do for him. Get out of there. And Bramble... whatever he was about to say, don't repeat it on an open channel."],
   [0,"Nana. This bandana you gave me. Why does it smell like that pie?"],[3,"The bandana is standard issue. Standard issue. Standard is-is-is..."],
-  [1,"...Sorry, dear. The signal's patchy this deep in the mill. Keep moving. The Council can't wait."],[0,"...Right."]],finishMill,true)};
+  [1,"...Sorry, dear. The signal's bad this deep in the mill. Keep moving. The Council can't wait."],[0,"...Copy."]],finishMill,true)};
 const finishMill=()=>{const b=+store('pie-best-mill')||0,nb=!b||G.time<b;if(nb)store('pie-best-mill',G.time);checkpoint('1-3');G.mode='end';
  card({title:'The head baker',rows:[['Time',clock(G.time)],['Best time',clock(nb?G.time:b)],['Times spotted',G.seen],['Marched outside',G.caught],['Lore items',G.bagGot||store('pie-lore-2')=='1'?'1 of 1':'0 of 1'],['Frogs',G.frog2?'1 of 1':'0 of 1']],
   text:G.seen==0?'Your codename is Proving Drawer. Quiet, warm and never noticed.':G.caught==0?'Your codename is Hot Cross. Seen, but never caught.':G.caught<3?'Your codename is Burnt Crust. A little singed, still standing.':'Your codename is Day-Old Bun. The crew knows you by name.',
   main:['Next: Allies',()=>go(nth('1-4'))],alt:['Sneak in again',()=>mill(false)]})};
 const THISTLE_1=[[4, "Bramble. Still answering the radio after seven years. You never could stay retired."], [0, "Sergeant Thistle? I haven't heard that voice since basic training. How did you get this channel?"], [4, "Old instructors keep old frequencies, lad. Like old socks. You never throw them out, you just stop admitting you wear them."], [0, "...Right. Nana didn't mention you."], [4, "Hedge doesn't mention a lot of things. Neither does the moon, and look how well that's turned out for the tides."], [4, "Listen. A bakery breathes. In with the ovens, out with the cooling racks. The dough rises when nobody's watching. Be the dough, Bramble."], [0, "Be the dough."], [4, "Rise in silence. Fill the space you're given. Never let them punch you down twice."], [4, "I'd come in myself, but somebody has to keep their knees. How are yours, by the way? I heard creaking on the line when you crouched."], [0, "That was the radio."], [4, "Course it was. Seven years. Grey round the muzzle, I'd wager. It happens to the best of us. Mostly to you."], [4, "Keep that bandana on, lad. It suits you. Brings out the eyes."], [4, "Thistle out."]];
-const MILL_INTRO=[[1,"Was somebody else on this channel just now, dear? I heard static."],[0,"An old friend. Nothing to worry about."],[1,"Hm. Probably just the mountains, dear. They're full of old frequencies. You're in the bakery hall, Bramble. Warm in there?"],[0,"Toasty. It smells like cinnamon and burnt sugar."],
- [1,"The head baker is locked in the cold room, at the top of the mill. Between you and him are the ovens, and they've left them on full."],
- [1,"The floor in front of them is red hot. You'll not cross it with those paws until somebody switches the ovens off."],[1,"The head baker has run these ovens for thirty years. If anyone knows what's in that glaze, he does. Get him talking, dear. Then get him out."],
- [1,"There's an icy store room on the west side that goes round, and a duct on the east that's hotter than the floor. Your choice, dear."],
- [1,"Spilled flour keeps your prints, same as snow. And there are supplies on the shelves by the door. Have a look."],[0,"Moving."]];
+const MILL_INTRO=[[1,"Was somebody else on this channel just now, dear? I heard static."],[0,"An old friend. Nothing to worry about."],[1,"Hm. The mountains are full of old frequencies. You're in the bakery hall. Warm?"],[0,"Toasty. Cinnamon and burnt sugar."],
+ [1,"The head baker's locked in the cold room at the top of the mill. Between you and him: the ovens. They've left them on full."],
+ [1,"The floor in front of them is red hot. You won't cross it on those paws until somebody switches the ovens off."],[1,"He's run those ovens for thirty years. If anyone knows what's in that glaze, it's him. Get him talking. Then get him out."],
+ [1,"There's an icy store room on the west that goes the long way round. And a duct on the east, hotter than the floor. Crawl it without stopping, or don't crawl it at all."],
+ [1,"Spilled flour keeps your prints, same as snow. Supplies on the shelf by the door. Take a look."],[0,"Moving."]];
 const mill=(first=true)=>{clear();Object.assign(G,{canGot:false,canTold:false,bagGot:false,cool:false,thistle2:0,bakerDown:0,scene:0,frog2:store('pie-frog-2')=='1',flourGot:store('pie-lore-1')=='1'});useLevel(MILL);reset();
  Object.assign(G,{time:0,caught:0,seen:0,told:0,rings:[],zs:[],mode:'play',hint:first?12:0,quick:false,banner:5.2});show(true);
  $('hint').textContent=matchMedia('(pointer:coarse)').matches?'Hold the weapon slot to pick the cream can, tap to fire, then drag to steer.':'X fires a cream can; steer with the arrows. 1 and 2 switch items.';snap();if(first){G.thistle=0;say(THISTLE_1,()=>say(MILL_INTRO))}};
@@ -926,7 +926,7 @@ const OFFICE={id:'office',M:OFF_M,SN:34,H:34,HH:34,SOL:'#CpAPTqOWD',OPQ:'#CpAPWD
  goal:()=>'Reach the workshop at the top',
  reset(){Object.assign(G,{clouds:[],flour:G.flourGot?2:0,lockCd:0,knockCd:0,cams:CAMS.map(c=>({...c,a:0,see:0,hold:0,hot:false})),camHot:false,camBeep:0,swing:0,pinCd:0,meds:0});toolLab()},
  status:()=>G.camHot?'On camera!':!G.hunt&&dogs.some(d=>d.st=='out')?'A guard is napping':null,
- caughtLine:()=>[[1,"They sat you in the break room with a mug of cocoa, didn't they?"],[0,"It had marshmallows in it. Little ones."],[1,"Back to the stairs, dear. And mind the cameras."]],
+ caughtLine:()=>[[1,"They sat you in the break room with a mug of cocoa, didn't they?"],[0,"It had marshmallows in it. The little ones."],[1,"Back to the stairs. And mind the cameras."]],
  tick(dt){G.knockCd=Math.max(0,G.knockCd-dt);G.pinCd=Math.max(0,G.pinCd-dt);G.swing=Math.max(0,G.swing-dt);
   const N=G.nut;if(N&&N.run){N.run+=dt;N.x+=70*dt;if(N.x>18*T+12)G.nut=null}
   /* things to find */
@@ -987,20 +987,20 @@ const loreCard=(n,cap,draw,done)=>{G.mode='lore';keys.clear();drop();const g=$('
  for(let y=7;y<101;y++){const e=127+Math.sin(y*1.1+n)*3;R('#f3e6c4',9+Math.sin(y*.5+n)*2,y,e-9,1)}for(let y=23;y<99;y+=9)R('#a9bfd8',11,y,112,1);
  const scrib=(x,y,w,s)=>{let t=s;for(let i=0;i<w;i+=2){t=(t*7+3)%11;R('#3a2a20',x+i,y-(t%4),2,1+(t%3==0))}};[[19,68,n],[30,84,n+2],[39,60,n+5],[48,78,n+1],[57,52,n+7]].forEach(([y,w,s])=>scrib(20,y,w,s));draw(g,R);
  $('lore').querySelector('figcaption').innerHTML=cap+(MERNOTE[n]?'<span class="back"><i>On the back, in different handwriting:</i>'+MERNOTE[n]+'</span>':'');$('lore').hidden=false;$('lorego').onclick=()=>{$('lore').hidden=true;G.mode='play';done()};$('lorego').focus({preventScroll:true})};
-const lore3=()=>{G.zs.push({x:P.x,y:P.y-18,t:0,s:'Egg timer!'});const tell=()=>say([[0,"Nana, an egg timer on the manager's desk. There was a recipe card wound round it."],[1,"...Keep it, dear. I'll put it on your radar. A number by each guard shows how many seconds until he turns his next corner."]]);
+const lore3=()=>{G.zs.push({x:P.x,y:P.y-18,t:0,s:'Egg timer!'});const tell=()=>say([[0,"Nana. An egg timer on the manager's desk. There's a recipe card wound round it."],[1,"...Keep it. I'll patch it into your radar. The number by each guard is how many seconds until he turns his next corner."]]);
  if(store('pie-lore-3')=='1'){tell();return}store('pie-lore-3','1');loreCard(3,'<i>Lore item 3: a recipe card, wound round an egg timer</i>Soft-boiled eggs. Four minutes for my snowdrop, six for my little ember. Never set the timer and walk away, my loves. Things go wrong when nobody is watching. Love, Mum.',
   (g,R)=>{g.drawImage(EGG,92,70,20,18);for(let i=0;i<12;i++){const a=i*Math.PI/6;R('#3a2a20',50+Math.cos(a)*12|0,82+Math.sin(a)*12|0,2,2)}R('#d4583f',50,74,1,8)},tell)};
 const lore4=done=>{if(store('pie-lore-4')=='1'){done();return}store('pie-lore-4','1');loreCard(4,'<i>Lore item 4: a recipe card, folded inside the cookie cutter</i>Gingerbread foxes. Press firmly and the shape stays true, however hot the oven. You were cut from the same dough, my darlings, whatever anyone tells you. Love, Mum.',
   (g,R)=>{for(const[x,c]of[[40,'#c98a4b'],[84,'#f3ead2']]){g.drawImage(CUTTER,x,66,20,18);R(c,x+4,72,12,6)}},done)};
 /* the start: Nutter, in a borrowed beanie */
-const NUT_TALK=[[0,"One of Meringue's crew, coming straight at me..."],[5,"Psst. Don't bonk me, grandad. Hang on, I haven't given you the bonking thing yet."],[0,"Who are you?"],
- [5,"Nutter. Nana's agent. Field operative, second class. First class in enthusiasm. This beanie itches like you wouldn't believe.",'',()=>{G.nut.hat=0;sfx.basket()}],[1,"Nutter's one of ours, Bramble. The one who brought back the cabin pie. You can trust Nutter with anything. I certainly do."],
- [0,"You're very young for a field agent."],[5,"And you're very old for one. Nana said you'd need this.",'',()=>{G.pinGot=true;G.weq='pin';sfx.pie()}],[0,"You're the one who brought back the cabin pie?"],[5,"Snuck in, grabbed a slice, snuck out. The dog never woke up. Well, he woke up a bit. Said 'coconut' and went back to sleep."],[5,"Nana says we're saving the Council. The Council says thank you by not knowing my name. Fair trade."],
- [5,"A rolling pin. Sneak up behind a guard and give him a bonk. He has a lovely nap, wakes up with a bump. No harm done."],
- [5,"Just don't let his friends find him napping. They wake him up and the whole crew comes looking."],
- [5,"Somebody's been hiding in the workshop at the top of the offices. Lights on all night, and the crew never goes in. Worth a look."],
- [5,"Three ways up: straight through the open office, round the archives on the west, or along the catwalk over the bakery. That one's got a camera."],
- [5,"Oh, and the manager's office, by the archives. There's an egg timer on his desk. He's asleep in there. Snores like a kettle."],[0,"Where will you be?"],[5,"Places. Squirrels get everywhere. That's the whole point of squirrels. Mind your knees on the stairs, grandad!"],[1,"...Off you go, dear."]];
+const NUT_TALK=[[0,"One of the crew. Coming straight for me..."],[5,"Psst! Don't bonk me, grandad. I haven't even given you the bonking thing yet."],[0,"Who are you?"],
+ [5,"Nutter. Nana's agent. Field operative, second class. First class in enthusiasm. This beanie itches like you wouldn't believe.",'',()=>{G.nut.hat=0;sfx.basket()}],[1,"Nutter's one of ours, Bramble. The one who brought back the cabin pie. You can trust Nutter with anything. I do."],
+ [0,"You're young for a field agent."],[5,"And you're very old for one. Nana said you'd need this.",'',()=>{G.pinGot=true;G.weq='pin';sfx.pie()}],[0,"You brought back the cabin pie?"],[5,"In, slice, out. The dog never woke up. Well. A bit. Said 'coconut' and went back to sleep."],[5,"Nana says we're saving the Council. The Council says thank you by never learning my name. Fair trade."],
+ [5,"A rolling pin. Get behind a guard and bonk him. He has a lovely nap and wakes up with a bump. Nobody gets hurt. Mostly."],
+ [5,"Just don't let his mates find him napping. They'll wake him, and then the whole crew comes looking for you."],
+ [5,"Somebody's holed up in the workshop at the top of the offices. Lights on all night. The crew won't go near it. Worth a look."],
+ [5,"Three ways up. Straight through the open office. Round the archives on the west. Or the catwalk over the bakery. That one's got cameras."],
+ [5,"Oh, and the manager's office, by the archives. There's an egg timer on his desk. He's asleep in there. Snores like a kettle."],[0,"Where will you be?"],[5,"Around. Squirrels get everywhere. That's the whole point of squirrels. Mind your knees on the stairs, grandad!"],[1,"...Off you go, dear."]];
 const office=(first=true)=>{clear();Object.assign(G,{canGot:false,bagGot:false,timerGot:false,frog3:store('pie-frog-3')=='1',flourGot:store('pie-lore-1')=='1',pinGot:!first,otterOut:0,scene:0,bonks:0,found:0,nut:first?{x:NUTHOME[0],y:NUTHOME[1],hat:1,run:0}:null});useLevel(OFFICE);reset();
  Object.assign(G,{time:0,caught:0,seen:0,told:0,rings:[],zs:[],mode:'play',hint:first?12:0,quick:false,banner:5.2});show(true);
  $('hint').textContent=matchMedia('(pointer:coarse)').matches?'Creep up behind a guard and tap the weapon slot to bonk him with the rolling pin.':'F swings the rolling pin. Creep up behind a guard first.';snap();
@@ -1008,16 +1008,16 @@ const office=(first=true)=>{clear();Object.assign(G,{canGot:false,bagGot:false,t
 /* the workshop */
 const allies=()=>{if(G.scene)return;G.scene=1;G.mode='scene';keys.clear();drop();P.x=9*T+8;P.y=5*T+10;P.dir='u';P.ang=-Math.PI/2;P.basket=false;snap();
  G.cutF=[9*T+8,4*T+4];
- say([[0,"Hello? Anybody in here?"],[6,"D-don't bonk me! I'm just the engineer! I fix the mixers! I've got a note from my mum!"],[0,"Nobody's bonking anybody. You can come out."],
+ say([[0,"Hello? Anybody in here?"],[6,"D-don't bonk me! I'm just the engineer! I fix the mixers! I've got a note from my mum!"],[0,"Nobody's bonking anybody. Come on out."],
   [6,"You're... a fox. An orange one. Okay. Okay, good.",'',()=>{G.otterOut=1;sfx.scurry()}],[6,"The white one came up here this morning. I hid in the flour bin for three hours. I still sneeze when I blink."],
-  [0,"I'm Bramble. And you are?"],[6,"Ottercon. Everyone calls me Ottercon. Well, nobody calls me anything. I'm up here on my own. But if they did."],
-  [0,"Nice workshop. What's that on the shelf?"],[6,"Mecha-Mochi! From my favourite cartoon. He's a rice cake who pilots a giant robot to protect his village. Episode forty made me cry for a week."],
-  [0,"I'm here about the glaze. And whatever Meringue is planning."],[6,"The glaze? I don't touch the glaze. I keep the machines running. Mixers, ovens, conveyor belts, and the... the..."],
-  [0,"The what?"],[6,"Nothing! Big machines don't walk. Ha. Who said walk? Nobody said walk."],[0,"Who do you work for, Ottercon?"],[6,"The Frostmill! Well, the Frostmill's owners. Well, their lawyers. I've never actually met anybody. My orders come in envelopes. Very nice envelopes. Wax seals."],[0,"Whose seal?"],[6,"A whisk crossed with a quill. Is that bad? That feels like it might be bad."],
-  [6,"Oh! Before I forget. Take this. A cookie cutter. I sharpened it myself. It goes through the thin walls in this place like they're shortbread."],[0,"There's a card folded inside it."]],
-  ()=>lore4(()=>{G.cutF=[9*T+8,4*T+4];say([[0,"A recipe card. 'Cut from the same dough.'"],[6,"Is that... from the old Frostmill recipe box? The white fox tore that box apart looking for something."],
-   [6,"Look for walls with cracked plaster. Fox-shaped hole, every time. I'll be on the radio. Codename Ottercon. ...That's just my name. I'll think of a better one."]],
-   ()=>say([[1,"Bramble? Who was that you were talking to?"],[0,"An engineer. Calls himself Ottercon. Scared stiff, but he's on our side."],[1,"...An engineer who knows the machines. How convenient. Well done, dear. Two friends in one night. Don't tell them too much. The crew's best are waiting further in."]],finishOffice),true)}),true)};
+  [0,"Name's Bramble. Yours?"],[6,"Ottercon. Everyone calls me Ottercon. Well. Nobody calls me anything. I'm up here on my own. But if they did."],
+  [0,"Nice workshop. What's that on the shelf?"],[6,"Mecha-Mochi! From my favourite cartoon. A rice cake who pilots a giant robot to protect his village. Episode forty. I cried for a week."],
+  [0,"I'm here about the glaze. And whatever Meringue's planning."],[6,"The glaze? I don't touch the glaze. I keep the machines running. Mixers, ovens, belts, and the... the..."],
+  [0,"The what?"],[6,"Nothing! Big machines don't walk. Ha. Who said walk? Nobody said walk."],[0,"Who do you work for, Ottercon?"],[6,"The Frostmill! Well. The Frostmill's owners. Well. Their lawyers. I've never met anybody. My orders come in envelopes. Very nice envelopes. Wax seals."],[0,"Wax seals. Whose?"],[6,"A whisk crossed with a quill. Is that bad? That feels like it might be bad."],
+  [6,"Oh! Before I forget. Take this. A cookie cutter. I sharpened it myself. Goes through the thin walls in this place like shortbread."],[0,"There's a card folded inside."]],
+  ()=>lore4(()=>{G.cutF=[9*T+8,4*T+4];say([[0,"Another recipe card. 'Cut from the same dough.'"],[6,"Is that from the old Frostmill recipe box? The white fox tore that box apart looking for something."],
+   [6,"Look for walls with cracked plaster. Fox-shaped hole, every time. It's in your weapon slot, bottom right. I'll be on the radio. Codename Ottercon. ...That's just my name. I'll think of a better one."]],
+   ()=>say([[1,"Bramble? Who were you talking to?"],[0,"An engineer. Calls himself Ottercon. Scared out of his fur, but he's on our side."],[1,"...An engineer who knows the machines. How convenient. Good work, dear. Two friends in one night. Don't tell them too much. Meringue's best are waiting further in."]],finishOffice),true)}),true)};
 const finishOffice=()=>{const b=+store('pie-best-office')||0,nb=!b||G.time<b;if(nb)store('pie-best-office',G.time);checkpoint('1-4');G.mode='end';
  const lore=(G.timerGot||store('pie-lore-3')=='1'?1:0)+1;
  card({title:'Allies',rows:[['Time',clock(G.time)],['Best time',clock(nb?G.time:b)],['Times spotted',G.seen],['Sent to the break room',G.caught],['Guards bonked',G.bonks||0],['Lore items',lore+' of 2'],['Frogs',G.frog3?'1 of 1':'0 of 1']],
@@ -1074,7 +1074,7 @@ const CATLV={id:'cat',M:CAT_M0.slice(),SN:26,H:26,HH:26,SOL:'#cSD',OPQ:'#cSDk',b
  reset(){/* getting caught doesn't undo the bonks, and she keeps everything she has learned about you */
   Object.assign(G,{clouds:[],flour:G.flourGot?2:0,icing:G.bagGot?3:0,knockCd:0,swing:0,pinCd:0,cutCd:0,hab:G.hab||{},hide:G.hide||{},bells:[],lastGap:null,vel:{x:CATP.x,y:CATP.y,ang:Math.PI/2,st:'prowl',t:2,path:[],see:0,bonks:G.velBonks||0,watch:null,stun:0,say:0}});toolLab()},
  status:()=>{const c=G.vel;return!c?null:c.st=='hunt'?'Velvet sees you!':c.st=='stun'?'Velvet is dazed':c.st=='heard'||c.st=='go'?'Velvet heard something':null},
- caughtLine:()=>[[1,"She caught you, dear. Cats always land on their feet."],[0,"She let me go. She said she wanted to watch me try again."],[1,"Then don't give her the same show twice."]],
+ caughtLine:()=>[[1,"She caught you, dear. Cats always land on their feet."],[0,"She let me go. Said she wanted to watch me try again."],[1,"Then don't give her the same show twice."]],
  tick(dt){G.knockCd=Math.max(0,G.knockCd-dt);G.pinCd=Math.max(0,G.pinCd-dt);G.swing=Math.max(0,G.swing-dt);G.cutCd=Math.max(0,G.cutCd-dt);
   if(!G.frog4&&Math.hypot(P.x-FROG4X,P.y-FROG4Y)<12){G.frog4=true;store('pie-frog-4','1');sfx.croak();G.zs.push({x:FROG4X,y:FROG4Y-8,t:0,s:'ribbit!'})}
   for(const c of G.clouds){c.t+=dt;if(c.t>=.35&&!c.on){c.on=1;sfx.poof()}if(c.on)c.r=Math.min(26,c.r+dt*90)}G.clouds=G.clouds.filter(c=>c.t<c.life);
@@ -1138,21 +1138,21 @@ const cutWall=quiet=>{if(G.mode!='play'||G.cutCd>0||!LV.cut)return;const[tx,ty]=
  if(!hit){if(quiet!==true)G.zs.push({x:P.x,y:P.y-18,t:0,s:'No cracked wall here'});return}
  G.cutCd=1;sfx.scrape();const[x,y]=hit,L=LV;L.M[y]=L.M[y].slice(0,x)+'.'+L.M[y].slice(x+1);M=L.M;L.build(L);world=L.world;shade=L.shade;L.rmap=radarMap(L);RMAP=L.rmap;G.zs.push({x:x*T+8,y:y*T,t:0,s:'scritch scratch'});G.rings.push({x:x*T+8,y:y*T+8,r:70,t:0})};
 /* the fight */
-const CAT_IN=[[14,"So you're the old fox the cat's been waiting for. You walk like someone I used to know."],[0,"Who is this? How did you get this channel?"],[14,"Everybody has this channel, fox. Good luck with the cat."],[0,"A granary. Rows of flour sacks and nine little rooms. Something's watching me."],[3,"Bram...ble. Bramble, dear. Careful. Something on the shelf."],
- [7,"Mrrrow. So you're the old fox. Meringue said you'd come up the back stairs. Somebody even told us which night. Isn't that interesting?"],[0,"And you are?"],[7,"Velvet. I watch things, Bramble. I watch where foxes go, and where they go again."],[7,"The Council eats off silver plates while the rest of the forest gets crumbs. Meringue's going to change the menu. I'm just here to make sure nobody spoils dinner."],
- [7,"Everyone has habits. The door you like. The pallet you trust. I'll learn yours."],[7,"Here's the game. Bonk me three times from behind with that silly pin. Get caught, and I'll let you go... and remember exactly how you did it."],[7,"Try not to be predictable."],
- [1,"She's Meringue's best, dear. Don't take the same doorway twice if you can help it. And that cutter of yours, the cracked plaster..."]];
+const CAT_IN=[[14,"So you're the old fox the cat's been waiting for. You walk like someone I used to know."],[0,"Who is this? How did you get on this frequency?"],[14,"Everybody's on this frequency, fox. Good luck with the cat."],[0,"A granary. Flour sacks. Nine little rooms. ...Something's watching me."],[3,"Bram...ble. Bramble, dear. Careful. Something on the shelf."],
+ [7,"Mrrrow. So you're the old fox. Meringue said you'd come up the back stairs. Somebody even told us which night. Isn't that interesting?"],[0,"Who are you?"],[7,"Velvet. I watch, Bramble. Where foxes go. And where they go again."],[7,"The Council eats off silver plates while the rest of the forest fights over crumbs. Meringue is going to change the menu. I'm here to make sure nobody spoils dinner."],
+ [7,"Everybody has habits. The door you like. The sack you trust. I'll learn yours. I learn everything. I forget nothing."],[7,"Here are the rules. Bonk me three times from behind with that silly pin. Get caught, and I'll let you go... and remember exactly how you did it. Even if you start over. Especially then."],[7,"They can take your home, fox. Your name. Your family. But nobody can take the doorways you've walked through. I keep all of them. Every door, every fox, every night."],[7,"Show me something new, fox. It's been a long time since anyone did."],
+ [1,"She's Meringue's best, dear. Don't use the same doorway twice if you can help it. And that cutter of yours. The cracked plaster..."]];
 const cat=(first=true)=>{clear();CATLV.M=CAT_M0.slice();CATLV.world=null;useLevel(CATLV);Object.assign(G,{hab:{},hide:{},velBonks:0,frog4:store('pie-frog-4')=='1',flourGot:store('pie-lore-1')=='1',bagGot:store('pie-lore-2')=='1',canGot:false,pinGot:true,weq:'pin',scene:0,bonks:0,velFate:null,nut:null});reset();
  Object.assign(G,{time:0,caught:0,seen:0,told:0,rings:[],zs:[],mode:'play',hint:first?12:0,quick:false,banner:5.2});show(true);
  $('hint').textContent=matchMedia('(pointer:coarse)').matches?'Hold the weapon slot to pick the cookie cutter, then tap it next to a cracked wall to cut a new doorway.':'C cuts a cracked wall with the cookie cutter. F swings the rolling pin.';snap();
  if(first){G.scene=1;G.cutF=[CATP.x,CATP.y+16];say(CAT_IN,()=>{G.scene=0;velPick(G.vel)},true)}else velPick(G.vel)};
 const catDown=()=>{G.scene=1;G.mode='scene';keys.clear();drop();const c=G.vel;G.cutF=[(c.x+P.x)/2,(c.y+P.y)/2];
- say([[7,"Three. Three times. You kept... changing."],[0,"Old foxes learn new tricks. Slowly."],[7,"I don't care much for causes, fox. Meringue pulled me out of a frozen well when I was a kitten. You don't forget the paws that pull you out."],[7,"Go on, then. Finish it. Meringue would."]],
+ say([[7,"Three. Three times. You kept... changing."],[0,"Old foxes learn new tricks. Slowly."],[7,"I don't care much for causes, fox. Meringue pulled me out of a frozen well when I was a kitten. Every night since, I've heard the water. You don't forget the paws that pull you out."],[7,"So go on. Finish it. Meringue would."]],
   ()=>card({title:'Velvet is down',text:'She can barely stand. What will Bramble do?',main:['Spare her',()=>catFate('spare')],alt:['Bonk her',()=>catFate('bonk')]}),true)};
 const catFate=f=>{G.velFate=f;if(!RUN.on)store('pie-boss-cat',f);clear();show(true);G.mode='play';G.scene=1;const c=G.vel;G.cutF=[(c.x+P.x)/2,(c.y+P.y)/2];
  const lines=f=='spare'?[[0,"No. Go home, Velvet. Have a saucer of milk."],[7,"...You're strange, Bramble. I'll remember this. I remember everything.",'',()=>{G.scene=2;sfx.meow()}],[1,"You let her go? ...Well. It's your mission, dear."]]
   :[[0,"Sorry, Velvet. Sweet dreams.",'',()=>{sfx.bonk();c.st='stun'}],[7,"Mrrr... zzz..."],[1,"Good. She won't be watching anyone for a while. Tie her up with a tea towel, dear."]];
- say(lines,()=>say([[1,"That's the end of the Frostmill's front line, Bramble. And don't mind what the cat said about anybody telling anybody anything. Cats say things. Rest a moment, dear."]],finishCat),true)};
+ say(lines,()=>say([[1,"That's the Frostmill's front line, Bramble. And don't mind what the cat said about anybody telling anybody anything. Cats say things. Catch your breath."]],finishCat),true)};
 const finishCat=()=>{if(RUN.on)return runBossDone();const b=+store('pie-best-cat')||0,nb=!b||G.time<b;if(nb)store('pie-best-cat',G.time);checkpoint('1-5');G.mode='end';
  card({title:'Level 1 complete',rows:[['Time',clock(G.time)],['Best time',clock(nb?G.time:b)],['Times spotted',G.seen],['Caught by Velvet',G.caught],['Doorways cut',(CAT_M0.join('').split('c').length-1)-(LV.M.join('').split('c').length-1)],['Velvet',G.velFate=='spare'?'Spared':'Bonked'],['Frogs',G.frog4?'1 of 1':'0 of 1']],
   text:G.seen==0?'Your codename is Tom Kitten. She never even saw your tail.':G.caught==0?'Your codename is Catnap. Seen, but never caught.':G.caught<3?'Your codename is Hairball. Messy, but you got there.':'Your codename is Scratching Post. She had a lovely time.',
@@ -1246,27 +1246,27 @@ const bonkOrc=()=>{const o=G.orc;if(!o||o.st=='stun')return;const dx=o.x-P.x,dy=
  if(!G.mud){orcBlink(o);orcSay(['Saw that coming!','Too slow. Peace!','Felt that, man.'][G.miss=(G.miss||0)+1,G.miss%3]);if(!G.mhint&&G.miss>=1){G.mhint=1;setTimeout(()=>{if(G.mode=='play'&&LV.id=='mantis')orcHint()},1600)}return}
  o.bonks++;G.orcBonks=o.bonks;G.bonks=(G.bonks||0)+1;sfx.bonk();G.zs.push({x:o.x,y:o.y-24,t:0,s:'BONK!'});G.pots=[];if(o.bonks>=3){o.st='stun';o.t=99;orcDown();return}o.st='stun';o.t=1.6;G.mread=G.lastSrc;G.mfresh=0};
 const orcHint=()=>{const kb=G.mread=='WASD'||G.mread=='the arrow keys',other=G.mread=='WASD'?'the arrow keys':G.mread=='the arrow keys'?'WASD':G.mread=='the right side'?'the left side':'the right side';
- say([[6,"Bramble! It's Ottercon! I'm watching on the security feed. She's dodging before you even swing!"],[0,"She keeps saying she can feel my vibes."],[6,"Not your mind. Your thumb! She's learned how you steer. You've been using "+G.mread+(kb?' of the keyboard.':' of the screen.')],
-  [6,"Switch! Steer with "+other+(kb?'.':' of the screen instead.')+" She won't be able to read it. Not for a little while, anyway."],[0,"Change hands. Got it."]])};
+ say([[6,"Bramble! Ottercon! I'm on the security feed. She's dodging before you even swing!"],[0,"She says she can feel my vibes."],[6,"Not your mind. Your thumb! She's learned how you steer. You've been using "+G.mread+(kb?' of the keyboard.':' of the screen.')],
+  [6,"Switch! Steer with "+other+(kb?'.':' of the screen instead.')+" She won't be able to read it. Not for a little while, anyway."],[0,"Switch hands. Got it."]])};
 const MAN_IN=()=>{const frogs=[1,2,3,4,6,7].filter(n=>store('pie-frog-'+n)=='1').length,cat=store('pie-boss-cat'),cn=+store('pie-caught-all')||0,muted=typeof mute!='undefined'&&mute;
- const late=(()=>{const h=new Date().getHours();return h>=23||h<5})();return[...(late?[[8,"Whoa. It's way past midnight where you are, man. Your vibes are sleepy. Mine too."]]:[]),[0,"A glasshouse. Warm, and very quiet. Smells like... incense?"],[8,"Heeey, Bramble. Welcome, man. I've been feeling your vibes since the loading dock."],[0,"Who's there?"],
+ const late=(()=>{const h=new Date().getHours();return h>=23||h<5})();return[...(late?[[8,"Whoa. It's way past midnight where you are, man. Your vibes are sleepy. Mine too."]]:[]),[0,"A glasshouse. Warm. Very quiet. Smells like... incense?"],[8,"Heeey, Bramble. Welcome, man. I've been feeling your vibes since the loading dock."],[0,"Who's there?"],
   [8,"Psyched Mantis. Peace and love, little fox. And I already know everything about you. Wanna see?"],
   [8,frogs?`You dig frogs, huh? I can see ${frogs} of them, just hopping around in your memory. Groovy.`:"No frogs? Man, you've gotta slow down and look at the little things."],
   [8,cat=='spare'?"You spared the cat. Beautiful. Velvet's aura is way calmer now, man.":cat=='bonk'?"Ooh. You bonked poor Velvet while she was down. Heavy karma, fox. Heavy.":"You haven't even met the cat yet. Far out."],
   [8,cn>0?`And they've walked you to the door ${cn} time${cn==1?'':'s'}. I could smell the biscuits from here, man.`:"Never once been caught? Whoa. Let's change that, yeah?"],
-  ...(muted?[[8,"And you turned the sound off. Afraid of my good vibrations?"]]:[]),
-  [8,"And you know what else I feel, man? Strings. Somebody's pulling yours. And they're not even groovy strings."],[0,"Nobody pulls my strings."],[8,"That's what puppets always say. No offence. Puppets are beautiful."],[8,"So here's the thing. You can't bonk someone who feels your moves before you make them. Just go with the flow, man."]]};
+  ...(muted?[[8,"And you turned the sound off. Scared of my good vibrations?"]]:[]),
+  [8,"And you know what else I feel? Strings, man. Somebody's pulling yours. And they're not even groovy strings."],[0,"Nobody pulls my strings."],[8,"That's what puppets always say. No offence. Puppets are beautiful."],[8,"Dig this, man. You can't bonk someone who feels your moves before you make them. Your thumb is an open book. Just go with the flow."]]};
 const mantis=(first=true)=>{clear();useLevel(MANLV);Object.assign(G,{orcBonks:0,mread:null,mlearn:0,mfresh:0,lastSrc:null,mud:false,miss:0,mhint:0,frog5:store('pie-frog-5')=='1',flourGot:store('pie-lore-1')=='1',bagGot:store('pie-lore-2')=='1',canGot:false,pinGot:true,weq:'pin',scene:0,bonks:0,orcFate:null,nut:null,vel:null});reset();
  Object.assign(G,{time:0,caught:0,seen:0,told:0,rings:[],zs:[],mode:'play',hint:first?10:0,quick:false,banner:5.2});show(true);
  $('hint').textContent=matchMedia('(pointer:coarse)').matches?'The mantis dodges what she can feel coming. Creep close and tap the weapon slot to bonk her.':'F swings the rolling pin. The mantis dodges what she can feel coming.';snap();
  if(first){G.scene=1;G.cutF=[10*T,6*T];say(MAN_IN(),()=>{G.scene=0},true)}};
 const orcDown=()=>{G.scene=1;G.mode='scene';keys.clear();drop();const o=G.orc;G.cutF=[(o.x+P.x)/2,(o.y+P.y)/2];
- say([[8,"Whoa... bad trip. I felt everything... how did I not feel that?"],[0,"I didn't know I was going to do it either."],[8,"I joined for the vibes, man. Peace, pie, everybody fed. But your... the boss's aura has been getting kind of sharp lately. Pointy, man."],[8,"Heavy. Go on then, fox. Do what Meringue would do."]],
+ say([[8,"Whoa... bad trip. I felt everything... how did I not feel that?"],[0,"I didn't know I was going to do it either."],[8,"I joined for the vibes, man. Peace, pie, everybody fed. But the boss's aura has been getting sharp lately. Pointy. Like a knife that thinks it's a spoon."],[8,"Heavy. Go on, then, fox. Do what Meringue would do."]],
   ()=>card({title:'Psyched Mantis is down',text:'Her eyes have stopped glowing. What will Bramble do?',main:['Spare her',()=>orcFate('spare')],alt:['Bonk her',()=>orcFate('bonk')]}),true)};
 const orcFate=f=>{G.orcFate=f;store('pie-boss-mantis',f);clear();show(true);G.mode='play';G.scene=1;const o=G.orc;G.cutF=[(o.x+P.x)/2,(o.y+P.y)/2];
- const lines=f=='spare'?[[0,"No. Go and water your plants, Mantis. Peace."],[8,"Peace, man. Didn't see that coming either. ...Stay groovy, Bramble. I'll be feeling your vibes.",'',()=>{G.scene=2;sfx.blink()}],[1,"...Another one free to talk, dear. You do collect them."]]
-  :[[0,"Sorry. Sweet dreams.",'',()=>{sfx.bonk();o.st='stun'}],[8,"Far... out... zzz..."],[1,"Good. All that talk of reading minds was giving me a headache, dear. Nobody reads minds. Minds are classified."]];
- say(lines,()=>say([[1,"The cellars are right below the glasshouse, dear. Whatever the crew is hiding, it's down there."]],finishMantis),true)};
+ const lines=f=='spare'?[[0,"No. Go water your plants, Mantis. Peace."],[8,"Peace, man. Didn't see that coming either. ...Stay groovy, Bramble. I'll be feeling your vibes.",'',()=>{G.scene=2;sfx.blink()}],[1,"...Another one free to talk, dear. You do collect them."]]
+  :[[0,"Sorry. Sweet dreams.",'',()=>{sfx.bonk();o.st='stun'}],[8,"Far... out... zzz..."],[1,"Good. All that talk of reading minds was giving me a headache. Nobody reads minds, dear. Minds are classified."]];
+ say(lines,()=>say([[1,"The cellars are right under the glasshouse. Whatever the crew is hiding, it's down there."]],finishMantis),true)};
 const finishMantis=()=>{const b=+store('pie-best-mantis')||0,nb=!b||G.time<b;if(nb)store('pie-best-mantis',G.time);checkpoint('2-5');G.mode='end';
  card({title:'Psyched Mantis beaten',rows:[['Time',clock(G.time)],['Best time',clock(nb?G.time:b)],['Times spotted',G.seen],['Caught',G.caught],['Swings she saw coming',G.miss||0],['Psyched Mantis',G.orcFate=='spare'?'Spared':'Bonked'],['Frogs',G.frog5?'1 of 1':'0 of 1']],
   text:G.miss<=1?'Your codename is Bad Vibes. She never felt you coming.':G.caught==0?'Your codename is Mellow Yellow. Read, but never caught.':'Your codename is Open Book. She read you cover to cover, man.',
@@ -1320,7 +1320,7 @@ const ORCH={id:'orchard',M:L2.orch,SN:31,H:31,HH:31,SOL:'#EYHRDA',OPQ:'#EYRD',bg
  routes:[[[2,2],[17,2]],[[3,5],[3,25]],[[7,10],[12,10]],[[12,19],[7,19]],[[18,5],[18,25]],[[13,14],[18,14]],[[8,15],[11,15]],[[7,24],[12,24]]],speeds:[15,17,17,17,16,14,16,15],homes:[],sets:[4,5,6,7,5,6,4,7],start:[10*T,28*T+8],warm:[],dump:-1,
  build:L=>buildL2(L,'orchard'),goal:()=>'Reach the garden gate at the top',
  reset(){Object.assign(G,{clouds:[],flour:G.flourGot?2:0,icing:G.bagGot?3:0,knockCd:0,swing:0,pinCd:0,apl:[],apples:G.applesGot?Math.max(G.apples,1):0});toolLab()},
- caughtLine:()=>[[1,"They walked you back to the meadow, dear. Snow tells tales. Mind your footprints."],[0,"I'll tiptoe. It sweeps them away with my tail."]],
+ caughtLine:()=>[[1,"They walked you back to the meadow, dear. Snow tells tales. Mind your prints."],[0,"I'll tiptoe. My tail sweeps them."]],
  tick(dt){l2Tick(dt);pickApples(...ACRATE);
   if(!G.frog6&&Math.hypot(P.x-FROG6[0],P.y-FROG6[1])<12){G.frog6=true;store('pie-frog-6','1');sfx.croak();G.zs.push({x:FROG6[0],y:FROG6[1]-8,t:0,s:'ribbit!'})}
   /* the hives buzz if you stomp past them; tiptoe and the bees sleep on */
@@ -1331,8 +1331,8 @@ const ORCH={id:'orchard',M:L2.orch,SN:31,H:31,HH:31,SOL:'#EYHRDA',OPQ:'#EYRD',bg
   if(!G.frog6)v.drawImage(FROG,FROG6[0]-5,FROG6[1]-9-(!still&&Math.sin(G.t*2.3)>.92?2:0))},
  over(ox,oy){l2Over(ox,oy,'THE ORCHARD','Frostmill gardens, 01:12')},
  radarMark(ra,p,q){if((G.t*3|0)%2){ra.fillStyle='#a9b4ff';ra.fillRect(p(9*T)|0,q(0)|0,12,6)}}};
-const ORCH_IN=[[4,"Thistle here, lad. Snow is a snitch. Every paw print's a signed confession. Walk the stones or sweep with that tail.",'',()=>{G.thistle=(G.thistle||0)+1}],[0,"You sound like you've done this before."],[4,"Once or twice. In white fur you'd hardly be seen out there. Not that I'd know. Thistle out."],[0,"Nana, what did you do before the Council?"],[1,"Oh, this and that, dear. Mostly that."],[1,"Bramble? Well done with the cat, dear. You're out in the Frostmill's gardens. The Council's fruit comes from here. Every apple has signed a confidentiality agreement."],[6,"Hi! Ottercon here! The glaze crates go out through the glasshouses at night. Through the orchard, then the glasshouses, then... somewhere under them."],[0,"Who's moving them?"],[6,"The crew. At night. Very carefully, with oven gloves on. Whatever's in that glaze, even Meringue's dogs won't lick the spoon."],
- [6,"Careful in the snow. The crew dogs follow footprints. Tiptoe and your tail sweeps them away."],[0,"Snow. Wonderful."],[6,"And don't stomp near the beehives. Sleepy bees are grumpy bees."],[1,"...Was that an owl? Keep your head down, dear. Owls are terrible gossips."]];
+const ORCH_IN=[[4,"Thistle here, lad. Snow is a snitch. Every paw print's a signed confession. Walk the stones or sweep with that tail.",'',()=>{G.thistle=(G.thistle||0)+1}],[0,"You sound like you've done this before."],[4,"Once or twice. Out there, white fur's the best cover there is. Not that I'd know. Thistle out."],[0,"Nana. What did you do before the Council?"],[1,"Oh, this and that, dear. Mostly that."],[1,"Bramble? Good work with the cat. You're in the Frostmill's gardens now. The Council's fruit comes from here. Every apple has signed a confidentiality agreement."],[1,"Objective: the glasshouses, north of you. Cross the orchard and leave no trail. Over."],[6,"Hi! Ottercon here! The glaze crates go out through the glasshouses at night. Orchard, glasshouses, then... somewhere under them."],[0,"Who's moving them?"],[6,"The crew. At night. Very carefully, in oven gloves. Whatever's in that glaze, not even Meringue's dogs will lick the spoon."],
+ [6,"Watch the snow. The crew dogs follow footprints. Tiptoe and your tail sweeps them away."],[0,"Snow. Perfect."],[6,"And don't stomp near the beehives. Sleepy bees are grumpy bees."],[1,"...Was that an owl? Keep your head down, dear. Owls are terrible gossips."]];
 const orchard=(first=true)=>l2Start(ORCH,first,'frog6',ORCH_IN,matchMedia('(pointer:coarse)').matches?'Snow keeps your footprints. Tiptoe (small drags) to sweep them away with your tail.':'Snow keeps your footprints. Tiptoe (hold C or a light touch) to sweep them away.');
 const finishOrchard=()=>l2Card('2-1','The orchard','pie-best-orchard',[['Apples thrown',G.applesGot?3-G.apples:0],['Frogs',G.frog6?'1 of 1':'0 of 1']],
  G.seen==0?'Your codename is Snow Angel. Not a print out of place.':G.caught==0?'Your codename is Windfall. Spotted, but never caught.':'Your codename is Bruised Apple. Still sweet inside.',['Next: The glasshouses',()=>go(nth('2-2'))],['Sneak in again',()=>orchard(false)]);
@@ -1345,7 +1345,7 @@ const GLASS={id:'glass',M:L2.glass,SN:31,H:31,HH:31,SOL:'#EqBkODA'.replace('k','
  routes:[[[4,2],[15,2]],[[6,3],[6,26]],[[13,3],[13,26]],[[16,5],[16,20]],[[4,8],[2,23]]],speeds:[12,17,17,15,12],homes:[],sets:[4,5,6,7,5],start:[10*T,28*T+8],warm:[[16*T,21*T+4]],dump:-1,
  build:L=>buildL2(L,'glass'),goal:()=>'Reach the great glasshouse at the top',
  reset(){Object.assign(G,{graceT:4,clouds:[],flour:G.flourGot?2:0,icing:G.bagGot?3:0,knockCd:0,swing:0,pinCd:0,apl:[],mistOn:[-1,-1,-1],apples:G.applesGot?Math.max(G.apples,1):0});toolLab()},
- caughtLine:()=>[[1,"Glass walls, dear. They can see straight through. So can you, mind."],[0,"I'll wait for the mist."]],
+ caughtLine:()=>[[1,"Glass walls, dear. They can see straight through. So can you."],[0,"I'll wait for the mist."]],
  tick(dt){l2Tick(dt);pickApples(...GCRATE);
   if(!G.frog7&&Math.hypot(P.x-FROG7[0],P.y-FROG7[1])<12){G.frog7=true;store('pie-frog-7','1');sfx.croak();G.zs.push({x:FROG7[0],y:FROG7[1]-8,t:0,s:'ribbit!'})}
   const ph=G.time%15;MISTS.forEach((hs,i)=>{const on=ph>=i*5&&ph<i*5+4.2;if(on&&G.mistOn[i]<0){G.mistOn[i]=1;for(const[x,y]of hs)G.clouds.push({mist:1,on:1,x:x*T+8,y:y*T+8,r:6,t:0,life:4.2});sfx.drip()}if(!on)G.mistOn[i]=-1});
@@ -1357,7 +1357,7 @@ const GLASS={id:'glass',M:L2.glass,SN:31,H:31,HH:31,SOL:'#EqBkODA'.replace('k','
  over(ox,oy){l2Over(ox,oy,'THE GLASSHOUSES','Frostmill gardens, 01:47')},
  status:()=>G.wet>0?'Wet paws: leaving prints':null,
  radarMark(ra,p,q){if((G.t*3|0)%2){ra.fillStyle='#a9b4ff';ra.fillRect(p(9*T)|0,q(0)|0,12,6)}}};
-const GLASS_IN=[[6,"The glasshouses! Glass walls, so you can see the guards. Which means they can see you."],[6,"The sprinklers mist each glasshouse in turn. Hide in the mist... but it'll soak your paws, and wet paws leave prints."],[0,"Is there anywhere warm?"],[6,"The boiler in the east glasshouse. Stand by it to dry off. I helped fit it. It's the only thing in this mill that does exactly what it says on the label."]];
+const GLASS_IN=[[6,"The glasshouses! Glass walls, so you can see the guards. So they can see you."],[6,"The sprinklers mist each glasshouse in turn. Hide in the mist. But it'll soak your paws, and wet paws leave prints."],[0,"Anywhere warm?"],[6,"The boiler in the east glasshouse. Stand by it to dry off. I helped fit it. It's the only thing in this mill that does what it says on the label."]];
 const glass=(first=true)=>l2Start(GLASS,first,'frog7',GLASS_IN,matchMedia('(pointer:coarse)').matches?'Glass walls hide nothing. Wait for the mist, or crawl under the potting benches.':'Glass walls hide nothing. Wait for the mist, or crawl under the potting benches.');
 const finishGlass=()=>l2Card('2-2','The glasshouses','pie-best-glass',[['Frogs',G.frog7?'1 of 1':'0 of 1']],
  G.seen==0?'Your codename is Morning Dew. Gone before anyone noticed.':G.caught==0?'Your codename is Greenhouse Effect. Things got warm, but never too warm.':'Your codename is Wilted Fern. Needs more water. And less getting caught.',['Next: Psyched Mantis',()=>go(nth('2-M'))],['Sneak in again',()=>glass(false)]);
@@ -1405,7 +1405,7 @@ const CELLAR={id:'cellar',M:L2B.cell,SN:30,H:30,HH:30,SOL:'#AXIUD',OPQ:'#AXIUD',
  build:L=>{buildL2B(L,'cellar');bakeShade(L,cellLights(L))},goal:()=>'Find the vault door at the bottom',
  reset(){Object.assign(G,{clouds:[],flour:G.flourGot?2:0,icing:G.bagGot?3:0,knockCd:0,swing:0,pinCd:0,apl:[],lit:CANDLES.map(()=>true),relight:{},apples:G.applesGot?Math.max(G.apples,1):0});bakeShade(CELLAR,cellLights());toolLab()},
  status:()=>CELLAR.dark()<1?'In the dark':null,
- caughtLine:()=>[[1,"Back up the stairs, dear. Stick to the shadows this time."],[0,"Snuff a candle or two. Tail first."]],
+ caughtLine:()=>[[1,"Back up the stairs, dear. Stay in the shadows this time."],[0,"Snuff a candle or two. Tail first."]],
  tick(dt){l2Tick(dt);pickApples(...CCRATE);
   if(!G.frog8&&Math.hypot(P.x-FROG8[0],P.y-FROG8[1])<12){G.frog8=true;store('pie-frog-8','1');sfx.croak();G.zs.push({x:FROG8[0],y:FROG8[1]-8,t:0,s:'ribbit!'})}
   for(let i=0;i<SNUFFABLE;i++){const[x,y]=CANDLES[i],cx=x*T+8,cy=y*T+8;
@@ -1420,15 +1420,15 @@ const CELLAR={id:'cellar',M:L2B.cell,SN:30,H:30,HH:30,SOL:'#AXIUD',OPQ:'#AXIUD',
  over(ox,oy){/* guards' lanterns */for(const d of dogs)if(d.st!='out'){v.globalAlpha=.12;blob(v,d.x,d.y-4,30,'#ffd08a');v.globalAlpha=.2;blob(v,d.x,d.y-4,14,'#ffd08a');v.globalAlpha=1;v.fillStyle='#18211f';v.fillRect(d.x+5|0,d.y-10|0,4,5);v.fillStyle='#ffb04a';v.fillRect(d.x+6|0,d.y-9|0,2,3)}
   l2Over(ox,oy,'THE CELLARS','Under the glasshouse, 02:40')},
  radarMark(ra,p,q){if((G.t*3|0)%2){ra.fillStyle='#a9b4ff';ra.fillRect(p(9*T)|0,q(29*T)|0,12,6)}}};
-const CELL_IN=[[4,"Dark down there, lad. Good. The dark doesn't take sides. Unlike some voices on this channel.",'',()=>{G.thistle=(G.thistle||0)+1}],[1,"I beg your pardon?"],[4,"Static, Hedge. Just static. Thistle out."],[0,"Stone steps, cold air. The cellars under the glasshouse."],[6,"Bramble, it's dark down there. Good! The crew can barely see in the dark. Stay out of the light."],
- [6,"And if you tiptoe right past a candle, your tail will snuff it out. The guards will light them again, though. They're scared of the dark."],[0,"Big, brave crew. Overthrowing the Council, but frightened of the dark."],[6,"The cellars are three floors of wine galleries, one under the other. The far ends are dark and long. The arches are quicker, but lit, and somebody's always standing by them."],[6,"And there's a frozen chute straight down the middle, through gaps only a fox fits. Fast. Slippery. Very, very well lit."]];
+const CELL_IN=[[4,"Dark down there, lad. Good. The dark doesn't take sides. Unlike some voices on this channel.",'',()=>{G.thistle=(G.thistle||0)+1}],[1,"I beg your pardon?"],[4,"Static, Hedge. Just static. Thistle out."],[0,"Stone steps. Cold air. The cellars."],[6,"Bramble, it's dark down there. Good! The crew can barely see in the dark. Stay out of the light."],
+ [6,"Tiptoe right past a candle and your tail snuffs it out. They'll light them again, though. They're scared of the dark."],[0,"Big, tough crew. Overthrowing the Council. Scared of the dark."],[6,"Three floors of wine galleries, one under the other. The far ends are dark, and long. The arches are quicker, but lit, and somebody's always standing by them."],[6,"And there's a frozen chute straight down the middle, through gaps only a fox fits. Fast. Slippery. Lit up like a birthday cake."]];
 const drawSable=(x,y)=>{const im=G.sableKnown?SABLEF:SABLE;v.fillStyle='#00000040';v.fillRect(x-6,y-1,12,3);v.drawImage(im,Math.round(x-7),Math.round(y-16))};
 const cellar=(first=true)=>{l2Start(CELLAR,first,'frog8',null,matchMedia('(pointer:coarse)').matches?'Guards can hardly see you in the dark. Tiptoe past a candle to snuff it with your tail.':'Guards can hardly see you in the dark. Tiptoe (hold C) past a candle to snuff it.');if(first)cellarIntro()};
 const cellarIntro=()=>{G.scene=1;G.mode='scene';keys.clear();drop();const sx=P.x+26,sy=P.y-30;G.cutF=[P.x+12,P.y-14];G.drawX=()=>drawSable(sx,sy);
  say([[0,"Stone steps. Cold air. And... a white face, up in the dark."],[13,"Still breathing, fox. Good. How are the old knees holding up?"],[0,"Do I know you?"],[13,"You used to. Mind the candles.",'',()=>{G.drawX=null;sfx.shimmer()}],[0,"...Gone. Like it was never there."]],()=>{G.scene=0;say(CELL_IN)},true)};
 const finishCellar=()=>{G.scene=1;G.mode='scene';keys.clear();drop();G.dumpRev=0;const hx=P.x+18,hy=P.y-6;G.cutF=[P.x+9,P.y];let hat=1,gone=0;
  G.drawX=()=>{if(gone)return;const im=DOGS[3].l[0];v.fillStyle='#00000040';v.fillRect(hx-6,hy-1,12,3);v.drawImage(im,Math.round(hx-7),Math.round(hy-14));if(hat){v.fillStyle='#18211f';v.fillRect(hx-5,hy-21,10,8);v.fillStyle='#fffaf0';v.fillRect(hx-4,hy-20,8,6);v.fillRect(hx-5,hy-15,10,2)}else{v.fillStyle='#fffaf0';v.fillRect(hx+8,hy-2,8,3)}if(hat){v.fillStyle='#c9a46a';v.fillRect(hx-6,hy-8,12,1);v.fillRect(hx-6,hy-5,12,1)}};
- say([[0,"Someone's tied up by the vault door. A little round baker, in a very big white hat."],[15,"Oh! Oh, thank goodness. They've had me tied up for days. Come closer, sir, the knots are just here."],[0,"You don't smell like a baker."],[15,"It's the flour. Very strong flour. Closer, please."],[0,"And bakers don't usually have a tail that wags.",'',()=>{hat=0;G.dumpRev=1;sfx.meow?.()}],[15,"...Hello, Bramble."],[0,"Dumpling. The sleepy guard from the cabin."],[15,"She said to keep you busy until the owl was ready. I'm supposed to bark now."],[0,"Are you going to?"],[15,"...She hears everything up there, the owl. Bring something loud and throw it somewhere else."],[15,"And the sand at Coconut Cove was very nice. Tell her I tried.",'',()=>{gone=1}]],()=>{G.drawX=null;finishCellar2()},true)};
+ say([[0,"Someone's tied up by the vault door. A little round baker in a very big white hat."],[15,"Oh! Oh, thank goodness. They've had me tied up for days. Come closer, sir, the knots are just here."],[0,"You don't smell like a baker."],[15,"It's the flour. Very strong flour. Closer, please."],[0,"And bakers don't usually have a tail that wags.",'',()=>{hat=0;G.dumpRev=1;sfx.meow?.()}],[15,"...Hello, Bramble."],[0,"Dumpling. The sleepy guard from the cabin."],[15,"She said to keep you busy until the owl was ready. I'm supposed to bark now."],[0,"Are you going to?"],[15,"...The owl hears everything up there. Bring something loud. Throw it somewhere else."],[15,"And the sand at Coconut Cove was very nice. Tell her I tried.",'',()=>{gone=1}]],()=>{G.drawX=null;finishCellar2()},true)};
 const finishCellar2=()=>l2Card('2-3','The cellars','pie-best-cellar',[['Candles snuffed',G.lit.filter((l,i)=>i<SNUFFABLE&&!l).length],['Frogs',G.frog8?'1 of 1':'0 of 1']],
  G.seen==0?'Your codename is Lights Out. Nobody saw a whisker.':G.caught==0?'Your codename is Night Light. Seen, but never caught.':'Your codename is Candle Wax. Melted a bit, still burning.',['Next: The owl',()=>go(nth('2-4'))],['Sneak in again',()=>cellar(false)]);
 /* ---- 2-4 the owl ---- */
@@ -1441,7 +1441,7 @@ const OWLLV={id:'owl',M:L2B.vault,SN:26,H:26,HH:26,SOL:'#SU',OPQ:'#SUk',bg:'#0e0
  reset(){Object.assign(G,{clouds:[],flour:G.flourGot?2:0,icing:G.bagGot?3:0,knockCd:0,swing:0,pinCd:0,apl:[],crates:[0,0],apples:Math.max(G.apples||0,0),
    owl:{p:0,x:PERCH[0][0],y:PERCH[0][1],gx:10*T,gy:12*T,tx:10*T,ty:12*T,st:'perch',t:0,see:0,bonks:G.owlBonks||0,say:0,fly:null}});toolLab()},
  status:()=>{const o=G.owl;return!o?null:o.st=='dive'?'She\'s diving!':o.st=='land'?'She missed! Bonk her!':o.see>.2?'Her eyes are on you':null},
- caughtLine:()=>[[1,"Talons and all, dear, but she only carried you to the door. Gently, too."],[0,"She never makes a sound."],[1,"But she hears every one you make. Use that."]],
+ caughtLine:()=>[[1,"Talons and all, dear, but she only carried you to the door. Gently, too."],[0,"She never makes a sound."],[1,"But she hears every sound you make. Use that."]],
  tick(dt){l2Tick(dt);for(const[i,c]of VCRATES.entries())if(!G.crates[i]&&Math.hypot(P.x-c[0],P.y-c[1])<20){G.crates[i]=1;G.applesGot=1;G.apples+=2;G.weq='apple';sfx.pie();G.zs.push({x:P.x,y:P.y-18,t:0,s:'Frozen apples!'})}
   if(!G.frog9&&Math.hypot(P.x-FROG9[0],P.y-FROG9[1])<12){G.frog9=true;store('pie-frog-9','1');sfx.croak();G.zs.push({x:FROG9[0],y:FROG9[1]-8,t:0,s:'ribbit!'})}
   hushwing(dt)},
@@ -1473,19 +1473,19 @@ const owlDive=(o,x,y)=>{o.st='dive';o.fly={x0:o.x,y0:o.y,x1:x,y1:y,t:0,d:.9,next
   o.st='land';o.t=Math.max(1.8,3-o.bonks*.5);sfx.flap();owlSay(['Hoo?','Where...?','Missed?!'][Math.random()*3|0])}};sfx.screech()};
 const bonkOwl=()=>{const o=G.owl;if(!o)return;const l=Math.hypot(o.x-P.x,o.y-P.y);if(l>20||o.st!='land')return;o.bonks++;G.owlBonks=o.bonks;G.bonks=(G.bonks||0)+1;sfx.bonk();G.zs.push({x:o.x,y:o.y-22,t:0,s:'BONK!'});
  if(o.bonks>=3){o.st='stun';o.t=99;owlDown();return}o.st='stun';o.t=1.8};
-const OWL_IN=[[14,"Still climbing? Careful in the vault, brother. ...Did I say brother? Slip of the tongue. Everybody's family in the revolution."],[0,"A vault full of sugar sacks. Snow coming in through a hole in the roof. And something up in the rafters."],[9,"You're very loud for a spy, old fox. Every step, every breath. I hear it all."],[0,"Who's up there?"],
- [9,"Hushwing. I watch over the crew's sugar. Nothing crosses my floor without my say."],[9,"Every grain the Council would have eaten in one banquet. Meringue says it will sweeten a whole valley's winter. I only keep it quiet."],[9,"When I see you, I dive. I never miss twice."],[1,"She hunts by ear, dear. Give her something else to listen to."]];
+const OWL_IN=[[14,"Still climbing? Careful in the vault, brother. ...Did I say brother? Slip of the tongue. Everybody's family in a revolution."],[0,"A vault full of sugar sacks. Snow falling through a hole in the roof. And something up in the rafters."],[9,"You're very loud for a spy, old fox. Every step. Every breath. Your heart, even. I hear it all."],[0,"Who's up there?"],
+ [9,"Hushwing. I keep the crew's sugar. Nothing crosses my floor without my say."],[9,"Every grain here, the Council would have eaten at one banquet. Meringue says it'll sweeten a whole valley's winter. I don't care about valleys. I care about quiet."],[9,"Twelve winters I've listened to this mill. The ovens breathing. The sugar settling. The Council's carts creeping out at night with the good flour. I know every sound this place makes. You're the only one that doesn't belong."],[9,"In the silence, everything is honest, fox. A footstep can't lie. When I see you, I dive. I never miss twice."],[1,"She hunts by ear, dear. Give her something else to listen to."]];
 const owl=(first=true)=>{clear();useLevel(OWLLV);Object.assign(G,{owlBonks:0,frog9:store('pie-frog-9')=='1',flourGot:store('pie-lore-1')=='1',bagGot:store('pie-lore-2')=='1',canGot:false,pinGot:true,weq:'pin',scene:0,bonks:0,owlFate:null,nut:null,vel:null,orc:null,applesGot:0,apples:0});reset();
  Object.assign(G,{time:0,caught:0,seen:0,told:0,rings:[],zs:[],mode:'play',hint:first?10:0,quick:false,banner:5.2});show(true);
  $('hint').textContent='Stay out of her pale gaze. If she dives and misses, she lands for a moment. That\'s when to bonk her. Apples make a noise she\'ll dive at.';snap();
  if(first){G.scene=1;G.cutF=[10*T,8*T];say(OWL_IN,()=>{G.scene=0},true)}};
 const owlDown=()=>{G.scene=1;G.mode='scene';keys.clear();drop();const o=G.owl;G.cutF=[(o.x+P.x)/2,(o.y+P.y)/2];
- say([[9,"Three times... grounded three times. By a fox."],[0,"You hear everything. So I gave you plenty to hear."],[9,"I keep a granary for whoever pays in grain. Meringue pays. The Council paid less. I heard the doors lock every night for twelve winters. That's all it is to me."],[9,"Clever. Go on, then. Meringue would finish it."]],
+ say([[9,"Three times... grounded three times. By a fox."],[0,"You hear everything. So I gave you plenty to hear."],[9,"I keep a granary for whoever pays in grain. Meringue pays. The Council paid less. For twelve winters I listened to them lock the doors on hungry animals. That's all any of it is to me. Doors."],[9,"Clever. Go on, then. Meringue would finish it."]],
   ()=>card({title:'Hushwing is down',text:'She can\'t fly. What will Bramble do?',main:['Spare her',()=>owlFate('spare')],alt:['Bonk her',()=>owlFate('bonk')]}),true)};
 const owlFate=f=>{G.owlFate=f;if(!RUN.on)store('pie-boss-owl',f);clear();show(true);G.mode='play';G.scene=1;const o=G.owl;G.cutF=[(o.x+P.x)/2,(o.y+P.y)/2];
  const lines=f=='spare'?[[0,"No. Fly home, Hushwing. Somewhere warm."],[9,"...A spy with a soft heart. I won't forget the sound of it.",'',()=>{G.scene=2;sfx.flap()}],[1,"That's three who know your face now, dear. I've stopped counting. The Council hasn't."]]
   :[[0,"Sorry. Sweet dreams.",'',()=>{sfx.bonk();o.st='stun'}],[9,"Hoo... zzz..."],[1,"Good. She'll sleep it off in the sugar."]];
- say(lines,()=>say([[1,"That's the vaults behind you, Bramble. Below us is the Frostmill itself, the bit the Council's inspectors never get shown. Rest a moment, dear."]],finishOwl),true)};
+ say(lines,()=>say([[1,"That's the vaults behind you, Bramble. Below is the Frostmill itself. The part the Council's inspectors never get shown. Catch your breath."]],finishOwl),true)};
 const finishOwl=()=>RUN.on?runBossDone():l2Card('2-4','Level 2 complete','pie-best-owl',[['Hushwing',G.owlFate=='spare'?'Spared':'Bonked'],['Frogs',G.frog9?'1 of 1':'0 of 1']],
  G.seen==0?'Your codename is Church Mouse. Not a squeak.':G.caught==0?'Your codename is Night Owl. Spotted, but never caught.':'Your codename is Field Mouse. She had you for lunch, more than once.',['Next: Level 3',()=>go(nth('3-1'))],['Face Hushwing again',()=>owl(false)]);
 /* drawing the cellars and the vault */
@@ -1523,7 +1523,7 @@ const SPICE={id:'spice',M:L3.spice,SN:30,H:30,HH:30,SOL:'#QASRDU',OPQ:'#ASRDU',b
  build:L=>buildL3(L,'spice'),goal:()=>'Find the kitchen door at the top',
  reset(){Object.assign(G,{graceT:4,clouds:[],flour:G.flourGot?2:0,icing:G.bagGot?3:0,knockCd:0,swing:0,pinCd:0,apl:[],mask:0,pepCd:0,achooCd:0,selfPuff:6,puffQ:null,apples:G.applesGot?Math.max(G.apples,1):0});toolLab()},
  status:()=>G.mask>0?'Scent hidden':null,
- caughtLine:()=>[[1,"Their noses found you, dear. Walk through the herbs: nothing smells of fox in there."],[0,"I'll smell like a salad."]],
+ caughtLine:()=>[[1,"Their noses found you, dear. Walk through the herbs. Nothing smells of fox in there."],[0,"I'll smell like a salad."]],
  tick(dt){l2Tick(dt);scentTick(dt);G.pepCd=Math.max(0,G.pepCd-dt);G.achooCd=Math.max(0,G.achooCd-dt);
   G.selfPuff=(G.selfPuff??6)-dt;if(G.selfPuff<=0){G.selfPuff=4+Math.random()*4;const[tx,ty]=tile(P),near=[];for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++)if(at(tx+a,ty+b)=='Q')near.push([tx+a,ty+b]);if(near.length){const[qx,qy]=near[Math.random()*near.length|0];G.puffQ=[qx,qy,.9];G.zs.push({x:qx*T+8,y:qy*T-6,t:0,s:'tickle...'})}}
   if(G.puffQ&&(G.puffQ[2]-=dt)<=0){const[qx,qy]=G.puffQ;G.puffQ=null;G.clouds.push({pepper:1,on:1,x:qx*T+8,y:qy*T+8,x0:0,y0:0,r:8,t:.35,life:4});sfx.poof()}
@@ -1536,8 +1536,8 @@ const SPICE={id:'spice',M:L3.spice,SN:30,H:30,HH:30,SOL:'#QASRDU',OPQ:'#ASRDU',b
  under(){drawScent();if(!G.frog10)v.drawImage(FROG,FROG10[0]-5,FROG10[1]-9-(!still&&Math.sin(G.t*2.3)>.92?2:0));if(!G.refill)v.drawImage(SACK,FREFILL[0]-6,FREFILL[1]-8,12,10)},
  over(ox,oy){l2Over(ox,oy,'THE SPICE STORE','Under the Frostmill, 03:51')},
  radarMark(ra,p,q){if((G.t*3|0)%2){ra.fillStyle='#a9b4ff';ra.fillRect(p(9*T)|0,q(0)|0,12,6)}}};
-const SPICE_IN=[[4,"Noses now, lad. You can't hide a smell, only lend it to something stronger. Stand in the herbs. Smell like a salad and live forever.",'',()=>{G.thistle=(G.thistle||0)+1}],[0,"That's not a saying."],[4,"It is now. Keep that bandana on. Thistle out."],[1,"Well done with the owl, dear. You're under the Frostmill now. The kitchens are close."],[1,"And Bramble... two more Council members collapsed tonight. Both on the catering committee. Both had seconds."],[0,"Somebody's trimming that committee very carefully, Nana."],[1,"Let's leave the politics to the politicians, dear. They've had so much practice."],[1,"Every job has a cost, Bramble. The trick is deciding who pays it. Try not to let it be you."],[6,"Bramble! Bad news. The crew down here sniff. They follow your scent, not your footprints. Every step you take, they can smell."],
- [0,"Lovely. Any good news?"],[6,"Strong smells hide you! Walk through the herb room and nobody can smell a fox. And don't brush the pepper sacks unless you want everyone sneezing. You included."],[0,"Herbs. Pepper. Noted. This is the strangest mission I've ever been on."],[6,"The market floor goes straight up to the spice counter. The herb room is round the east side, and it's a long way about. And on the west there's an alley so packed with pepper the sacks go off on their own."],[0,"On their own."],[6,"Pepper is very excitable."]];
+const SPICE_IN=[[4,"Noses now, lad. You can't hide a smell, only lend it to something stronger. Stand in the herbs. Smell like a salad and live forever.",'',()=>{G.thistle=(G.thistle||0)+1}],[0,"That's not a saying."],[4,"It is now. Keep that bandana on. Thistle out."],[1,"Good work with the owl, dear. You're under the Frostmill now. The kitchens are close."],[1,"Objective: the door at the top of the spice store. Get there unseen. And unsmelled. Over."],[1,"And Bramble... two more Council members collapsed tonight. Both on the catering committee. Both had seconds."],[0,"Someone's trimming that committee very carefully, Nana."],[1,"Leave the politics to the politicians, dear. They've had so much practice."],[1,"Every job has a cost, Bramble. The trick is deciding who pays. Try not to let it be you."],[6,"Bramble! Bad news. The crew down here sniff. They follow your scent, not your prints. Every step you take, they can smell."],
+ [0,"Great. Any good news?"],[6,"Strong smells hide you! Walk through the herb room and nobody can smell a fox. And don't brush the pepper sacks unless you want everyone sneezing. You included."],[0,"Herbs. Pepper. Copy. This is the strangest mission of my life."],[6,"The market floor goes straight up to the spice counter. The herb room's round the east side, the long way. And on the west there's an alley so packed with pepper the sacks go off on their own."],[0,"On their own?"],[6,"Pepper is very excitable."]];
 const spice=(first=true)=>{Object.assign(G,{refill:0});l2Start(SPICE,first,'frog10',SPICE_IN,'Guards follow your scent trail (the faint green specks). Herbs and steam hide it.')};
 const finishSpice=()=>l2Card('3-1','The spice store','pie-best-spice',[['Frogs',G.frog10?'1 of 1':'0 of 1']],
  G.seen==0?'Your codename is Thyme Lord. Not a whiff.':G.caught==0?'Your codename is Peppercorn. A bit of a stir, never caught.':'Your codename is Mixed Spice. A little of everything, including getting caught.',['Next: The kitchens',()=>go(nth('3-2'))],['Sneak in again',()=>spice(false)]);
@@ -1564,8 +1564,8 @@ const KITCH={id:'kitchen',M:L3.kitch,SN:30,H:30,HH:30,SOL:'#OKPTDU',OPQ:'#OPDU',
  over(ox,oy){/* chefs' hats */for(const d of dogs)if(d.st!='out'){v.fillStyle='#18211f';v.fillRect(d.x-4|0,d.y-22|0,8,6);v.fillStyle='#f3f3ee';v.fillRect(d.x-3|0,d.y-21|0,6,4);v.fillRect(d.x-4|0,d.y-24|0,8,3)}
   l2Over(ox,oy,'THE KITCHENS','Under the Frostmill, 04:16')},
  radarMark(ra,p,q){if((G.t*3|0)%2){ra.fillStyle='#a9b4ff';ra.fillRect(p(9*T)|0,q(0)|0,12,6)}}};
-const KITCH_IN=[[6,"The kitchens! The night crew are chefs, and chefs have the best noses in the forest. They used to cook the Council's banquets. Now they cook for the crew. Same recipes, apparently."],[6,"The stoves steam one after another. Steam hides you, and your scent."],
- [6,"The stoves run straight up the middle to the pass. The scullery's the long wet room on the east: puddles, so wet paws and prints. And the pantry up in the west corner is all pan racks, packed tight. Run past them and they clang."],[0,"So: walk, don't splash, and breathe through my mouth."]];
+const KITCH_IN=[[6,"The kitchens! The night crew are chefs, and chefs have the best noses in the forest. They used to cook the Council's banquets. Now they cook for the crew. Same recipes, apparently."],[6,"The stoves steam one after another. Steam hides you. And your scent."],
+ [6,"The stoves run straight up the middle to the pass. The scullery's the long wet room on the east. Puddles, so wet paws, so prints. And the pantry in the west corner is all pan racks, packed tight. Walk past them and they clang. Tiptoe."],[0,"So. Walk, don't splash, breathe through my mouth."]];
 const kitchen=(first=true)=>l2Start(KITCH,first,'frog11',KITCH_IN,'Stove steam hides you and your scent. Puddles wet your paws; running past pans makes them clang.');
 const finishKitch=()=>l2Card('3-2','The kitchens','pie-best-kitchen',[['Frogs',G.frog11?'1 of 1':'0 of 1']],
  G.seen==0?'Your codename is Sous Chef. In and out without a sound.':G.caught==0?'Your codename is Simmer. Things heated up, but never boiled over.':'Your codename is Burnt Toast. Still edible.',['Next: The honey larder',()=>go(nth('3-3'))],['Sneak in again',()=>kitchen(false)]);
@@ -1599,7 +1599,7 @@ const CINNA=spr(["......kk","....kkck",".kkkccck","kcccckk.","kcckkk..","kkk....
 Object.assign(sfx,{squelch(){tone(160,.12,'sine',.04,0,90)},roar(){tone(90,.7,'sawtooth',.06,0,60);tone(130,.5,'square',.02,.05,80)},munch(){for(let i=0;i<3;i++)tone(200+Math.random()*80,.06,'triangle',.04,i*.12)},rub(){for(let i=0;i<4;i++)tone(2400+i*200,.04,'sine',.015,i*.05)},bearv(){tone(110+Math.random()*40,.07,'triangle',.05)}});
 /* the cinnamon stick: rub it on and your scent is hidden for 20 seconds. Three rubs. */
 const rubCinnamon=()=>{if(G.mode!='play'||!(G.cin>0))return;G.cin--;G.mask=Math.max(G.mask||0,20);sfx.rub();G.zs.push({x:P.x,y:P.y-18,t:0,s:'Cinnamon!'})};
-const lore5=done=>{G.zs.push({x:P.x,y:P.y-18,t:0,s:'Cinnamon stick!'});const tell=()=>say([[0,"Nana, a cinnamon stick in the cupboard. Wrapped in another recipe card."],[1,"Cinnamon! Rub it on your fur and no nose in the Frostmill can find you. Not for long, mind. Use it wisely, dear."]],done);
+const lore5=done=>{G.zs.push({x:P.x,y:P.y-18,t:0,s:'Cinnamon stick!'});const tell=()=>say([[0,"Nana. A cinnamon stick in the cupboard. Wrapped in another recipe card."],[1,"Cinnamon! Rub it on your fur and no nose in the Frostmill can find you. Not for long, mind. Use it wisely, dear."]],done);
  if(store('pie-lore-5')=='1'){tell();return}store('pie-lore-5','1');loreCard(5,'<i>Lore item 5: a recipe card, wrapped round a cinnamon stick</i>Cinnamon buns. Bake one for each of you and one more for whoever is sad that day. Sweet things smell of home, my loves, wherever you end up. Love, Mum.',
   (g,R)=>{g.drawImage(CINNA,46,70,24,18);for(const[x,y]of[[86,74],[100,80]]){R('#3a2a20',x,y,10,10);R('#c98a4b',x+1,y+1,8,8);R('#f3ead2',x+3,y+3,4,4)}},tell)};
 /* ---- 3-3 the honey larder ---- */
@@ -1610,7 +1610,7 @@ const LARD={id:'larder',M:L3B.lard,SN:30,H:30,HH:30,SOL:'#JBCTDU',OPQ:'#JBCDU',b
  build:L=>buildL3B(L,'larder'),goal:()=>'Find the door to the great larder at the top',
  reset(){Object.assign(G,{graceT:4,clouds:[],flour:G.flourGot?2:0,icing:G.bagGot?3:0,knockCd:0,swing:0,pinCd:0,apl:[],mask:0,apples:G.applesGot?Math.max(G.apples,1):0});toolLab()},
  status:()=>at(...tile(P))=='y'?'Stuck in honey':G.mask>0?'Scent hidden':null,
- caughtLine:()=>[[1,"Sticky paws, dear. They followed the honey prints straight to you."],[0,"Everything down here is sticky."]],
+ caughtLine:()=>[[1,"Sticky paws, dear. They followed the honey prints right to you."],[0,"Everything down here is sticky."]],
  tick(dt){l2Tick(dt);scentTick(dt);
   if(!G.frog12&&Math.hypot(P.x-FROG12[0],P.y-FROG12[1])<12){G.frog12=true;store('pie-frog-12','1');sfx.croak();G.zs.push({x:FROG12[0],y:FROG12[1]-8,t:0,s:'ribbit!'})}
   if(!G.cinGot&&Math.hypot(P.x-CINPOS[0],P.y-CINPOS[1])<18){G.cinGot=1;G.cin=3;G.ieq='cin';sfx.pie();lore5(()=>{});return}
@@ -1619,8 +1619,8 @@ const LARD={id:'larder',M:L3B.lard,SN:30,H:30,HH:30,SOL:'#JBCTDU',OPQ:'#JBCDU',b
  under(){drawScent();if(!G.frog12)v.drawImage(FROG,FROG12[0]-5,FROG12[1]-9-(!still&&Math.sin(G.t*2.3)>.92?2:0));if(!G.cinGot){v.drawImage(CINNA,CINPOS[0]-8,CINPOS[1]-10,12,9);if(!still&&(G.t*.7)%1<.2){v.fillStyle='#fffbe0';v.fillRect(CINPOS[0]+3,CINPOS[1]-12,1,3)}}},
  over(ox,oy){l2Over(ox,oy,'THE HONEY LARDER','Under the Frostmill, 04:48')},
  radarMark(ra,p,q){if((G.t*3|0)%2){ra.fillStyle='#a9b4ff';ra.fillRect(p(9*T)|0,q(0)|0,12,6)}}};
-const LARD_IN=[[6,"The honey larder. There's a great pool of spilled honey right in the middle, Bramble. Wade into it and you'll slow right down and leave sticky prints."],[6,"Two of the crew walk round and round the pool all night, and one wades about in it, tasting. The aisle round it is the safe way, if you keep between the walkers."],[0,"And the crew can still smell me."],[0,"Ottercon, before he collapsed the baker started to say a name. 'The Gu...' Mean anything to you?"],[6,"G-u? Um. The Gulls? There's a gull who delivers the post. No. Probably not the gulls."],[1,"Mind the larder, dear. Names can wait. Names always wait."],
- [6,"I keep all my envelopes, you know. From the Frostmill's owners. In a shoebox. In case."],[6,"The little rooms on the east side are cupboards. If there's cinnamon in one of them, take it. Cinnamon hides your scent better than anything."],[1,"And keep your voice down, dear. Something big is snoring up ahead. Our files call it 'a minor obstacle'. Our files are optimists."]];
+const LARD_IN=[[6,"The honey larder. There's a great pool of spilled honey right in the middle. Wade into it and you'll slow right down and leave sticky prints."],[6,"Two of the crew walk round and round the pool all night, and one wades in it, tasting. The aisle round it is the safe way, if you keep between the walkers."],[0,"And they can still smell me."],[0,"Ottercon. Before he collapsed, the baker started to say a name. 'The Gu...' Mean anything to you?"],[6,"G-u? Um. The Gulls? There's a gull who delivers the post. No. Probably not the gulls."],[1,"Mind the larder, dear. Names can wait. Names always wait."],
+ [6,"I keep all my envelopes, you know. From the Frostmill's owners. In a shoebox. Just in case."],[6,"The little rooms on the east side are cupboards. If there's cinnamon in one, take it. Nothing hides your scent better."],[1,"And keep your voice down, dear. Something big is snoring up ahead. Our files call it 'a minor obstacle'. Our files are optimists."]];
 const larder=(first=true)=>{Object.assign(G,{cinGot:0,cin:0});l2Start(LARD,first,'frog12',LARD_IN,'Honey slows you and keeps your prints. The cupboard rooms on the east hide something useful.')};
 const finishLarder=()=>l2Card('3-3','The honey larder','pie-best-larder',[['Cinnamon found',G.cinGot?'Yes':'No'],['Frogs',G.frog12?'1 of 1':'0 of 1']],
  G.seen==0?'Your codename is Busy Bee. Nobody heard a buzz.':G.caught==0?'Your codename is Honey Drop. Sticky, but never caught.':'Your codename is Sticky Wicket. You got out in the end.',['Next: The bear',()=>go(nth('3-4'))],['Sneak in again',()=>larder(false)]);
@@ -1666,19 +1666,19 @@ const grumble=dt=>{const b=G.bear;if(!b||G.mode!='play'||G.scene)return;if(G.poo
  if(b.st=='lost'){b.t-=dt;b.ang+=dt*2;if(b.t<=0){/* he catches a whiff if Bramble is close and not hidden */if(Math.hypot(P.x-b.x,P.y-b.y)<70&&!(G.mask>0)){b.st='track';b.tr=-1;bearSay('*sniff*... there!')}else if(trail.length){b.st='track';b.tr=-1}else b.t=1.5}}};
 const bonkBear=()=>{const b=G.bear;if(!b)return;if(Math.hypot(b.x-P.x,b.y-P.y)>22)return;if(b.st!='eat'){bearSay('Hm? Who\'s poking me?');b.st='track';b.tr=-1;return}
  b.bonks++;b.full=0;G.bearBonks=b.bonks;G.bonks=(G.bonks||0)+1;sfx.bonk();G.zs.push({x:b.x,y:b.y-30,t:0,s:'BONK!'});b.pool.left=0;if(b.bonks>=3){b.st='stun';b.t=99;bearDown();return}b.st='stun';b.t=1.6};
-const BEAR_IN=[[14,"The big one up ahead never loses a scent. Funny. Neither did Mum."],[0,"Your mum?"],[14,"...Did I say mine?"],[0,"The great larder. Honey pots taller than me. And a very large shape, asleep on the floor."],[10,store('pie-lore-5')=='1'?"Mmmf... who's that? Smells like... fox. Old fox. With a bit of cinnamon.":"Mmmf... who's that? Smells like... fox. Old fox."],[0,"Just passing through."],
- [10,"I'm Grumble. I keep the crew's honey. I can't see much, but I never lose a scent. Never."],[10,"Meringue says when the Council's gone, every den gets honey. Not just the big dens. I like Meringue."],[10,"I'm going to follow you, little fox. All the way. Wherever you go."],[1,"He's slow, dear, but he won't stop. Lead him somewhere sweet."]];
+const BEAR_IN=[[14,"The big one up ahead never loses a scent. Funny. Neither did Mum."],[0,"Your mum?"],[14,"...Did I say mine?"],[0,"The great larder. Honey pots taller than me. And something very large, asleep on the floor."],[10,store('pie-lore-5')=='1'?"Mmmf... who's that? Smells like... fox. Old fox. With a bit of cinnamon.":"Mmmf... who's that? Smells like... fox. Old fox."],[0,"Just passing through."],
+ [10,"I'm Grumble. I keep the crew's honey. My eyes are no good, little fox. But my nose has never lost anyone. Not once. Not ever."],[10,"When I was a cub, we shared one jar between nine of us. Meringue says when the Council's gone, every den gets honey. Not just the big dens. I like Meringue."],[10,"Do you know what it's like, little fox? Going to sleep hungry, and waking up hungrier? The Council never did. Not one of them. Not once."],[10,"I'm going to follow you now, little fox. All the way. Wherever you go. Don't take it personally."],[1,"He's slow, dear, but he won't stop. Lead him somewhere sweet."]];
 const bear=(first=true)=>{clear();useLevel(BEARLV);Object.assign(G,{bearBonks:0,cinStart:store('pie-lore-5')=='1'?3:0,flourGot:store('pie-lore-1')=='1',bagGot:store('pie-lore-2')=='1',canGot:false,pinGot:true,weq:'pin',ieq:'cin',scene:0,bonks:0,bearFate:null,nut:null,vel:null,orc:null,owl:null,applesGot:0,apples:0});reset();
  Object.assign(G,{time:0,caught:0,seen:0,told:0,rings:[],zs:[],mode:'play',hint:first?10:0,quick:false,banner:5.2});show(true);
  $('hint').textContent='Grumble follows your scent trail. Walk him through a honey puddle: while he eats, bonk him.';snap();
  if(first){G.scene=1;G.cutF=[10*T,8*T];say(BEAR_IN,()=>{G.scene=0},true)}};
 const bearDown=()=>{G.scene=1;G.mode='scene';keys.clear();drop();const b=G.bear;G.cutF=[(b.x+P.x)/2,(b.y+P.y)/2];
- say([[10,"Ooof. Three bonks and three tummies full of honey. I'm so sleepy..."],[0,"You followed me everywhere, Grumble. I just picked the way."],[10,"I don't understand councils, little fox. I understand honey. Meringue said everyone would get some. Even the small dens."],[10,"Clever fox. Go on. Meringue says you'd finish me."]],
+ say([[10,"Ooof. Three bonks and three tummies full of honey. I'm so sleepy..."],[0,"You followed me everywhere, Grumble. I just picked the way."],[10,"I don't understand councils, little fox. I understand honey. Meringue said everyone would get some. Even the small dens. Was that a lie?"],[10,"Clever fox. Go on. Meringue says you'd finish me."]],
   ()=>card({title:'Grumble is down',text:'He can barely keep his eyes open. What will Bramble do?',main:['Spare him',()=>bearFate('spare')],alt:['Bonk him',()=>bearFate('bonk')]}),true)};
 const bearFate=f=>{G.bearFate=f;if(!RUN.on)store('pie-boss-bear',f);clear();show(true);G.mode='play';G.scene=1;const b=G.bear;G.cutF=[(b.x+P.x)/2,(b.y+P.y)/2];
  const lines=f=='spare'?[[0,"No. Have a nap, Grumble. Keep the honey."],[10,"...You're a good one, fox. I'll remember your smell. In a nice way.",'',()=>{G.scene=2;sfx.roar()}],[1,"Spared again. Someone will have to tidy up after you one day, Bramble. Never mind. Off you go."]]
   :[[0,"Sorry, big fellow. Sweet dreams.",'',()=>{sfx.bonk();b.st='stun'}],[10,"Zzz... honey... zzz..."],[1,"Good. He'll sleep till spring."]];
- say(lines,()=>say([[1,"That's the kitchens behind you, Bramble. Ottercon says the Great Whisk is close. Very close. He went quiet when he said it, dear. Make of that what you will."]],finishBear),true)};
+ say(lines,()=>say([[1,"That's the kitchens behind you. Ottercon says the Great Whisk is close. Very close. He went quiet when he said it, dear. Make of that what you will."]],finishBear),true)};
 const finishBear=()=>{if(RUN.on)return runBossDone();G.scene=1;G.mode='scene';keys.clear();drop();const sx=P.x-24,sy=P.y-20;G.cutF=[P.x-12,P.y-10];G.drawX=()=>drawSable(sx,sy);
  say([[13,"Three of Meringue's best, and you're still standing. The lemon tart job taught you something after all."],[0,"You were there. On the lemon tart job."],[13,"I was a lot of places, fox. Then I wasn't. Somebody made me a promise once, too. The same somebody who made yours.",'',()=>{}],[0,"Wait. Who are you?"],[13,"Later. You'll want your knees for what's next.",'',()=>{G.drawX=null;sfx.shimmer()}]],()=>{G.drawX=null;finishBear2()},true)};
 const finishBear2=()=>l2Card('3-4','Level 3 complete','pie-best-bear',[['Grumble',G.bearFate=='spare'?'Spared':'Bonked']],
@@ -1716,7 +1716,7 @@ const l4Tick=dt=>{l2Tick(dt);G.pdaze=Math.max(0,(G.pdaze||0)-dt);if(G.cloak>0){G
 const useCloak=()=>{if(G.mode!='play')return;if(G.cloak>0){G.cloak=0;G.cloakCd=8;sfx.shimmer();return}if(G.cloakCd>0)return;G.cloak=6;sfx.shimmer();G.zs.push({x:P.x,y:P.y-20,t:0,s:'Shimmer...'})};
 const frogAt=(k,n,pos)=>{if(!G[k]&&Math.hypot(P.x-pos[0],P.y-pos[1])<12){G[k]=true;store('pie-frog-'+n,'1');sfx.croak();G.zs.push({x:pos[0],y:pos[1]-8,t:0,s:'ribbit!'})}};
 const drawFrog=(k,pos)=>{if(!G[k])v.drawImage(FROG,pos[0]-5,pos[1]-9-(!still&&Math.sin(G.t*2.3)>.92?2:0))};
-const lore6=done=>{G.zs.push({x:P.x,y:P.y-18,t:0,s:'Oven mitt!'});const tell=()=>say([[0,"Nana, an oven mitt in the locker. There's a recipe card tucked in the thumb."],[1,"Put it on, dear. With that, you can turn the metal door handles without a sound. And grab hot things, if it comes to that."]],done);
+const lore6=done=>{G.zs.push({x:P.x,y:P.y-18,t:0,s:'Oven mitt!'});const tell=()=>say([[0,"Nana. An oven mitt in the locker. There's a recipe card in the thumb."],[1,"Put it on, dear. With that, you can turn the metal door handles without a sound. And grab hot things, if it comes to that."]],done);
  if(store('pie-lore-6')=='1'){tell();return}store('pie-lore-6','1');loreCard(6,'<i>Lore item 6: a recipe card, tucked in the thumb of an oven mitt</i>Hot cross buns. Always wear the mitt, never your bare paws, however brave you feel. One of you always forgets. The other always reminds. Love, Mum.',
   (g,R)=>{g.drawImage(MITT,48,64,24,27);for(const[x,y]of[[84,70],[100,78]]){R('#3a2a20',x,y,12,10);R('#c98a4b',x+1,y+1,10,8);R('#f3ead2',x+5,y+2,2,6);R('#f3ead2',x+3,y+4,6,2)}},tell)};
 /* ---- 4-1 the ovens ---- */
@@ -1742,8 +1742,8 @@ const OVEN={id:'oven',M:L4.oven,SN:30,H:30,HH:30,SOL:'#OTLDU',OPQ:'#OLDU',bg:'#1
   drawFrog('frog13',FROG13);if(!G.mittGot)v.drawImage(MITT,MITTPOS[0]-4,MITTPOS[1]-10)},
  over(ox,oy){l2Over(ox,oy,'THE OVENS','The Frostmill, 05:31')},
  radarMark(ra,p,q){if((G.t*3|0)%2){ra.fillStyle='#a9b4ff';ra.fillRect(p(9*T)|0,q(0)|0,12,6)}}};
-const OVEN_IN=[[4,"__TIME__"],[4,"Ovens, lad. You'll be warm for once. Mind the grates, and mind your temper when you find out what that machine is for.",'',()=>{G.thistle=(G.thistle||0)+1}],[0,"You know what it's for?"],[4,"I know a lot of things. Thistle out."],[0,"Nana, if this mission goes wrong, who answers for it?"],[1,"Nobody, dear. That's rather the point of a retired fox."],[0,"...That's the second time you've said something like that."],[1,"Then it must be true. Off you go."],[1,"You're out of the kitchens, dear. These are the big bread ovens. They've never gone cold, not once in two hundred years. The Frostmill is very proud of that. It says so on the tins."],[6,"Bramble! The grates in the floor heat up one band at a time. They glow dull red first. Don't be standing on one when it goes bright."],
- [6,"The ovens stand in rows, with grates in front of every row and gaps to slip through. On the east there's a locker room and a warm proving room, behind metal doors. Their handles clank like anything."],[6,"And on the west, behind the ovens, there's the oven lane. It's nothing but grates. I wouldn't."],[0,"Hot floors, loud doors. Got it."]];
+const OVEN_IN=[[4,"__TIME__"],[4,"Ovens, lad. You'll be warm for once. Mind the grates, and mind your temper when you find out what that machine is for.",'',()=>{G.thistle=(G.thistle||0)+1}],[0,"You know what it's for?"],[4,"I know a lot of things. Thistle out."],[0,"Nana. If this mission goes wrong, who answers for it?"],[1,"Nobody, dear. That's rather the point of a retired fox."],[0,"...That's the second time you've said something like that."],[1,"Then it must be true. Off you go."],[1,"You're out of the kitchens. These are the big bread ovens. They haven't gone cold once in two hundred years. The Frostmill is very proud of that. It says so on the tins."],[1,"Objective: the assembly hall, past the ovens. Try not to get baked. Over."],[6,"Bramble! The grates in the floor heat up one band at a time. They glow dull red first. Don't be standing on one when it goes bright."],
+ [6,"The ovens stand in rows, with grates in front of every row and gaps to slip through. On the east there's a locker room and a warm proving room behind metal doors. The handles clank like anything."],[6,"And on the west, behind the ovens, there's the oven lane. Nothing but grates. I wouldn't."],[0,"Hot floors. Loud doors. Copy."]];
 const playLine=()=>{const h=((+store('pie-playtime')||0)/3600);return h>=1.5?`${Math.round(h)} hours on this mountain, lad. My knees would have filed a complaint by now.`:h>=.75?'Most of an afternoon on this mountain, lad. My knees would have filed a complaint.':'Quick work up this mountain, lad. Too quick. Slow down and look around once in a while.'};
 const oven=(first=true)=>{Object.assign(G,{mittGot:0});l2Start(OVEN,first,'frog13',OVEN_IN.map(l=>l[1]=='__TIME__'?[4,playLine()]:l),'Grates glow red before they burn. Metal doors clank unless you find a way to turn them quietly.')};
 const finishOven=()=>l2Card('4-1','The ovens','pie-best-oven',[['Oven mitt',G.mittGot?'Found':'Not found'],['Frogs',G.frog13?'1 of 1':'0 of 1']],
@@ -1758,7 +1758,7 @@ const WORKS={id:'works',M:L4.works,SN:30,H:30,HH:30,SOL:'#MDU',OPQ:'#MDU',bg:'#0
  build:L=>buildL4(L,'works'),goal:()=>'Find the hangar door at the top',
  reset(){Object.assign(G,{graceT:4,clouds:[],flour:G.flourGot?2:0,icing:0,knockCd:0,swing:0,pinCd:0,apl:[],pdaze:0,pst:PRESS.map(()=>0),velAt:null,net:0});toolLab()},
  status:()=>G.pdaze>0?'Squashed flat!':BELT[at(...tile(P))]?'On the belt':null,
- caughtLine:()=>[[1,"They put you on the belt and sent you back to the start, didn't they?"],[0,"Gift-wrapped. With a bow."],[1,"Ride the belts, dear, but mind the presses."]],
+ caughtLine:()=>[[1,"They put you on the belt and sent you back to the start, didn't they?"],[0,"Gift-wrapped. With a bow."],[1,"Ride the belts, dear. Mind the presses."]],
  tick(dt){l4Tick(dt);frogAt('frog14',14,FROG14);if(G.scene)return;
   /* belts carry Bramble along */
   const b=BELT[at(...tile(P))];if(b&&!G.rocket){const s=(b[1]?20:22)*dt,a=b[0]*s,c=b[1]*s;if(a&&free(P.x+a,P.y))P.x+=a;if(c&&free(P.x,P.y+c))P.y+=c}
@@ -1774,7 +1774,7 @@ const WORKS={id:'works',M:L4.works,SN:30,H:30,HH:30,SOL:'#MDU',OPQ:'#MDU',bg:'#0
   if(G.net){v.strokeStyle='#c9b48f';v.lineWidth=1;for(let i=-3;i<=3;i++){v.beginPath();v.moveTo(P.x+i*4,P.y-22);v.lineTo(P.x+i*3,P.y+2);v.stroke();v.beginPath();v.moveTo(P.x-12,P.y-18+i*3+9);v.lineTo(P.x+12,P.y-18+i*3+9);v.stroke()}}
   l2Over(ox,oy,'THE ASSEMBLY HALL','The Frostmill, 05:54')},
  radarMark(ra,p,q){if((G.t*3|0)%2){ra.fillStyle='#a9b4ff';ra.fillRect(p(9*T)|0,q(0)|0,12,6)}}};
-const WORKS_IN=[[14,"Almost at the top, fox. When you get there, we should talk. Family to family."],[0,"I don't have any family."],[14,"Is that what they told you?"],[6,"The assembly hall. This is where they built the... um. Where they build things. Ovens. Normal, regular ovens."],[6,"The belts carry you if you stand on them. The big one up the middle runs straight to the top. The others cross the whole hall sideways, and on the east side every one of them has a dough press over it."],[6,"There are crates on legs along the west wall. You could hide under those, one at a time."],
+const WORKS_IN=[[14,"Almost at the top, fox. When you get there, we should talk. Family to family."],[0,"I don't have any family."],[14,"Is that what they told you?"],[6,"The assembly hall. This is where they built the... um. Where they build things. Ovens. Normal, regular ovens."],[6,"The belts carry you if you stand on them. The big one up the middle goes straight to the top. The others cross the whole hall sideways, and on the east every one has a dough press over it."],[6,"There are crates on legs along the west wall. You could hide under those, one at a time."],
  [6,"Watch the dough presses. Their shadow shows a moment before they slam. You'll be fine. Probably. Just flat."],[0,"Flat is not fine, Ottercon."]];
 const works=(first=true)=>l2Start(WORKS,first,'frog14',WORKS_IN,'Belts carry you. A press\'s shadow shows just before it slams.');
 /* at the hangar door, Velvet is waiting: she knew he'd come this way */
@@ -1801,10 +1801,7 @@ const CHAMBER={id:'chamber',M:L4.chamber,SN:14,H:14,HH:14,SOL:'#R',OPQ:'#R',bg:'
  under(){v.fillStyle='#18211f';v.fillRect(P.x-7,P.y-12,14,14);v.fillStyle='#6a4a30';v.fillRect(P.x-6,P.y-11,12,12);v.fillStyle='#4a3020';v.fillRect(P.x-6,P.y-4,12,2)},
  over(ox,oy){const X=Math.round(P.x),Y=Math.round(P.y);v.fillStyle='#c9a46a';v.fillRect(X-6,Y-9,12,1);v.fillRect(X-6,Y-5,12,1);
   if(G.velIn)drawCat(13*T,7*T+8,Math.PI);const k=G.tkl;
-  if(k&&k.on){/* the feather duster */const a=still?0:Math.sin(G.t*22)*3;v.fillStyle='#5a3d24';v.fillRect(X+8,Y-8+a|0,8,1);for(let i=0;i<4;i++)blob(v,X+7-i,Y-9+a+(i%2?2:-2),2.2,i%2?'#e2654a':'#f0b660');
-   v.font='700 10px "Pixelify Sans",monospace';const W0=120,L=Math.round(ox+vw/2-W0/2),Tt=Math.round(oy+34);v.fillStyle='#101b17e0';v.fillRect(L-6,Tt-16,W0+12,40);
-   v.fillStyle='#dfeadb';v.fillText(`Round ${k.r+1} of 3: TAP FAST!`,L,Tt-4);v.fillStyle='#18211f';v.fillRect(L,Tt,W0,8);v.fillStyle=k.laugh>.75?'#e2654a':'#f0b660';v.fillRect(L+1,Tt+1,Math.round((W0-2)*Math.min(1,k.laugh)),6);
-   v.fillStyle='#a9d0b0';v.fillRect(L,Tt+11,Math.round(W0*(1-k.t/k.dur)),3)}
+  if(k&&k.on){tkDraw(ox,oy,k);return}
   banner(ox,oy,'THE QUESTION ROOM','The Frostmill, 06:12')},radarMark(){}};
 const HOLD={id:'hold',M:L4.hold,SN:14,H:14,HH:14,SOL:'#I',OPQ:'#',bg:'#0c0a0e',knock:false,tools:false,pin:false,apples:false,soft:'',
  LIGHTS:[[7,7,40,1,'#c8d0ff'],[12,5,30,.6]],routes:[],homes:[],sets:[],start:[7*T,7*T+8],warm:[],dump:-1,
@@ -1812,6 +1809,40 @@ const HOLD={id:'hold',M:L4.hold,SN:14,H:14,HH:14,SOL:'#I',OPQ:'#',bg:'#0c0a0e',k
  tick(dt){l4Tick(dt);P.mv=0},under(){},
  over(ox,oy,dt){const o=G.ott;if(o){o.a+=Math.max(-dt*1.2,Math.min(dt*.9,o.to-o.a));const a=Math.max(.06,o.a);v.globalAlpha=a;v.drawImage(OTTER,Math.round(o.x-6),Math.round(o.y-16));v.globalAlpha=1;if(a<.9&&!still){v.fillStyle='#e6f6fb';for(let i=0;i<4;i++)v.fillRect(o.x-6+Math.random()*12|0,o.y-16+Math.random()*16|0,1,2)}}
   if(G.cloakShow&&!still){v.globalAlpha=.25+Math.sin(G.t*6)*.1;blob(v,P.x,P.y-8,10,'#9fd8e8');v.globalAlpha=1}banner(ox,oy,'HOLDING CELL','The Frostmill, 06:40')},radarMark(){}};
+/* the tickle close-up: a big interrogation shot over the whole room while the rounds run */
+let TKB=null,TKC=null;
+const tkDraw=(ox,oy,k)=>{if(!TKB){TKB=scale2x(BIG.sit);TKC=scale2x(scale2x(CATS))}
+ const X=Math.round(ox),Y=Math.round(oy),h=Math.round(vh*.6),lf=Math.min(1,k.laugh),t=G.t,sh=still?0:lf*3+1;
+ const R=(c,x,y,w,hh)=>{v.fillStyle=c;v.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(hh))};
+ R('#07060a',X,Y,vw,vh);
+ /* one bare bulb and its cone of light */
+ const cx=X+vw*.46;v.globalAlpha=.16;v.fillStyle='#ffe0a0';v.beginPath();v.moveTo(cx-6,Y+20);v.lineTo(cx+6,Y+20);v.lineTo(cx+vw*.38,Y+h);v.lineTo(cx-vw*.38,Y+h);v.fill();v.globalAlpha=1;
+ R('#3a3a3a',cx-1,Y,2,16);R('#18211f',cx-5,Y+15,10,6);R('#ffe9b0',cx-3,Y+17,6,4);
+ R('#14121a',X,Y+h-10,vw,10);R('#1e1a24',X,Y+h-10,vw,1);
+ /* the chair */
+ const bx=Math.round(X+vw*.3+(still?0:Math.sin(t*31)*sh)),by=Math.round(Y+h-10-TKB.height+4+(still?0:Math.abs(Math.sin(t*17))*sh*.6));
+ R('#18211f',bx-6,by+18,TKB.width+12,TKB.height-14);R('#6a4a30',bx-4,by+20,TKB.width+8,TKB.height-18);R('#4a3020',bx-4,Y+h-14,6,6);R('#4a3020',bx+TKB.width-2,Y+h-14,6,6);
+ /* his tail can't help wagging */
+ const tw=still?0:Math.sin(t*(6+lf*14))*(4+lf*10);for(let i=0;i<5;i++)blob(v,bx-6-i*5,by+TKB.height-20-i*3+tw*i/5,6-i*.4,i==4?'#fff8e4':'#e07a2e');
+ v.drawImage(TKB,bx,by);
+ R('#18211f',bx-3,by+30,TKB.width+6,5);R('#c9a46a',bx-2,by+31,TKB.width+4,3);R('#18211f',bx-3,by+46,TKB.width+6,5);R('#c9a46a',bx-2,by+47,TKB.width+4,3);
+ /* Velvet, looming, with the duster */
+ const vx=Math.round(X+vw*.72),vy=Math.round(Y+h-10-TKC.height);v.save();v.translate(vx+TKC.width,0);v.scale(-1,1);v.drawImage(TKC,0,vy);v.restore();
+ const fx=bx+TKB.width*.55+(still?0:Math.sin(t*24)*7),fy=by+TKB.height*.62+(still?0:Math.cos(t*19)*5);
+ v.strokeStyle='#18211f';v.lineWidth=4;v.beginPath();v.moveTo(vx+4,vy+TKC.height*.55);v.lineTo(fx+8,fy);v.stroke();v.strokeStyle='#8a5a34';v.lineWidth=2;v.stroke();
+ for(let i=0;i<7;i++){const a=i/7*6.28+(still?0:t*9);blob(v,fx+Math.cos(a)*6,fy+Math.sin(a)*5,4.2,'#18211f')}
+ for(let i=0;i<7;i++){const a=i/7*6.28+(still?0:t*9);blob(v,fx+Math.cos(a)*6,fy+Math.sin(a)*5,3.2,i%2?'#e2654a':'#f0b660')}
+ /* giggles */
+ v.textAlign='center';if(lf>.15){const words=lf>.8?['HA HA HA!','HAHAHA!','STOP!']:lf>.5?['ha ha!','hee hee!','pfft!']:['hee!','heh...','mmf!'];v.font='700 '+(lf>.8?14:11)+'px "Pixelify Sans",monospace';
+  for(let i=0;i<(lf>.6?3:2);i++){const wx=bx+TKB.width/2+Math.sin(t*1.7+i*2.1)*34,wy=by-12-((t*22+i*19)%34);v.fillStyle='#18211f';v.fillText(words[(i+(t*1.3|0))%words.length],wx+1,wy+1);v.fillStyle=lf>.8?'#ffb4a0':'#ffe6a0';v.fillText(words[(i+(t*1.3|0))%words.length],wx,wy)}}
+ if(lf>.55&&!still){R('#9fd8ff',bx+TKB.width-4,by+6+(t*40%12),2,3);R('#9fd8ff',bx+6,by+4+(t*33%10),2,3)}
+ /* Velvet's question, the meter and the prompt */
+ v.font='700 10px "Pixelify Sans",monospace';v.fillStyle='#b9a8e8';v.fillText('“'+TK_Q[k.r][0]+'”',X+vw/2,Y+h+16);
+ const W0=Math.round(vw*.78),L=Math.round(X+(vw-W0)/2),Ty=Y+h+26;v.fillStyle='#dfeadb';v.font='700 9px "Pixelify Sans",monospace';v.fillText('ROUND '+(k.r+1)+' OF 3 · LAUGHTER',X+vw/2,Ty);
+ R('#18211f',L,Ty+4,W0,12);R('#2a2320',L+1,Ty+5,W0-2,10);R(lf>.75?'#e2654a':'#f0b660',L+1,Ty+5,(W0-2)*lf,10);R('#ffffff30',L+1,Ty+5,(W0-2)*lf,3);
+ R('#18211f',L,Ty+19,W0,5);R('#a9d0b0',L+1,Ty+20,(W0-2)*(1-k.t/k.dur),3);
+ const pulse=still?1:1+.12*Math.sin(t*14);v.save();v.translate(X+vw/2,Ty+46);v.scale(pulse,pulse);v.font='700 18px "Pixelify Sans",monospace';v.fillStyle='#18211f';v.fillText('TAP! TAP! TAP!',1,1);v.fillStyle=lf>.75?'#ff8a70':'#ffd27a';v.fillText('TAP! TAP! TAP!',0,0);v.restore();
+ v.font='700 8px "Pixelify Sans",monospace';v.fillStyle='#8d978f';v.fillText('Tap anywhere to keep a straight face',X+vw/2,Ty+62);v.textAlign='left'};
 const TK_Q=[["Question one. Who sent you?","Hah... ha... the Woodland Council. Everyone knows that.","The Council. Twelve old animals who haven't missed a banquet in forty years. And who bakes for those banquets, fox? Have you ever asked?"],
  ["Question two. Who's on the other end of that radio?","Nobody! A... a kind old lady. She knits.","Funny. We knew you were coming days before you set paw in the snow. Somebody sent us a very polite note. Never mind who."],
  ["Last one. Why are you really here, Bramble?","To stop the glaze. To keep the forest safe.","Safe. That's what they all say. The Council says it, the mill says it, it's printed on every pie box. Nobody ever says safe for whom."]];
@@ -1820,15 +1851,15 @@ V.addEventListener('pointerdown',()=>{if(G.tkl?.on){tkTap();drop()}});
 addEventListener('keydown',e=>{if(G.tkl?.on&&G.mode=='play'){if(!e.repeat)tkTap();e.preventDefault();e.stopImmediatePropagation()}},true);
 const tkRound=i=>{say([[7,TK_Q[i][0]]],()=>{show(false);$('hint').hidden=true;G.tkl={on:1,r:i,t:0,dur:8,laugh:0,rate:[.32,.4,.46][i]}},true)};
 const tkEnd=talked=>{const i=G.tkl.r;G.tkl=null;if(talked){G.talked=1;store('pie-talked','1');
-  say([[0,"HA HA HA! Okay! Okay! Nana Hedge! She's on the radio! She tells me where to go!"],[7,"Nana Hedge. A sweet old hedgehog on the radio, sending a retired spy up a mountain in the snow. That's a very generous grandmother, Bramble."]],tkAfter,true);return}
+  say([[0,"HA HA HA! Okay! OKAY! Nana Hedge! She's on the radio! She tells me where to go!"],[7,"Nana Hedge. A sweet old hedgehog on the radio, sending a retired spy up a mountain in the snow. That's a very generous grandmother, Bramble."]],tkAfter,true);return}
  say([[0,TK_Q[i][1]],[7,TK_Q[i][2]]],()=>{if(i<2)tkRound(i+1);else{G.talked=0;store('pie-talked','0');tkAfter()}},true)};
 const tkAfter=()=>say([[7,G.talked?"Meringue says we're the ones pulling the strings now. That this time we're holding the rolling pin. I just wonder sometimes whose kitchen we're standing in...":"You're tougher than you look, old fox. Meringue says we're the ones pulling the strings now. That this time we're holding the rolling pin. I just wonder sometimes whose kitchen we're standing in..."],
  [7,"Forget it. Cats talk too much when they're tired."],[7,"That bandana. I've seen one just like it."],[0,"Where?"],[7,"Somewhere I shouldn't have. Boys! Take him to the holding cell."]],holdCell,true);
 const chamber=(first=true)=>{clear();useLevel(CHAMBER);Object.assign(G,{scene:0,bonks:0,nut:null,vel:null,orc:null,owl:null,bear:null,tkl:null,velIn:1,talked:0,pinGot:false});reset();
- Object.assign(G,{time:0,caught:0,seen:0,told:0,rings:[],zs:[],mode:'play',hint:0,quick:false,banner:4});show(false);snap();const fate=store('pie-boss-cat');G.cutF=[11*T,7*T+8];
+ Object.assign(G,{time:0,caught:0,seen:0,told:0,rings:[],zs:[],mode:'play',hint:0,quick:false,banner:0});show(false);snap();const fate=store('pie-boss-cat');G.cutF=[11*T,7*T+8];
  say([[0,"Ugh... my head. Where...?"],[7,fate=='spare'?"Morning, fox. You let me go in the granary, so I asked to be the one who talks to you. I remember everything, remember?":fate=='bonk'?"Morning, fox. I still have a lump from your rolling pin. I thought we'd talk about that.":"Morning, fox. We never did finish our game."],
-  [7,"This is a feather duster. I'm going to ask you three questions. And while you think about your answers..."],[0,"You wouldn't."],[7,"Whiskers to tail, Bramble."],
-  [1,"Bramble, dear, tap as fast as you can to hold it in. Don't let her make you laugh!"],[1,"And if you can't, dear, that's all right. The mission goes on either way. Just... differently."]],()=>tkRound(0),true)};
+  [7,"This is a feather duster. I'm going to ask you three questions. And while you think about your answers..."],[0,"You wouldn't."],[7,"Whiskers to tail, Bramble."],[7,"Oh, and tap as hard as you like. I can see your thumb from here."],
+  [1,"Bramble! Tap as fast as you can. Hold it in. Don't let her make you laugh!"],[1,"And if you crack, dear... the mission goes on. It just goes on differently. Remember that."]],()=>tkRound(0),true)};
 const holdCell=()=>{useLevel(HOLD);reset();G.velIn=0;show(false);G.mode='play';G.ott={x:8.5*T,y:7*T+8,a:0,to:0};G.cutF=[7.5*T,7*T+8];
  const B=store('pie-boss-cat');say([[0,"A holding cell. No rolling pin. No flour. Not even my basket."],[0,"Well, Bramble. You've been in worse. Probably."],
   [6,"Psst. Bramble. Don't scream.",'',()=>{sfx.shimmer();G.ott.to=.25}],[0,"Ottercon? Where are you?"],[6,"Right next to you!",'',()=>{G.ott.to=1;sfx.shimmer()}],
@@ -1850,7 +1881,7 @@ const WHISKLV={id:'whisk',M:L4.whisk,SN:24,H:24,HH:24,SOL:'#BU',OPQ:'#BU',bg:'#0
  reset(){Object.assign(G,{graceT:4,clouds:[],flour:G.flourGot?3:0,cream:G.canGot?3:0,icing:0,knockCd:0,swing:0,pinCd:0,apl:[],rocket:null,splats:[],pies:[],cloak:0,cloakCd:0,pdaze:0,boxCd:0,
    wh:{x:WWP[0][0],y:WWP[0][1],ang:0,st:'walk',wp:1,see:0,t:0,vent:9,chg:8,fire:1,step:0,fs:0}});toolLab()},
  status:()=>{const w=G.wh;return G.rocket?'Steering the cream':G.cloak>0?'Cloaked '+Math.ceil(G.cloak):!w?null:w.st=='vent'?'It\'s venting! Bonk its knees!':w.st=='blind'?'It\'s blind! Bonk it!':w.st=='charge'?'The bowl is open!':w.see>.3?'The lamp sees you!':G.cloakCd>0?'Cloak charging':null},
- caughtLine:()=>[[6,"Splat! Bramble, keep moving when its lamp is on you. It aims where you're standing."],[0,"Cream in my ears. Wonderful."]],
+ caughtLine:()=>[[6,"Splat! Bramble, keep moving when its lamp is on you. It aims where you're standing."],[0,"Cream in my ears. Perfect."]],
  tick(dt){l4Tick(dt);whisk(dt)},
  under(){for(const q of G.splats)if(!q.trail){v.globalAlpha=Math.min(1,(30-q.t)/4);blob(v,q.x,q.y,6,'#e6dfcc');blob(v,q.x-2,q.y-1,3,'#fffaf0');v.globalAlpha=1}
   for(const q of G.splats)if(q.trail){v.globalAlpha=1-q.t/1.2;v.fillStyle='#fffaf0';v.fillRect(q.x|0,q.y|0,2,2);v.globalAlpha=1}
@@ -1898,10 +1929,10 @@ const whisk=dt=>{const w=G.wh;if(!w||G.mode!='play'||G.scene)return;w.fire=Math.
   else if(op(R.x,R.y)||R.x<2||R.x>W*T-2||R.y<2||R.y>H*T-2||R.t>7)pop()}};
 /* the masked stranger drops in, holds the Whisk's leg, and the mask comes off: Sable, Bramble's old partner */
 const sableHelps=w=>{G.scene=1;G.mode='scene';keys.clear();drop();const sx=w.x-22,sy=w.y+4;G.cutF=[(w.x+P.x)/2,(w.y+P.y)/2];G.drawX=()=>drawSable(sx,sy);
- say([[13,"Its knee's still loose. Let me."],[0,"You again!"],[13,"Somebody has to hold its leg while you work. It's what partners do.",'',()=>{sfx.clang()}],[13,"There. We're square now, Bramble.",'',()=>{G.sableKnown=1;sfx.shimmer()}],[0,"Sable? They said you went through the ice on the lemon tart job."],[13,"I did. Somebody fished me out and gave me a mask and a list of chores. I'm done with chores."],[6,"Bramble! The lamp's cracked! When it stops in the middle to launch, the bowl on top opens. Cream cans on the east shelf. Steer one right into the bowl!"],[13,"Go on. The bowl. I'll be around.",'',()=>{G.drawX=null}]],()=>{G.drawX=null;G.scene=0;w.st='go';G.zs.push({x:w.x,y:w.y-52,t:0,s:'LEG JAMMED!'})},true)};
+ say([[13,"Its knee's still loose. Let me."],[0,"You again!"],[13,"Somebody has to hold its leg while you work. It's what partners do.",'',()=>{sfx.clang()}],[13,"There. We're square now, Bramble.",'',()=>{G.sableKnown=1;sfx.shimmer()}],[0,"Sable? They said you went through the ice on the lemon tart job."],[13,"I did. Somebody fished me out, gave me a mask and a list of chores. I'm done with chores."],[6,"Bramble! The lamp's cracked! When it stops in the middle to launch, the bowl on top opens. Cream cans on the east shelf. Steer one right into the bowl!"],[13,"Go on. The bowl. I'll be around.",'',()=>{G.drawX=null}]],()=>{G.drawX=null;G.scene=0;w.st='go';G.zs.push({x:w.x,y:w.y-52,t:0,s:'LEG JAMMED!'})},true)};
 const bonkWhisk=()=>{const w=G.wh;if(!w||Math.hypot(w.x-P.x,w.y-P.y)>28)return;
  if(G.whPh==1&&w.st=='vent'){G.whHits++;goal();sfx.clang();sfx.bonk();G.zs.push({x:w.x,y:w.y-30,t:0,s:'CLANG!'});w.st='stun';w.t=1.2;w.vent=12;
-  if(G.whHits>=2){G.whPh=2;G.whHits=0;goal();say([[6,"Its knees are bent! It can't kneel to vent any more. Now the lamp, Bramble. Throw flour right on it. There's a flour crate on the west wall."],[6,"While it's blind, bonk it!"]])}else whSay('KNEE DAMAGE.');return}
+  if(G.whHits>=2){G.whPh=2;G.whHits=0;goal();say([[6,"Its knees are bent! It can't kneel to vent any more. Now the lamp, Bramble. Flour, right on it. There's a flour crate on the west wall."],[6,"While it's blind, bonk it!"]])}else whSay('KNEE DAMAGE.');return}
  if(G.whPh==2&&w.st=='blind'){G.whPh=3;goal();sfx.clang();sfx.bonk();G.zs.push({x:w.x,y:w.y-30,t:0,s:'CLANG!'});w.st='stun';w.t=1.5;w.chg=6;
   sableHelps(w);return}
  sfx.thunk();G.zs.push({x:w.x,y:w.y-30,t:0,s:'clonk'});if(eyeOn(w)){w.ang=Math.atan2(P.y-w.y,P.x-w.x);w.see=Math.max(w.see,.7)}};
@@ -1922,13 +1953,13 @@ const whiskStage=(first=true)=>{clear();useLevel(WHISKLV);Object.assign(G,{whPh:
  Object.assign(G,{time:0,caught:0,seen:0,told:0,rings:[],zs:[],mode:'play',hint:first?10:0,quick:false,banner:5.2});show(true);
  $('hint').textContent='Bonk its knees while it vents steam. Keep moving when its lamp is on you. Your Kasumi cloak is in the item slot.';snap();
  if(first){G.scene=1;G.cutF=[10*T,8*T];say([[0,"The hangar. And that... is a very big whisk. With legs."],[0,"It can throw a pie anywhere in the forest. Anywhere at all."]],()=>{G.scene=0;
-  say([[6,"Bramble, it's me. That's the Great Whisk. It walks, it sees with the lamp on its front, and it lobs a pie wherever it sees you standing."],[0,"How do you know so much about it?"],
-   [6,"Because... because I helped build it. They told me it was for the Council. A warm pie at every den in the forest, by morning, even in a blizzard. Disaster relief!"],
+  say([[6,"Bramble, it's me. That's the Great Whisk. It walks. It sees with the lamp on its front. And it lobs a pie wherever it sees you standing."],[0,"How do you know so much about it?"],
+   [6,"Because... because I helped build it. They told me it was for the Council. A warm pie at every den in the forest by morning, even in a blizzard. Disaster relief!"],
    [6,"Nobody said anything about what might be in the pies."],[0,"Nobody ever does, Ottercon."],
-   [6,"Right. Okay. Listen. When it overheats, it kneels down to vent steam. Get close and bonk its knees with the rolling pin!"],[6,"And your Kasumi cloak works on its lamp too. Tap it in your item slot."],[1,"Go carefully, dear."]])},true)}};
+   [6,"Right. Okay. Listen. When it overheats, it kneels to vent steam. Get close and bonk its knees!"],[6,"And the Kasumi cloak fools its lamp too. Tap it in your item slot."],[1,"Go carefully, dear."]])},true)}};
 const whiskDown=()=>{G.scene=1;G.mode='scene';keys.clear();drop();const w=G.wh;w.st='down';sfx.down();G.cutF=[(w.x+P.x)/2,(w.y+P.y)/2];
- say([[0,"It's full of cream. Every gear in it.",'',()=>sfx.splat()],[0,"...It's gone quiet."]],()=>say([[6,"You did it! The Great Whisk is down!"],[6,"I built a pie cannon, Bramble. I thought it was a delivery van. Some engineer I am."],[6,"They showed me drawings of it handing out bread in a blizzard. I believed them because I wanted to. That's the worst part. I wanted to."],[6,"I'm keeping every envelope they sent me. Every single one. In case somebody ever asks."],[0,"You also built the cloak that got me out of a cell. Call it even."],
-  [1,"Well done, dear. Now, the control room above the hangar. Whoever was running that machine is still up there."]],finishWhisk),true)};
+ say([[0,"It's full of cream. Every gear in it.",'',()=>sfx.splat()],[0,"...It's gone quiet."]],()=>say([[6,"You did it! The Great Whisk is down!"],[6,"I built a pie cannon, Bramble. I thought it was a delivery van. Some engineer I am."],[6,"They showed me drawings of it handing out bread in a blizzard. I believed them because I wanted to. That's the worst part. I wanted to."],[6,"I'm keeping every envelope they ever sent me. Every single one. In case somebody asks."],[0,"You also built the cloak that got me out of a cell. Call it even."],
+  [1,"Good work, dear. Now the control room above the hangar. Whoever was running that machine is still up there."]],finishWhisk),true)};
 const finishWhisk=()=>l2Card('4-4','Level 4 complete','pie-best-whisk',[['Splatted',G.caught]],
  G.caught==0?'Your codename is Clean Plate. Not a drop of cream on you.':G.caught<3?'Your codename is Cream Puff. Lightly frosted.':'Your codename is Trifle. Layers and layers of cream.',['Next: The control room',()=>go(nth('5-1'))],['Face the Whisk again',()=>whiskStage(false)]);
 /* drawing level 4 */
@@ -1999,7 +2030,7 @@ const KEYLV={id:'keys',M:L5.keys,SN:16,H:16,HH:16,SOL:'#CSOTU',OPQ:'#CSOU',bg:'#
  caughtLine:()=>[[4,"Caught, lad? They walked you out and handed you a crumpet. Soft, this crew."],[0,"It was a good crumpet."],[4,"Back to the locks. And mind that butter. It won't wait for you."]],
  tick(dt){l4Tick(dt);frogAt('frog15',15,FROG15);G.lockCd=Math.max(0,G.lockCd-dt);
   if(!G.keyGot&&Math.hypot(P.x-KEYP[0],P.y-KEYP[1])<14){G.keyGot=1;G.kT=0;sfx.pie();G.zs.push({x:P.x,y:P.y-22,t:0,s:'Butter key!'});goal();
-   if(!G.keyTold){G.keyTold=1;say([[0,"A key. Made of butter. Of course it is."],[4,"Told you, lad. Three locks. Think about what butter does."]])}return}
+   if(!G.keyTold){G.keyTold=1;say([[0,"A key. Made of butter. Of course."],[4,"Told you, lad. Three locks. Think about what butter does."]])}return}
   if(G.keyGot){const tg=P.x<4*T?-1:P.x>16*T?1:0;G.kT+=Math.max(-.2*dt,Math.min(.2*dt,tg-G.kT))}
   LOCKS.forEach((l,i)=>{if(G.lockDone[i]||Math.hypot(P.x-l.x,P.y-(3*T+8))>14||G.lockCd>0)return;G.lockCd=1.5;
    if(!G.keyGot){G.zs.push({x:P.x,y:P.y-20,t:0,s:'Locked. It needs a key.',m:1});return}
@@ -2009,12 +2040,12 @@ const KEYLV={id:'keys',M:L5.keys,SN:16,H:16,HH:16,SOL:'#CSOTU',OPQ:'#CSOU',bg:'#
   if(!G.keyGot){v.fillStyle='#18211f';v.fillRect(KEYP[0]-6,KEYP[1]-6,12,10);v.fillStyle='#6a4a30';v.fillRect(KEYP[0]-5,KEYP[1]-5,10,8);drawKey(KEYP[0],KEYP[1]-3,'soft')}drawFrog('frog15',FROG15)},
  over(ox,oy){if(G.keyGot&&G.mode=='play')drawKey(P.x,P.y-24,kShape(G.kT));l2Over(ox,oy,'THE CONTROL ROOM','The Frostmill, 07:31')},
  radarMark(ra,p,q){LOCKS.forEach((l,i)=>{ra.fillStyle=G.lockDone[i]?'#5aa86a':l.col;ra.fillRect(p(l.x)-3|0,q(2*T)|0,6,4)})}};
-const KEY_IN=[[4,"Lad. Thistle here. Listen close, there isn't much time."],[0,"Sergeant? Where's Nana?"],[4,"Hedge's line is all static. Mountains. Old frequencies. You know how it is."],
- [4,"The Whisk is down, but the launch isn't. Somebody means to send its pies to every Council den by morning. It can only be stopped from this control room."],
- [4,"Three locks on the console, one key. The crew keep it on the shift manager's chair. And lad... the key is made of butter."],[0,"Of course it is."],
- [4,"Butter sets hard in the cold and goes runny by the ovens. Each lock wants it a different way. Freezer on the west, ovens on the east. Be quick between them."],[4,"You always were good with your paws, lad. Thistle out."]];
+const KEY_IN=[[4,"Lad. Thistle here. Listen close. There isn't much time."],[0,"Sergeant? Where's Nana?"],[4,"Hedge's line is all static. Mountains. Old frequencies. You know how it is."],
+ [4,"The Whisk's down, but the launch isn't. Somebody means to send its pies to every Council den by morning. Only this control room can stop it."],
+ [4,"Three locks on the console. One key. The crew keep it on the shift manager's chair. And lad... it's made of butter."],[0,"Made of butter."],
+ [4,"Butter sets hard in the cold and goes runny by the ovens. Each lock wants it a different way. Freezer on the west, ovens on the east. Move fast between them."],[4,"You always had good paws, lad. Thistle out."]];
 const keysStage=(first=true)=>{G.thistle=(G.thistle||0)+1;G.thIn=0;Object.assign(G,{keyGot:0,keyTold:0,lockDone:[0,0,0]});l2Start(KEYLV,first,'frog15',KEY_IN,'The key changes shape with the warmth. Match it to the shape on each lock.');goal()};
-const finishKeys=()=>{G.scene=1;G.mode='scene';keys.clear();drop();say([[4,"That's all three, lad. Sequence accepted."],[0,"So the launch is stopped?"],[4,"It's stopped being a problem. Get yourself up to the gantry. I'll meet you at the top."],
+const finishKeys=()=>{G.scene=1;G.mode='scene';keys.clear();drop();say([[4,"That's all three, lad. Sequence accepted."],[0,"So the launch is stopped?"],[4,"It's stopped being a problem. Get up to the gantry. I'll meet you at the top."],
   [3,"Bra... Bramble... d-don't... the ke-ke-key..."],[0,"Nana?"],[4,"Static, lad. Just static. Up you go."]],
  ()=>l2Card('5-1','The control room','pie-best-keys',[['Frogs',G.frog15?'1 of 1':'0 of 1']],G.seen==0?'Your codename is Butterfingers. Meant kindly. Not a smear.':G.caught==0?'Your codename is Melted. A little soft, never caught.':'Your codename is Spread Thin. But you got there.',
   ['Next: The gantry',()=>go(nth('5-2'))],['Try the locks again',()=>keysStage(false)]))};
@@ -2040,11 +2071,11 @@ const GANTLV={id:'gant',M:L5.gant,SN:30,H:30,HH:30,SOL:'#~DU',OPQ:'#DU',bg:'#080
  over(ox,oy,dt){if(G.merSeen&&G.merSeen<1)G.merSeen+=dt*.6;for(const s of SPOTS){const[x,y]=spotAt(s);v.globalAlpha=.16;blob(v,x,y,s.ax?21:17,'#fff2c4');v.globalAlpha=.1;blob(v,x,y,11,'#ffffff');v.globalAlpha=1}
   l2Over(ox,oy,'THE GANTRY','The Frostmill, 07:48')},
  radarMark(ra,p,q){ra.fillStyle='#f0b66088';for(const s of SPOTS){const[x,y]=spotAt(s);ra.fillRect(p(x)-3|0,q(y)-3|0,6,6)}if((G.t*3|0)%2){ra.fillStyle='#a9b4ff';ra.fillRect(p(9*T)|0,q(0)|0,12,6)}}};
-const GANT_IN=[[4,"Families are a funny thing, lad. You don't choose them, and they don't always choose you back.",'',()=>{G.thistle=(G.thistle||0)+1}],[4,"The gantry's above the hangar floor, lad. Catwalks round the edge, and a crane rail straight across the middle."],[4,"There are searchlights on the floor, sweeping up at the walkways. Stay out of them. They don't need long."],
+const GANT_IN=[[4,"Families are a funny thing, lad. You don't choose them, and they don't always choose you back.",'',()=>{G.thistle=(G.thistle||0)+1}],[4,"The gantry's above the hangar floor, lad. Catwalks round the edge. A crane rail straight across the middle."],[4,"Searchlights on the floor, sweeping up at the walkways. Stay out of them. They don't need long."],
  [6,"Bramble? It's Ottercon! Who's that on your channel? I don't know that frequency."],[4,"An old instructor, son. Go back to your cartoons."],[6,"...Okay. Be careful, Bramble. Something's moving down in the hangar. Something big."]];
 const gant=(first=true)=>{G.thistle=(G.thistle||0)+1;G.thIn=0;l2Start(GANTLV,first,'frog16',GANT_IN,'Searchlights sweep the walkways from below. Crates, the basket and the cloak keep you hidden.')};
 const finishGant=()=>{G.scene=1;G.mode='scene';keys.clear();drop();G.cutF=[10*T,16*T];
- say([[0,"There it is. The Great Whisk."],[0,"They've scraped every drop of cream out of it. New plates on the legs. A new lamp."],[0,"And the bowl's full. Pies. Hundreds of pies, all glazed."],
+ say([[0,"There it is. The Great Whisk."],[0,"They've scraped it clean. New plates on the legs. A new lamp."],[0,"And the bowl's full. Pies. Hundreds of them. All glazed."],
   [0,"Someone's climbing into the cockpit. White fur...",'',()=>{G.merSeen=.01}],[4,"Don't dawdle, lad. Up the stairs. I'm waiting at the top."]],
   ()=>l2Card('5-2','The gantry','pie-best-gant',[['Frogs',G.frog16?'1 of 1':'0 of 1']],G.seen==0?'Your codename is Lights Out. Not one beam touched you.':G.caught==0?'Your codename is Spotlight. Seen, never caught.':'Your codename is Centre Stage. Take a bow.',
    ['Next: Old frequencies',()=>go(nth('5-3'))],['Sneak in again',()=>gant(false)]),true)};
@@ -2061,14 +2092,14 @@ const BALLV={id:'bal',M:L5.bal,SN:12,H:12,HH:12,SOL:'#W',OPQ:'#',bg:'#080a0c',kn
 const balStage=()=>{clear();useLevel(BALLV);Object.assign(G,{scene:1,merOn:0,thIn:0,nut:null,vel:null,orc:null,owl:null,bear:null});reset();
  Object.assign(G,{time:0,caught:0,seen:0,told:0,rings:[],zs:[],mode:'play',hint:0,quick:false,banner:4});show(false);snap();G.cutF=[10*T,7*T];const talked=store('pie-talked')=='1';
  say([[0,"Sergeant? You said you'd meet me at the top."],[4,"And here I am, lad. Right on time.",'',()=>{G.thIn=1}],[0,"I always pictured you taller."],
-  [4,"Everybody pictures their instructors taller. Tell me something, lad. In all your years, did I ever once train you?"],[0,"Of course you did. Basic training. The obstacle course."],
+  [4,"Everybody pictures their instructors taller. Tell me something, lad. In all your years, did I ever once train you?"],[0,"Of course you did. Basic. The obstacle course."],
   [4,"Did I? What colour was my scarf? Which eye was the patch on?"],[0,"...I don't remember."],[4,"No. Because there never was a Sergeant Thistle. Just a voice on the radio that knew which buttons to press.",'',()=>{G.merOn=1;sfx.shimmer()}],
-  [11,"Hello, Bramble."],[0,"Meringue."],[11,"The eyepatch changed eyes every single call. I kept waiting for you to say something. You never did. Sweet."],
-  [0,"The locks. The butter key. That didn't stop the launch, did it?"],[11,"It armed it. Three locks, one key, and a paw patient enough to carry butter from a freezer to an oven. My crew have paws like oven gloves. I needed a spy."],
-  [11,"By morning the Great Whisk sends a pie to every Council den in the forest. Glazed. They wanted a banquet. Let them have one."],[11,"And I don't even need to launch it, brother. I just need them to know I can."],[0,"That's what the Guild said about the glaze."],[11,"Then I learned from the best."],[0,"Why would I ever help you?"],
-  [11,"You already have. Since the cabin. Do you know who told us which night you were coming? Not Velvet. A very polite letter, sealed with a whisk and a quill."],[11,"Somebody wanted you to reach me. Doesn't any of this feel familiar? They ran you up this mountain like they ran you round that cabin. Every step was in somebody's recipe."],[11,"And you've been picking up Mum's recipe cards all the way up. Thank you for those."],[0,"Mum's?"],
-  [11,"...Wait."],[11,"You don't know. You actually don't know."],[0,"Know what?"],[11,"Same ears. Same nose. Same bandana. Hello, brother.",'',()=>{G.close=1;G.quiet=1}],[0,"..."],[0,"Mum. You knew her?"],[11,"Longer than you did. She baked for the Frostmill. Then the Guild asked her for a glaze that only harms the animals it's made for, and she said no."],[11,"They sent her away that winter. They split us up the same week. You went to a family with a cabin and a warm stove. I went to the snow."],[0,"I didn't know. I didn't know any of it."],[11,"No. They made very sure of that.",'',()=>{G.close=0;G.quiet=0}],[0,"That's... that's not..."],
-  [11,"Oh, this is wonderful. The Council's finest spy, walked up a mountain by a voice on the radio, to finish his own sister's work."],
+  [11,"Hello, Bramble."],[0,"Meringue."],[11,"The eyepatch changed eyes every single call. I kept waiting for you to notice. You never did. It was almost sweet."],
+  [0,"The locks. The butter key. That didn't stop the launch, did it?"],[11,"It armed it. Three locks, one key, and paws patient enough to carry butter from a freezer to an oven. My crew have paws like oven gloves. I needed a spy."],
+  [11,"By morning the Great Whisk sends a pie to every Council den in the forest. Glazed. They wanted a banquet. Let them have one."],[11,"And I don't even need to fire it, brother. I just need them to know I can."],[0,"That's what the Guild said about the glaze."],[11,"Then I learned from the best."],[0,"Why would I ever help you?"],
+  [11,"You already have. Since the cabin. Want to know who told us which night you were coming? Not Velvet. A very polite letter, sealed with a whisk and a quill."],[11,"Somebody wanted you to reach me. Doesn't it feel familiar? They ran you up this mountain the way they ran you round that cabin. Every step you took was written in somebody's recipe."],[11,"And all the way up, you've been picking up Mum's recipe cards. Thank you for those."],[0,"Mum's?"],
+  [11,"...Wait."],[11,"You don't know. You really don't know."],[0,"Know what?"],[11,"Same ears. Same nose. Same bandana. Hello, brother.",'',()=>{G.close=1;G.quiet=1}],[0,"..."],[0,"Mum. You knew her?"],[11,"Longer than you did. She baked for the Frostmill. Then the Guild asked her for a glaze that only hurts the animals it's made for. She said no."],[11,"They sent her away that winter, and split us up the same week. You went to a family with a cabin and a warm stove. I went to the snow. I've been cold ever since, brother. I'm tired of being cold."],[0,"I didn't know. I didn't know any of it."],[11,"No. They made very sure of that.",'',()=>{G.close=0;G.quiet=0}],[0,"That's... that's not..."],
+  [11,"Oh, this is perfect. The Council's finest spy, walked up a mountain by a voice on the radio, to finish his own sister's work."],
   [11,talked?"Velvet told me all about your Nana Hedge. Ask her where she's calling from, brother. Ask her what she had for breakfast.":"And that Nana Hedge of yours. Ask her where she's calling from, brother. Ask her what she had for breakfast."],
   [1,"Bramble! Don't listen to her! Stop that machine, dear!"],[11,"There she is. Right on cue. She always is, isn't she?"],[11,"If you want to stop the Whisk, come down to the hangar and stop me in it.",'',()=>{G.merOn=2;sfx.shimmer()}],
   [0,"...Nana. Is it true?"],[3,"S-stop the m-machine, d-dear. The Council c-c-can't wait."]],
@@ -2082,7 +2113,7 @@ const MERLV={id:'mer',M:L5.mer,SN:26,H:26,HH:26,SOL:'#BFOcU',OPQ:'#BFOcU',bg:'#0
    mw:{x:MWP[0][0],y:MWP[0][1],ang:0,st:'walk',wp:1,see:0,t:0,vent:10,chg:14,fire:1.5,step:0,fs:0,noise:null,ice:{},lost:0,angry:0,say:0}});toolLab()},
  status:()=>{const w=G.mw;if(!w)return null;return G.rocket?'Steering the cream':w.st=='vent'?'It\'s venting! Bonk a knee!':w.st=='charge'?'The bowl is open! A cream can!':w.st=='blind'?'Its lamp is floured! Bonk it!':w.st=='stun'?'The hatch is open! Bonk Meringue!':w.wary>0&&w.see<.3?'She\'s wary: lamp shutter down':
   w.see>.3?'The lamp sees you!':G.cloak>0?'Cloaked '+Math.ceil(G.cloak):G.mask>0?'Cinnamon: she can\'t smell you':w.follow=='icing'?'She\'s following the icing':w.follow=='scent'?'She\'s following your scent':null},
- caughtLine:()=>[[6,"Splat! She can smell you, Bramble, even when the lamp can't see you. Cinnamon, if you've got it. Icing, to lead her off. The cloak, for the lamp."],[0,"My own sister just pied me."]],
+ caughtLine:()=>[[6,"Splat! She can smell you, Bramble, even when the lamp can't see you. Cinnamon, if you've got it. Icing to lead her off. The cloak for the lamp."],[0,"My own sister just pied me."]],
  heard(x,y,r){const w=G.mw;if(!w||G.mode!='play'||w.st!='walk'||Math.hypot(w.x-x,w.y-y)>r+60)return;w.noise={x,y,t:4};whSay5(['What was that?','Who\'s there?','I heard that, brother.'][Math.random()*3|0])},
  tick(dt){l4Tick(dt);scentTick(dt);merAI(dt)},
  under(){drawScent();for(const q of G.splats)if(!q.trail){v.globalAlpha=Math.min(1,(30-q.t)/4);blob(v,q.x,q.y,6,'#e6dfcc');blob(v,q.x-2,q.y-1,3,'#fffaf0');v.globalAlpha=1}
@@ -2138,11 +2169,11 @@ const bonkMer=()=>{const w=G.mw;if(!w||Math.hypot(w.x-P.x,w.y-P.y)>28)return;
  sfx.thunk();G.zs.push({x:w.x,y:w.y-30,t:0,s:'clonk'});w.ang=Math.atan2(P.y-w.y,P.x-w.x);w.see=Math.max(w.see,.7);whSay5('Tickles.')};
 const MER_IN=()=>{const r=[[6,"Bramble! It's Ottercon! She's rebuilt it. New lamp, new plates. But it still overheats, and the bowl still opens to reload."],
   [6,"Stop the machine any way you can. Bonk a knee while it vents, flour the lamp and bonk it, or steer a cream can into the bowl. That opens the hatch. Then bonk her!"],
-  [6,"And use everything you've got. She's got a fox's nose, so she can follow your scent."]];
- if(G.cinGot)r.push([6,"The cinnamon hides your smell. The icing gives her something else to follow."]);else if(G.bagGot)r.push([6,"Pipe her some icing. She'll follow it like a trail of crumbs."]);
- if(MERLV.cut)r.push([6,"And that cracked plaster by the flour sacks and the cream shelf? Your cookie cutter goes straight through it."]);
+  [6,"And use everything you've got. She's got a fox's nose. She can follow your scent."]];
+ if(G.cinGot)r.push([6,"The cinnamon hides your smell. The icing gives her something else to chase."]);else if(G.bagGot)r.push([6,"Pipe her some icing. She'll follow it like a trail of crumbs."]);
+ if(MERLV.cut)r.push([6,"And the cracked plaster by the flour sacks and the cream shelf? Your cookie cutter goes straight through it."]);
  if(!G.mittGot)r.push([6,"The cream shelf sits on a hot oven. Without a mitt, it'll burn your paws, and she'll hear you yelp."]);
- if(G.timerGot)r.push([6,"Your egg timer's on the radar, too. Two numbers by the Whisk: seconds till it vents, and seconds till it reloads."]);
+ if(G.timerGot)r.push([6,"Your egg timer's on the radar too. Two numbers by the Whisk. Seconds till it vents. Seconds till it reloads."]);
  r.push([1,"Stop her, dear. The Council is counting on you."]);return r};
 const merStage=(first=true)=>{clear();MERLV.M=[...L5.mer];MERLV.cut=store('pie-lore-4')=='1';useLevel(MERLV);
  Object.assign(G,{merHits:G.merKeep?G.merHits:0,flourGot:false,bagGot:store('pie-lore-2')=='1',cinGot:store('pie-lore-5')=='1',mittGot:store('pie-lore-6')=='1',timerGot:store('pie-lore-3')=='1',canGot:false,cream:0,pinGot:true,weq:'pin',ieq:'cloak',scene:0,bonks:0,nut:null,vel:null,orc:null,owl:null,bear:null});
@@ -2166,14 +2197,14 @@ const ENDS={loyal:'Loyal',rev:'Revolution',walk:'Walk away',expose:'Exposure'};
 const loreAll=()=>[1,2,3,4,5,6].every(n=>store('pie-lore-'+n)=='1');
 const endStage=()=>{clear();useLevel(ENDLV);Object.assign(G,{scene:1,bandOff:0,nut:null,vel:null,orc:null,owl:null,bear:null});reset();P.x=9*T;P.y=17*T+8;P.dir='r';P.ang=0;
  Object.assign(G,{time:0,caught:0,seen:0,told:0,rings:[],zs:[],mode:'play',hint:0,quick:false,banner:4});show(false);snap();G.cutF=[10*T,15*T];
- say([[11,"Well. Look at that. Beaten by my own brother. With a rolling pin."],[0,"It's over, Meringue."],[6,"Bramble, wait! Don't go any closer to her! Your bandana!"],[0,"My bandana?"],
+ say([[11,"Well. Look at that. Beaten by my own brother. With a rolling pin."],[0,"It's over, Meringue."],[6,"Bramble, wait! Don't get any closer to her! Your bandana!"],[0,"My bandana?"],
   [6,"My scanner's going off the dial. It's dusted all over with Foxglaze. Keyed to... to her. To Meringue."],[11,"...So that's how they meant to do it."],
-  [11,"Send my own brother to give me a hug. Clean. Quiet. Not a Council fingerprint anywhere."],[0,"Nana gave me this bandana."],
+  [11,"Send my own brother to give me a hug. Clean. Quiet. Not one Council fingerprint anywhere."],[0,"Nana gave me this bandana."],
   [1,"Bramble, dear. Hand her over. The Council will be ever so grateful. Then you can go home."],[11,"Ask her, brother. Go on. Ask her who she works for."],[0,"Nana. Who do you work for?"],
   [3,"N-Nana Hedge is a t-training program of the Frostmill G-g-guild. P-please hold."],[0,"...The Guild."],[0,"Seven years of calls. Every 'dear'. Was any of that you? Whoever they built you from?"],[3,"Pl-please hold."],[0,"...Right."],
-  [11,"The Guild. They've baked for the Council for two hundred years. When the catering committee voted to switch bakeries, the committee started falling asleep at dessert."],
-  [11,"They made the glaze. I only stole it. And they made you a grandmother, so you'd walk it to my door."],
-  [6,"I've still got all their envelopes. The ones with the whisk and the quill on the seal. I kept every one."],[6,"Oh, and the head baker woke up this morning. He asked for toast. I thought you'd want to know."],[0,"No more hugs, then.",'',()=>{G.bandOff=1;sfx.pie()}]],endChoice,true)};
+  [11,"The Guild. They've baked for the Council for two hundred years. When the catering committee voted to change bakeries, the committee started falling asleep at dessert."],
+  [11,"They made the glaze. I only stole it. And they made you a grandmother, so you'd carry it to my door."],
+  [6,"I've still got all their envelopes. The ones with the whisk and the quill on the seal. Every single one."],[6,"Oh, and the head baker woke up this morning. He asked for toast. I thought you'd want to know."],[0,"No more hugs, then.",'',()=>{G.bandOff=1;sfx.pie()}]],endChoice,true)};
 /* four endings; Exposure needs every recipe card */
 const endChoice=()=>{$('onward').classList.remove('go');card({title:'What will Bramble do?',text:loreAll()?'Every recipe card is in his pocket.':'Find every recipe card to unlock a fourth way.',main:['Hand her over',()=>ending('loyal')],alt:['Join her',()=>ending('rev')]});
  const box=$('end').querySelector('.btns');for(const[id,label,ok]of[['walk','Walk away',true],['expose','Expose the Guild',loreAll()]]){const b=document.createElement('button');b.className='xtra';b.textContent=ok?label:label+' (every recipe card)';b.disabled=!ok;if(!ok)b.style.opacity='.45';b.onclick=()=>{wake();ending(id)};box.appendChild(b)}};
@@ -2182,10 +2213,10 @@ const spareLine=()=>{const who=[['cat','Velvet'],['mantis','Psyched Mantis'],['o
  return tail+(who.length?` ${who.length>1?who.slice(0,-1).join(', ')+' and '+who.at(-1):who[0]} sent a card that said: "Thank you for letting me go home."`:'')};
 const ending=id=>{$('onward').classList.add('go');$('end').querySelectorAll('.xtra').forEach(b=>b.remove());$('end').hidden=true;show(false);G.mode='play';
  const L={loyal:[[0,"Meringue. You're coming with me."],[11,"Of course I am. Family, eh?"],[1,"Splendid, dear. The Council's guards are on their way up. You've saved the forest."],[1,"And do send that bandana back to us. It's standard issue."]],
-  rev:[[0,"...Show me the launch lever."],[11,"Brother! I knew Mum's stubborn streak was in there somewhere."],[6,"Bramble? Are you sure? I really think somebody should read the small print."]],
-  walk:[[0,"I'm switching it off. Every fuse. And then I'm going home."],[11,"You're really going? Just like that?"],[0,"Somebody has to stay retired."]],
-  expose:[[0,"Ottercon. Can you put those envelopes on every radio in the forest?"],[6,"Every radio, every speaker, and that big screen in the Council chamber. Give me two minutes!"],
-   [0,"Meringue. Mum's recipe cards. I've got all of them."],[11,"...All of them? Even the shortbread?"],[0,"'Sift the flour twice, my loves, once for each of you.'"],[11,"...Help me tip the glaze in the lake, then. Before I change my mind."]]}[id];
+  rev:[[0,"...Show me the launch lever."],[11,"Brother! I knew Mum's stubborn streak was in there somewhere."],[6,"Bramble? Are you sure? Somebody really ought to read the small print."]],
+  walk:[[0,"I'm switching it off. Every fuse. Then I'm going home."],[11,"You're really going? Just like that?"],[0,"Somebody has to stay retired."]],
+  expose:[[0,"Ottercon. Can you get those envelopes onto every radio in the forest?"],[6,"Every radio, every speaker, and that big screen in the Council chamber. Give me two minutes!"],
+   [0,"Meringue. Mum's recipe cards. I've got all of them."],[11,"...All of them? Even the shortbread?"],[0,"'Sift the flour twice, my loves. Once for each of you.'"],[11,"...Help me tip the glaze in the lake, then. Before I change my mind."]]}[id];
  const TXT={loyal:'Meringue went before the Council. The Council thanked Bramble with a medal shaped like a pie. The Frostmill Guild kept its contract for another two hundred years and sent him a very nice fruitcake. Bramble went home to his cabin. He knew exactly why Nana Hedge stopped calling, and he never once asked.',
   rev:'The Great Whisk walked out into the snow and left a pie on every Council doorstep. The Council fell into a very long winter nap, and Meringue\'s crew handed out honey, sugar and bread to every den in the valley. Some called it a new dawn. Some called it a bakery with an army. Bramble and Meringue still argue about which.',
   walk:'Bramble pulled every fuse in the Great Whisk and left his bandana in a pie tin on the control desk. The Council never knew how close it came. The Guild never found out where their spy went. Meringue watched an orange fox walk down the mountain alone, leaving prints in the snow. He didn\'t tiptoe.',
@@ -2313,23 +2344,23 @@ const LVORDER=['cabin','dock','mill','office','cat','orchard','glass','mantis','
 const CALLS={
  cabin:{nana:[[1,"It's only practice, dear. The dogs are made of light and good intentions."],[0,"They bark like real dogs."],[1,"So did the last ones."]]},
  dock:{nana:[[1,"Calling already? You've been in the water four minutes."],[0,"It's very cold water, Nana."],[1,"Then swim faster. And don't sneeze near the guards."]],
-  pip:[[12,"Mission log, day one: Mister Bramble fell in a lake on purpose."],[0,"Put 'infiltrated'."],[12,"I put 'swam'. Gran says honesty keeps."]]},
- mill:{nana:[[1,"The head baker has been there longer than the ovens, dear. Be gentle with him."],[0,"And the man on this channel who sounds like my old sergeant?"],[1,"...I'm sure I don't know what you mean. Keep moving."]],
-  thistle:[[4,"Ovens off before you cross, lad. Old foxes don't like hot feet any more than young ones."],[0,"Sergeant, which eye did you lose?"],[4,"The one that saw too much. Thistle out."]]},
- office:{nana:[[1,"Offices, dear. Where the real damage is done, with a pen."],[0,"Was that a joke?"],[1,"Mostly."]],
-  thistle:[[4,"Desks are for hiding under, lad, not for reading what's on them."],[0,"And if something's on them?"],[4,"Then read it quickly."]],
-  pip:[[12,"Somebody has a whole drawer of envelopes up here. Fancy ones. Wax seals."],[0,"What's on the seal?"],[12,"A whisk and a feather? Or a quill. Gran would know."]]},
+  pip:[[12,"Mission log, day one. Mister Bramble fell in a lake on purpose."],[0,"Put 'infiltrated'."],[12,"I put 'swam'. Gran says honesty keeps."]]},
+ mill:{nana:[[1,"The head baker's been there longer than the ovens, dear. Be gentle with him."],[0,"And the man on this channel who sounds like my old sergeant?"],[1,"...I'm sure I don't know what you mean. Keep moving."]],
+  thistle:[[4,"Ovens off before you cross, lad. Old paws burn same as young ones."],[0,"Sergeant. Which eye did you lose?"],[4,"The one that saw too much. Thistle out."]]},
+ office:{nana:[[1,"Offices, dear. Where the real damage is done. With a pen."],[0,"Was that a joke?"],[1,"Mostly."]],
+  thistle:[[4,"Desks are for hiding under, lad. Not for reading what's on them."],[0,"And if something's on them?"],[4,"Then read it fast."]],
+  pip:[[12,"Somebody's got a whole drawer of envelopes up here. Fancy ones. Wax seals."],[0,"What's on the seal?"],[12,"A whisk and a feather? Or a quill. Gran would know."]]},
  cat:{nana:[[1,"A cat who watches doorways, dear. So stop using the same one."],[0,"I like that one."],[1,"So does she."]],
   otter:[[6,"Cracked plaster cuts like shortbread. You've got my cookie cutter. Make your own door!"]],
   thistle:[[4,"A watcher only watches what she expects, lad. Surprise her. Then surprise her again."]]},
- orchard:{nana:[[1,"Every apple here is pressed for the Council's cider, dear. Mind you don't bruise any."],[0,"Do they count the apples?"],[1,"They count everything. Except the guests who don't wake up."]],
+ orchard:{nana:[[1,"Every apple here goes into the Council's cider, dear. Don't bruise any."],[0,"Do they count the apples?"],[1,"They count everything. Except the guests who don't wake up."]],
   otter:[[6,"The beehives are on a timer! No, they're not. They're bees. Just tiptoe."]],
   thistle:[[4,"The stone path keeps no prints, lad. The guards know that too."]]},
- glass:{nana:[[1,"Glass walls, dear. Everyone can see everyone. Rather like the Council's minutes, if anyone read them."]],
+ glass:{nana:[[1,"Glass walls, dear. Everyone sees everyone. Like the Council's minutes, if anyone read them."]],
   otter:[[6,"I fixed that boiler once! It's the only thing here that does exactly what it says."],[0,"What does it say?"],[6,"'Do not lick.'"]],
-  thistle:[[4,"Mist hides you, lad, but it gets in your paws. Every gift has a bill attached."]]},
+  thistle:[[4,"Mist hides you, lad, but it gets in your paws. Every gift comes with a bill."]]},
  mantis:{nana:[[1,"She reads hands, dear. So change yours."],[0,"Is that a code?"],[1,"It's advice. Which is a code for people who listen."]],
-  otter:[[6,"She's watching how you steer, not what you think! Switch hands. Seriously."]],
+  otter:[[6,"She's watching which side of the screen you steer with! Not your thoughts! Switch hands. Seriously."]],
   thistle:[[4,"Can't read a mind that's changed itself, lad. Change yours. Often."]]},
  cellar:{nana:[[1,"The dark is your friend down there, dear. Don't make friends with the candles."]],
   otter:[[6,"Wine racks are great for hiding behind. The wine is terrible, though. I asked."]],
@@ -2337,33 +2368,33 @@ const CALLS={
   pip:[[12,"There's a little round baker tied up by the vault door, Mister Bramble. Bakers don't usually wag."]]},
  owl:{nana:[[1,"She hears everything, dear. Give her something else to hear."]],
   otter:[[6,"Owls hear in stereo. Throw an apple left, walk right. That's science. Probably."]],
-  thistle:[[4,"A hunter who listens can be led by the ear, lad. Make a noise and be somewhere else."]]},
- spice:{nana:[[1,"Pepper, dear. Try not to sneeze on anything important."],[0,"Nana, who collapsed tonight? Names."],[1,"Names can wait, dear. Names always wait."]],
+  thistle:[[4,"A hunter who listens can be led by the ear, lad. Make a noise. Be somewhere else."]]},
+ spice:{nana:[[1,"Pepper, dear. Try not to sneeze on anything important."],[0,"Nana. Who collapsed tonight? Names."],[1,"Names can wait, dear. Names always wait."]],
   otter:[[6,"The herb room smells so strong nobody can smell you. Also it smells amazing. Bring me some basil."]],
   thistle:[[4,"Smell like a salad, lad. I stand by it."]]},
- kitchen:{nana:[[1,"These chefs cooked the Council's banquets, dear. Every one. Every dessert."],[0,"Then they know who brought the glaze."],[1,"Perhaps they do. Perhaps they'd rather not."]],
+ kitchen:{nana:[[1,"These chefs cooked the Council's banquets, dear. Every one. Every dessert."],[0,"Then they know who brought the glaze."],[1,"Maybe they do. Maybe they'd rather not."]],
   otter:[[6,"The stoves steam in turn. Count them. One, two, three, go!"]],
-  thistle:[[4,"Never run past pans, lad. Pans are the burglar alarms of the poor."]]},
+  thistle:[[4,"Never walk past pans, lad. Pans are the burglar alarms of the poor."]]},
  larder:{nana:[[1,"Honey, dear. Sticky, slow, and terribly hard to explain to the cleaners."]],
-  otter:[[6,"Cinnamon in the east cupboard hides your scent better than anything. I tested it on myself. I smelled like a bun for a week."]],
+  otter:[[6,"Cinnamon in the east cupboards hides your scent better than anything. I tested it on myself. I smelled like a bun for a week."]],
   thistle:[[4,"Something big is asleep up there, lad. Let it be. Big things wake up hungry."]]},
  bear:{nana:[[1,"He follows your nose, dear. Lead it somewhere sweet."]],
-  otter:[[6,"He stops to eat honey! While he's eating, he's not chasing. Bonk then!"]],
+  otter:[[6,"He stops to eat honey! While he's eating, he's not chasing. Bonk him then!"]],
   thistle:[[4,"Can't outrun a bear, lad. Out-snack him."]]},
  oven:{nana:[[1,"Ovens, dear. Two hundred years and never once cold. Imagine the gas bill."]],
   otter:[[6,"The grates glow dull red first. Dull red means 'move'. Bright red means 'ow'."]],
   thistle:[[4,"Metal doors clank, lad. Find a mitt. Grandmothers have been right about mitts for a thousand years."]]},
- works:{nana:[[1,"An assembly hall, dear. What are they assembling up there?"],[0,"Ottercon said ovens."],[1,"Did he. How reassuring."]],
+ works:{nana:[[1,"An assembly hall, dear. What are they assembling in there?"],[0,"Ottercon said ovens."],[1,"Did he. How reassuring."]],
   otter:[[6,"The presses show a shadow before they slam. Watch the floor, not the press. ...Normal ovens. They make normal ovens."]],
   thistle:[[4,"Belts carry you, lad. Doesn't mean they're going your way."]]},
  chamber:{nana:[[3,"Br-Bramble? The l-line is-is..."]]},
  hold:{otter:[[6,"I'm standing right next to you. You don't have to use the radio."],[0,"Habit."]]},
  whisk:{nana:[[1,"Stop that machine, dear. Whatever it takes."]],
-  otter:[[6,"Knees when it vents, flour on the lamp, cream in the bowl. I'm sorry I built it. I'm really sorry."]],
-  thistle:[[4,"Big machines have small weaknesses, lad. Same as big egos."]]},
+  otter:[[6,"Knees when it vents. Flour on the lamp. Cream in the bowl. I'm sorry I built it. I'm really sorry."]],
+  thistle:[[4,"Big machines have small weak spots, lad. Same as big egos."]]},
  keys:{nana:[[3,"Ss-static, dear. Th-the mountains..."]],
   otter:[[6,"Butter? A butter key? Who designs a lock like that? ...Oh no. I think I helped."]],
-  thistle:[[4,"Cold for firm, warm for runny, lad. Like porridge, and politics."]]},
+  thistle:[[4,"Cold for firm, warm for runny, lad. Like porridge. And politics."]]},
  gant:{nana:[[3,"Br... careful on the g-g-gantry, dear."]],
   otter:[[6,"Bramble, that voice calling you 'lad'. Has anyone ever actually seen him?"],[0,"I have. Basic training."],[6,"Are you sure?"]],
   thistle:[[4,"Lights from below, lad. Keep to the edges. ...Or the middle. Depends who's asking."]]},
@@ -2376,7 +2407,7 @@ const callWho=()=>{const i=LVORDER.indexOf(LV.id),at=n=>i>=LVORDER.indexOf(n);if
 const pipCall=()=>{const f=Array.from({length:16},(_,i)=>store('pie-frog-'+(i+1))=='1').filter(Boolean).length,c=[1,2,3,4,5,6].filter(n=>store('pie-lore-'+n)=='1').length;
  return[[12,`Log check! ${f} frog${f==1?'':'s'} found, and ${c} of 6 recipe cards.`],[12,`Gran says: ${PIPSAY[(+store('pie-pipn')||0)%PIPSAY.length]}`]]};
 const ring=who=>{$('callpick').hidden=true;const c=CALLS[LV.id]?.[who];let q=who=='pip'?[...(c||[]),...pipCall()]:c;
- if(!q){q={nana:[[1,"Nothing new, dear. Keep your head down."]],otter:[[6,"Um. I don't have anything for this bit. Good luck!"]],thistle:[[4,"You know what to do, lad. You always did."]]}[who]}
+ if(!q){q={nana:[[1,"Nothing new, dear. If you're stuck, there's always the Stages menu. ...I didn't say that."]],otter:[[6,"Um. Nobody wrote me anything for this bit. Good luck!"]],thistle:[[4,"You know what to do, lad. You always did."]]}[who]}
  if(who=='thistle'){const f=q[0];q=[[f[0],f[1],'',()=>{G.thistle=(G.thistle||0)+1}],...q.slice(1)]}
  G.calls=(G.calls||0)+1;say(q)};
 const openCalls=()=>{if(RUN.on||RUN.hub)return;if(G.mode!='play'||G.scene)return;const w=callWho();if(!w.length)return;keys.clear();drop();const box=$('callpick');box.querySelector('div').replaceChildren(...w.map(k=>{const b=document.createElement('button');b.textContent=CNAMES[k];b.onclick=()=>{wake();ring(k)};return b}));box.hidden=false;G.mode='callpick'};
