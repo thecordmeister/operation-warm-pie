@@ -1801,10 +1801,7 @@ const CHAMBER={id:'chamber',M:L4.chamber,SN:14,H:14,HH:14,SOL:'#R',OPQ:'#R',bg:'
  under(){v.fillStyle='#18211f';v.fillRect(P.x-7,P.y-12,14,14);v.fillStyle='#6a4a30';v.fillRect(P.x-6,P.y-11,12,12);v.fillStyle='#4a3020';v.fillRect(P.x-6,P.y-4,12,2)},
  over(ox,oy){const X=Math.round(P.x),Y=Math.round(P.y);v.fillStyle='#c9a46a';v.fillRect(X-6,Y-9,12,1);v.fillRect(X-6,Y-5,12,1);
   if(G.velIn)drawCat(13*T,7*T+8,Math.PI);const k=G.tkl;
-  if(k&&k.on){/* the feather duster */const a=still?0:Math.sin(G.t*22)*3;v.fillStyle='#5a3d24';v.fillRect(X+8,Y-8+a|0,8,1);for(let i=0;i<4;i++)blob(v,X+7-i,Y-9+a+(i%2?2:-2),2.2,i%2?'#e2654a':'#f0b660');
-   v.font='700 10px "Pixelify Sans",monospace';const W0=120,L=Math.round(ox+vw/2-W0/2),Tt=Math.round(oy+34);v.fillStyle='#101b17e0';v.fillRect(L-6,Tt-16,W0+12,40);
-   v.fillStyle='#dfeadb';v.fillText(`Round ${k.r+1} of 3: TAP FAST!`,L,Tt-4);v.fillStyle='#18211f';v.fillRect(L,Tt,W0,8);v.fillStyle=k.laugh>.75?'#e2654a':'#f0b660';v.fillRect(L+1,Tt+1,Math.round((W0-2)*Math.min(1,k.laugh)),6);
-   v.fillStyle='#a9d0b0';v.fillRect(L,Tt+11,Math.round(W0*(1-k.t/k.dur)),3)}
+  if(k&&k.on){tkDraw(ox,oy,k);return}
   banner(ox,oy,'THE QUESTION ROOM','The Frostmill, 06:12')},radarMark(){}};
 const HOLD={id:'hold',M:L4.hold,SN:14,H:14,HH:14,SOL:'#I',OPQ:'#',bg:'#0c0a0e',knock:false,tools:false,pin:false,apples:false,soft:'',
  LIGHTS:[[7,7,40,1,'#c8d0ff'],[12,5,30,.6]],routes:[],homes:[],sets:[],start:[7*T,7*T+8],warm:[],dump:-1,
@@ -1812,6 +1809,40 @@ const HOLD={id:'hold',M:L4.hold,SN:14,H:14,HH:14,SOL:'#I',OPQ:'#',bg:'#0c0a0e',k
  tick(dt){l4Tick(dt);P.mv=0},under(){},
  over(ox,oy,dt){const o=G.ott;if(o){o.a+=Math.max(-dt*1.2,Math.min(dt*.9,o.to-o.a));const a=Math.max(.06,o.a);v.globalAlpha=a;v.drawImage(OTTER,Math.round(o.x-6),Math.round(o.y-16));v.globalAlpha=1;if(a<.9&&!still){v.fillStyle='#e6f6fb';for(let i=0;i<4;i++)v.fillRect(o.x-6+Math.random()*12|0,o.y-16+Math.random()*16|0,1,2)}}
   if(G.cloakShow&&!still){v.globalAlpha=.25+Math.sin(G.t*6)*.1;blob(v,P.x,P.y-8,10,'#9fd8e8');v.globalAlpha=1}banner(ox,oy,'HOLDING CELL','The Frostmill, 06:40')},radarMark(){}};
+/* the tickle close-up: a big interrogation shot over the whole room while the rounds run */
+let TKB=null,TKC=null;
+const tkDraw=(ox,oy,k)=>{if(!TKB){TKB=scale2x(BIG.sit);TKC=scale2x(scale2x(CATS))}
+ const X=Math.round(ox),Y=Math.round(oy),h=Math.round(vh*.6),lf=Math.min(1,k.laugh),t=G.t,sh=still?0:lf*3+1;
+ const R=(c,x,y,w,hh)=>{v.fillStyle=c;v.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(hh))};
+ R('#07060a',X,Y,vw,vh);
+ /* one bare bulb and its cone of light */
+ const cx=X+vw*.46;v.globalAlpha=.16;v.fillStyle='#ffe0a0';v.beginPath();v.moveTo(cx-6,Y+20);v.lineTo(cx+6,Y+20);v.lineTo(cx+vw*.38,Y+h);v.lineTo(cx-vw*.38,Y+h);v.fill();v.globalAlpha=1;
+ R('#3a3a3a',cx-1,Y,2,16);R('#18211f',cx-5,Y+15,10,6);R('#ffe9b0',cx-3,Y+17,6,4);
+ R('#14121a',X,Y+h-10,vw,10);R('#1e1a24',X,Y+h-10,vw,1);
+ /* the chair */
+ const bx=Math.round(X+vw*.3+(still?0:Math.sin(t*31)*sh)),by=Math.round(Y+h-10-TKB.height+4+(still?0:Math.abs(Math.sin(t*17))*sh*.6));
+ R('#18211f',bx-6,by+18,TKB.width+12,TKB.height-14);R('#6a4a30',bx-4,by+20,TKB.width+8,TKB.height-18);R('#4a3020',bx-4,Y+h-14,6,6);R('#4a3020',bx+TKB.width-2,Y+h-14,6,6);
+ /* his tail can't help wagging */
+ const tw=still?0:Math.sin(t*(6+lf*14))*(4+lf*10);for(let i=0;i<5;i++)blob(v,bx-6-i*5,by+TKB.height-20-i*3+tw*i/5,6-i*.4,i==4?'#fff8e4':'#e07a2e');
+ v.drawImage(TKB,bx,by);
+ R('#18211f',bx-3,by+30,TKB.width+6,5);R('#c9a46a',bx-2,by+31,TKB.width+4,3);R('#18211f',bx-3,by+46,TKB.width+6,5);R('#c9a46a',bx-2,by+47,TKB.width+4,3);
+ /* Velvet, looming, with the duster */
+ const vx=Math.round(X+vw*.72),vy=Math.round(Y+h-10-TKC.height);v.save();v.translate(vx+TKC.width,0);v.scale(-1,1);v.drawImage(TKC,0,vy);v.restore();
+ const fx=bx+TKB.width*.55+(still?0:Math.sin(t*24)*7),fy=by+TKB.height*.62+(still?0:Math.cos(t*19)*5);
+ v.strokeStyle='#18211f';v.lineWidth=4;v.beginPath();v.moveTo(vx+4,vy+TKC.height*.55);v.lineTo(fx+8,fy);v.stroke();v.strokeStyle='#8a5a34';v.lineWidth=2;v.stroke();
+ for(let i=0;i<7;i++){const a=i/7*6.28+(still?0:t*9);blob(v,fx+Math.cos(a)*6,fy+Math.sin(a)*5,4.2,'#18211f')}
+ for(let i=0;i<7;i++){const a=i/7*6.28+(still?0:t*9);blob(v,fx+Math.cos(a)*6,fy+Math.sin(a)*5,3.2,i%2?'#e2654a':'#f0b660')}
+ /* giggles */
+ v.textAlign='center';if(lf>.15){const words=lf>.8?['HA HA HA!','HAHAHA!','STOP!']:lf>.5?['ha ha!','hee hee!','pfft!']:['hee!','heh...','mmf!'];v.font='700 '+(lf>.8?14:11)+'px "Pixelify Sans",monospace';
+  for(let i=0;i<(lf>.6?3:2);i++){const wx=bx+TKB.width/2+Math.sin(t*1.7+i*2.1)*34,wy=by-12-((t*22+i*19)%34);v.fillStyle='#18211f';v.fillText(words[(i+(t*1.3|0))%words.length],wx+1,wy+1);v.fillStyle=lf>.8?'#ffb4a0':'#ffe6a0';v.fillText(words[(i+(t*1.3|0))%words.length],wx,wy)}}
+ if(lf>.55&&!still){R('#9fd8ff',bx+TKB.width-4,by+6+(t*40%12),2,3);R('#9fd8ff',bx+6,by+4+(t*33%10),2,3)}
+ /* Velvet's question, the meter and the prompt */
+ v.font='700 10px "Pixelify Sans",monospace';v.fillStyle='#b9a8e8';v.fillText('“'+TK_Q[k.r][0]+'”',X+vw/2,Y+h+16);
+ const W0=Math.round(vw*.78),L=Math.round(X+(vw-W0)/2),Ty=Y+h+26;v.fillStyle='#dfeadb';v.font='700 9px "Pixelify Sans",monospace';v.fillText('ROUND '+(k.r+1)+' OF 3 · LAUGHTER',X+vw/2,Ty);
+ R('#18211f',L,Ty+4,W0,12);R('#2a2320',L+1,Ty+5,W0-2,10);R(lf>.75?'#e2654a':'#f0b660',L+1,Ty+5,(W0-2)*lf,10);R('#ffffff30',L+1,Ty+5,(W0-2)*lf,3);
+ R('#18211f',L,Ty+19,W0,5);R('#a9d0b0',L+1,Ty+20,(W0-2)*(1-k.t/k.dur),3);
+ const pulse=still?1:1+.12*Math.sin(t*14);v.save();v.translate(X+vw/2,Ty+46);v.scale(pulse,pulse);v.font='700 18px "Pixelify Sans",monospace';v.fillStyle='#18211f';v.fillText('TAP! TAP! TAP!',1,1);v.fillStyle=lf>.75?'#ff8a70':'#ffd27a';v.fillText('TAP! TAP! TAP!',0,0);v.restore();
+ v.font='700 8px "Pixelify Sans",monospace';v.fillStyle='#8d978f';v.fillText('Tap anywhere to keep a straight face',X+vw/2,Ty+62);v.textAlign='left'};
 const TK_Q=[["Question one. Who sent you?","Hah... ha... the Woodland Council. Everyone knows that.","The Council. Twelve old animals who haven't missed a banquet in forty years. And who bakes for those banquets, fox? Have you ever asked?"],
  ["Question two. Who's on the other end of that radio?","Nobody! A... a kind old lady. She knits.","Funny. We knew you were coming days before you set paw in the snow. Somebody sent us a very polite note. Never mind who."],
  ["Last one. Why are you really here, Bramble?","To stop the glaze. To keep the forest safe.","Safe. That's what they all say. The Council says it, the mill says it, it's printed on every pie box. Nobody ever says safe for whom."]];
@@ -1825,7 +1856,7 @@ const tkEnd=talked=>{const i=G.tkl.r;G.tkl=null;if(talked){G.talked=1;store('pie
 const tkAfter=()=>say([[7,G.talked?"Meringue says we're the ones pulling the strings now. That this time we're holding the rolling pin. I just wonder sometimes whose kitchen we're standing in...":"You're tougher than you look, old fox. Meringue says we're the ones pulling the strings now. That this time we're holding the rolling pin. I just wonder sometimes whose kitchen we're standing in..."],
  [7,"Forget it. Cats talk too much when they're tired."],[7,"That bandana. I've seen one just like it."],[0,"Where?"],[7,"Somewhere I shouldn't have. Boys! Take him to the holding cell."]],holdCell,true);
 const chamber=(first=true)=>{clear();useLevel(CHAMBER);Object.assign(G,{scene:0,bonks:0,nut:null,vel:null,orc:null,owl:null,bear:null,tkl:null,velIn:1,talked:0,pinGot:false});reset();
- Object.assign(G,{time:0,caught:0,seen:0,told:0,rings:[],zs:[],mode:'play',hint:0,quick:false,banner:4});show(false);snap();const fate=store('pie-boss-cat');G.cutF=[11*T,7*T+8];
+ Object.assign(G,{time:0,caught:0,seen:0,told:0,rings:[],zs:[],mode:'play',hint:0,quick:false,banner:0});show(false);snap();const fate=store('pie-boss-cat');G.cutF=[11*T,7*T+8];
  say([[0,"Ugh... my head. Where...?"],[7,fate=='spare'?"Morning, fox. You let me go in the granary, so I asked to be the one who talks to you. I remember everything, remember?":fate=='bonk'?"Morning, fox. I still have a lump from your rolling pin. I thought we'd talk about that.":"Morning, fox. We never did finish our game."],
   [7,"This is a feather duster. I'm going to ask you three questions. And while you think about your answers..."],[0,"You wouldn't."],[7,"Whiskers to tail, Bramble."],
   [1,"Bramble, dear, tap as fast as you can to hold it in. Don't let her make you laugh!"],[1,"And if you can't, dear, that's all right. The mission goes on either way. Just... differently."]],()=>tkRound(0),true)};
